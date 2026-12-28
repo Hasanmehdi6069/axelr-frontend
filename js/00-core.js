@@ -1868,7 +1868,6 @@
 
     emit(eventName, data) {
       const listeners = this._eventListeners.get(eventName) || [];
-.
       listeners.forEach(cb => { try { cb(data); } catch (e) { } });
     }
 

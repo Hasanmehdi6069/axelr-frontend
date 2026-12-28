@@ -698,11 +698,9 @@
     _qualityPromptShown = false;
     log(0, "[UnifiedMic] Quality upgrade prompt reset for testing");
   };
-  NS.getDictationSessionCount = () => _dictationSessionCount;
   _dictationSessionCount = 0;
   if (_unifiedMic) _unifiedMic._closeQualityDialog();
 };
-NS.getDictationSessionCount = () => _dictationSessionCount;
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", initAetherUX);

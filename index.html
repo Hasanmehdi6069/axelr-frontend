@@ -132,11 +132,14 @@
     <link rel="stylesheet" href="css/32-chat-rendering.css">
     <link rel="stylesheet" href="css/40-command.css">
 
-    <!-- Elite Client Backbone v4.0 + HEXON AUDIT LOCK + FINAL MASTER -->
-    <script type="module" src="js/axelr-hexon-hardening.js"></script>
-    <script type="module" src="js/axelr-elite-backbone.js"></script>
-    <script type="module" src="js/axelr-elite-final-master.js"></script>
-
+    <script>
+      // Error handling for script loading
+      window.addEventListener('error', function (e) {
+        if (e.target && e.target.tagName === 'SCRIPT') {
+          console.warn('[Script Loader] Failed to load script:', e.target.src);
+        }
+      }, true);
+    </script>
     <script src="js/byok.js"></script>
     <link rel="stylesheet" href="css/50-modals.css">
     <link rel="stylesheet" href="css/60-auth.css">
@@ -403,7 +406,7 @@
                 </div>
 
                 <!-- Replace the existing Local AI Models entry with: -->
-                <div class="settings-item" onclick="location.href='https://local.html'">
+                <div class="settings-item" onclick="location.href='https://axelr.in/local.html'">
                   <span class="material-symbols-rounded icon">memory</span>
                   <div class="content">
                     <div class="title">Local AI Models</div>
@@ -824,9 +827,7 @@
 <script src="js/00-core.js"></script>
 <script src="js/05-recovery.js"></script>
 <script src="js/12-workspace-client.js"></script>
-<script src="js/15-cognitive.js"></script>
-<script src="js/16-shrinker.js"></script>
-<script src="js/17-personas.js"></script>
+<script src="js/15-prompt-layer.js"></script>
 <script src="js/20-auth.js"></script>
 <script src="js/30-ui.js"></script>
 <script src="js/35-thinking.js"></script>
@@ -837,9 +838,11 @@
 <script src="js/puter-integration.js"></script>
 <script src="js/70-features.js"></script>
 <script src="js/80-billing.js"></script>
-<script src="js/local-library.js"></script>
+<script src="js/axelr-master.js"></script>
+<script src="js/axelr-ui-master.js"></script>
+<script src="js/axelr-worker.js"></script>
 <script src="js/twin-master.js"></script>
-<script src="js/local-bridge.js"></script>
+<script src="js/local-master.js"></script>
 <script src="js/input/axelr-core.js"></script>
 <script src="js/input/axelr-telemetry.js"></script>
 <script src="js/input/axelr-context.js"></script>
@@ -855,16 +858,10 @@
 <script src="js/input/axelr-aether-ux.js"></script>
 <script src="js/input/axelr-ux.js"></script>
 <script src="js/input/axelr-polish.js"></script>
-<script src="js/input/axelr-resources.js"></script>
-<script src="js/input/axelr-runtime-health.js"></script>
 <script src="js/input/axelr-setup.js"></script>
-<script src="js/input/axelr-build.js"></script>
 <script src="js/input/axelr-bridge.js"></script>
-<script src="js/input/axelr-bridge-elite.js"></script>
 <script src="js/input/axelr-elite-v2.js"></script>
-<script src="js/ui/permanent-storage-prompt.js"></script>
-<script src="js/98-ux-fixes.js"></script>
-<script src="js/mobile-master.js"></script>
+<script src="js/permanent-storage-prompt.js"></script>
 <script src="js/sw.js"></script>
 <script>
 document.querySelectorAll('[data-workspace-btn]').forEach(btn => {
@@ -958,6 +955,128 @@ document.querySelectorAll('[data-workspace-btn]').forEach(btn => {
       // Defer slightly so byok.js is fully initialized.
       setTimeout(refreshByokIndexUI, 0);
     });
+
+  // Global Diagnostic: Check if all required functions are available
+  (function () {
+    'use strict';
+
+    function checkFunctions() {
+      console.log('[Diagnostic] Checking global functions...');
+      const required = [
+        'continueAsGuest',
+        'triggerGoogleLogin',
+        'triggerGitHubLogin',
+        'showEmailLogin',
+        'triggerPasskeyLogin'
+      ];
+      required.forEach(fn => {
+        const exists = typeof window[fn] === 'function';
+        console.log(`[Diagnostic] ${fn}: ${exists ? '✓ AVAILABLE' : '✗ MISSING'}`);
+      });
+    }
+
+    setTimeout(checkFunctions, 100);
+    setTimeout(checkFunctions, 1000);
+  })();
+
+  // Button Fix: Ensure all auth buttons work properly
+  (function () {
+    'use strict';
+
+    function fixAuthButtons() {
+      console.log('[Button Fix] Checking auth buttons...');
+
+      // Fix Continue as Guest button
+      const guestBtn = document.querySelector('.auth-guest-btn');
+      if (guestBtn) {
+        guestBtn.onclick = function (e) {
+          e.preventDefault();
+          console.log('[Button Fix] Continue as Guest clicked');
+          if (typeof window.continueAsGuest === 'function') {
+            window.continueAsGuest();
+          } else {
+            console.error('[Button Fix] continueAsGuest function not found!');
+            // Fallback implementation
+            const authWall = document.getElementById('auth-wall');
+            const contentMask = document.getElementById('content-mask');
+            if (authWall) authWall.style.display = 'none';
+            if (contentMask) contentMask.style.display = 'block';
+            document.body.classList.add('guest-mode');
+          }
+        };
+      }
+
+      // Fix auth provider buttons
+      const googleBtn = document.querySelector('.auth-provider-btn.google');
+      if (googleBtn) {
+        googleBtn.onclick = function (e) {
+          e.preventDefault();
+          console.log('[Button Fix] Google login clicked');
+          if (typeof window.triggerGoogleLogin === 'function') {
+            window.triggerGoogleLogin();
+          }
+        };
+      }
+
+      const githubBtn = document.querySelector('.auth-provider-btn.github');
+      if (githubBtn) {
+        githubBtn.onclick = function (e) {
+          e.preventDefault();
+          console.log('[Button Fix] GitHub login clicked');
+          if (typeof window.triggerGitHubLogin === 'function') {
+            window.triggerGitHubLogin();
+          }
+        };
+      }
+
+      const emailBtn = document.querySelector('.auth-provider-btn.email');
+      if (emailBtn) {
+        emailBtn.onclick = function (e) {
+          e.preventDefault();
+          console.log('[Button Fix] Email login clicked');
+          if (typeof window.showEmailLogin === 'function') {
+            window.showEmailLogin();
+          }
+        };
+      }
+
+      const passkeyBtn = document.querySelector('.auth-provider-btn.passkey');
+      if (passkeyBtn) {
+        passkeyBtn.onclick = function (e) {
+          e.preventDefault();
+          console.log('[Button Fix] Passkey login clicked');
+          if (typeof window.triggerPasskeyLogin === 'function') {
+            window.triggerPasskeyLogin();
+          }
+        };
+      }
+
+      // Fix demo link
+      const demoLink = document.querySelector('.demo-link');
+      if (demoLink) {
+        demoLink.onclick = function (e) {
+          e.preventDefault();
+          console.log('[Button Fix] Demo link clicked');
+          if (typeof window.continueAsGuest === 'function') {
+            window.continueAsGuest();
+          }
+        };
+      }
+
+      console.log('[Button Fix] Auth buttons fixed!');
+    }
+
+    // Run on DOM ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', fixAuthButtons);
+    } else {
+      fixAuthButtons();
+    }
+
+    // Also retry after a short delay to ensure scripts are loaded
+    setTimeout(fixAuthButtons, 500);
+    setTimeout(fixAuthButtons, 1500);
+  })();
   </script>
 </div>
 </body>
