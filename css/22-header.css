@@ -1,0 +1,539 @@
+/* ════════════════════════════════════════════════════════════════════
+   AXELR — 22-header.css (HEADER MASTER v4.1)
+   Owns ALL header controls: model hub, account hub,
+   both dropdowns, tier badge, logout.
+   Base .workspace-header positioning lives in 20-shell.css — this
+   file adds controls only.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════════
+   WORKSPACE HEADER — visual base (positioning in 20-shell)
+   ═══════════════════════════════════════════════════════════════════ */
+.workspace-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 0 20px 0 50px;
+  z-index: var(--z-header, 150);
+  background: color-mix(in srgb, var(--bg-deep) 62%, transparent);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid color-mix(in srgb, var(--border-muted) 60%, transparent);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.04) inset,
+    0 8px 32px -16px rgba(0, 0, 0, 0.35);
+}
+.header-left-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   MODEL HUB
+   ═══════════════════════════════════════════════════════════════════ */
+.model-hub {
+  position: relative;
+  flex-shrink: 0;
+  margin-right: 8px;
+  order: 1;
+}
+.header-left-group {
+  order: 2;
+}
+.account-hub {
+  order: 3;
+}
+
+#model-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-muted);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  max-width: 100%;
+  overflow: hidden;
+  transition:
+    background 0.2s cubic-bezier(0.22, 0.61, 0.36, 1),
+    border-color 0.2s cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#model-selector:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.4);
+  transform: translateY(-1px);
+}
+#model-selector:active {
+  transform: translateY(0) scale(0.98);
+}
+#model-selector:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--bg-deep),
+    0 0 0 4px color-mix(in srgb, var(--accent-glow) 55%, transparent);
+}
+
+#model-text-display {
+  max-width: clamp(60px, 22vw, 180px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#model-selector .badge {
+  position: relative;
+  overflow: hidden;
+  color: var(--accent-glow);
+  font-size: 10px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--accent-glow) 12%, transparent);
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.22s ease;
+}
+#model-selector:hover .badge {
+  transform: translateY(-1px);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent-glow) 35%, transparent);
+}
+#model-selector .badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.25) 50%, transparent 100%);
+  transform: translateX(-100%);
+  transition: transform 0.6s cubic-bezier(0.32, 0.72, 0, 1);
+  pointer-events: none;
+}
+#model-selector:hover .badge::after {
+  transform: translateX(100%);
+}
+
+body.pro-tier #model-selector .badge {
+  color: var(--accent-glow-pro, #8b5cf6);
+  background: rgba(139, 92, 246, 0.12);
+}
+body.designer-tier #model-selector .badge {
+  color: var(--accent-glow-designer, #a78bfa);
+  background: rgba(192, 132, 252, 0.12);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   MODEL DROPDOWN
+   ═══════════════════════════════════════════════════════════════════ */
+#model-dropdown-card {
+  scrollbar-gutter: stable;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: auto;
+  width: 280px;
+  max-width: calc(100vw - 24px);
+  max-height: min(60vh, 420px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-muted) transparent;
+  background: var(--bg-card);
+  border: 1px solid var(--border-muted);
+  border-radius: 12px;
+  padding: 8px;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  z-index: var(--z-dropdown, 600);
+  box-shadow: 0 10px 30px var(--shadow-color);
+  transform-origin: top left;
+}
+#model-dropdown-card[style*='display: flex'],
+#model-dropdown-card[style*='display:flex'] {
+  animation: modelDropdownIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes modelDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.model-option {
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid transparent;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+.model-option:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+.model-option.active {
+  background: color-mix(in srgb, var(--accent-glow) 5%, transparent);
+  border-color: color-mix(in srgb, var(--accent-glow) 20%, transparent);
+}
+.model-option.pro {
+  background: rgba(139, 92, 246, 0.05);
+  border-color: rgba(139, 92, 246, 0.2);
+}
+.model-option.pro:hover {
+  background: rgba(139, 92, 246, 0.1);
+}
+.model-option.designer {
+  background: rgba(192, 132, 252, 0.05);
+  border-color: rgba(192, 132, 252, 0.2);
+}
+.model-option.designer:hover {
+  background: rgba(192, 132, 252, 0.1);
+}
+.model-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.model-option.designer .model-title span {
+  font-size: 8px !important;
+  padding: 2px 5px !important;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.model-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ACCOUNT HUB
+   ═══════════════════════════════════════════════════════════════════ */
+.account-hub {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  flex-shrink: 0;
+  position: relative;
+  min-width: 32px;
+  min-height: 32px;
+}
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--border-muted);
+  cursor: pointer;
+  display: block;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent-glow), var(--accent-secondary, #0ea5e9));
+  color: transparent;
+  font-size: 0;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.user-avatar:hover {
+  border-color: var(--accent-glow);
+  transform: scale(1.06);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-glow) 18%, transparent);
+}
+.user-avatar[src=''],
+.user-avatar:not([src]) {
+  background-image: linear-gradient(135deg, var(--accent-glow), var(--accent-secondary, #0ea5e9));
+}
+
+#account-dropdown-card {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 260px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-muted);
+  border-radius: 16px;
+  padding: 15px;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  z-index: var(--z-dropdown, 600);
+  box-shadow: 0 10px 30px var(--shadow-color);
+}
+#account-dropdown-card[style*='display: flex'],
+#account-dropdown-card[style*='display:flex'] {
+  animation: modelDropdownIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.dropdown-email {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tier-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-on-accent, #000);
+  background: var(--text-muted);
+  padding: 3px 8px;
+  border-radius: 4px;
+  align-self: flex-start;
+}
+.logout-btn {
+  background: transparent;
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 5px;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s ease;
+}
+.logout-btn:hover {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  #model-selector {
+    padding: 6px 10px;
+  }
+  #model-text-display {
+    max-width: 150px;
+  }
+}
+@media (max-width: 768px) {
+  #model-dropdown-card,
+  #account-dropdown-card {
+    position: fixed;
+    top: 60px;
+    left: 8px;
+    right: 8px;
+    bottom: auto;
+    width: auto;
+    max-width: none;
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    border-radius: 14px;
+    z-index: 10000;
+    transform-origin: top center;
+  }
+  #model-dropdown-card,
+  #account-dropdown-card {
+    background: var(--bg-card);
+    border-color: var(--border-muted);
+    box-shadow: var(--shadow-cosmic);
+  }
+  .model-option {
+    padding: 14px 16px;
+    min-height: 64px;
+  }
+  .model-title {
+    font-size: 14.5px;
+  }
+  .model-desc {
+    font-size: 12px;
+  }
+}
+@media (max-width: 640px) {
+  .workspace-header {
+    padding-left: 44px;
+    padding-right: 12px;
+    gap: 6px;
+    height: 56px;
+  }
+  #model-selector {
+    padding: 5px 9px;
+    font-size: 12.5px;
+  }
+  #model-text-display {
+    max-width: 110px;
+  }
+  #model-selector .badge {
+    font-size: 10px;
+    padding: 2px 5px;
+  }
+  .header-left-group {
+    gap: 8px;
+  }
+}
+@media (max-width: 480px) {
+  #model-text-display {
+    max-width: 82px;
+  }
+}
+@media (max-width: 380px) {
+  #model-dropdown-card,
+  #account-dropdown-card {
+    top: 56px;
+    left: 6px;
+    right: 6px;
+  }
+  #model-text-display {
+    max-width: 68px;
+  }
+  #model-selector .badge {
+    display: none;
+  }
+}
+@media (max-width: 320px) {
+  .workspace-header {
+    height: 52px;
+    padding-left: 40px;
+    padding-right: 8px;
+  }
+  #model-text-display {
+    display: none;
+  }
+  #model-selector {
+    padding: 6px 8px;
+  }
+  #model-selector .material-symbols-rounded {
+    font-size: 16px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   LIGHT THEME
+   ═══════════════════════════════════════════════════════════════════ */
+body.light-theme .workspace-header {
+  background: color-mix(in srgb, #ffffff 72%, transparent);
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.9) inset,
+    0 4px 16px -8px rgba(15, 23, 42, 0.06);
+}
+
+body.light-theme #model-selector {
+  background: var(--bg-card);
+  border-color: var(--border-muted);
+  color: #0b1220;
+}
+body.light-theme #model-selector:hover {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.16);
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.08);
+}
+body.light-theme #model-selector .badge {
+  color: color-mix(in srgb, var(--accent-glow) 70%, #0b1220);
+  background: color-mix(in srgb, var(--accent-glow) 12%, transparent);
+}
+body.light-theme.pro-tier #model-selector .badge {
+  color: #6d28d9;
+  background: rgba(139, 92, 246, 0.12);
+}
+body.light-theme.designer-tier #model-selector .badge {
+  color: #7e22ce;
+  background: rgba(192, 132, 252, 0.12);
+}
+
+body.light-theme #model-dropdown-card,
+body.light-theme #account-dropdown-card {
+  background: var(--bg-card);
+  border-color: var(--border-muted);
+  box-shadow: 0 16px 40px -10px rgba(15, 23, 42, 0.14);
+}
+body.light-theme .model-option {
+  color: #0b1220;
+}
+body.light-theme .model-option:hover {
+  background: rgba(15, 23, 42, 0.03);
+}
+body.light-theme .model-option.active {
+  background: color-mix(in srgb, var(--accent-glow) 8%, transparent);
+  border-color: color-mix(in srgb, var(--accent-glow) 30%, transparent);
+}
+body.light-theme .model-option.pro {
+  background: rgba(139, 92, 246, 0.05);
+  border-color: rgba(139, 92, 246, 0.2);
+}
+body.light-theme .model-option.designer {
+  background: rgba(192, 132, 252, 0.05);
+  border-color: rgba(192, 132, 252, 0.2);
+}
+body.light-theme .model-title {
+  color: #0b1220;
+}
+body.light-theme .model-desc {
+  color: #64748b;
+}
+body.light-theme .dropdown-email {
+  color: #64748b;
+}
+body.light-theme .tier-badge {
+  background: rgba(15, 23, 42, 0.08);
+  color: #0b1220;
+}
+body.light-theme .user-avatar {
+  border-color: rgba(15, 23, 42, 0.12);
+}
+body.light-theme .user-avatar:hover {
+  border-color: var(--accent-glow);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   REDUCED MOTION
+   ═══════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  #model-selector,
+  #model-selector .badge,
+  #model-selector .badge::after,
+  #model-dropdown-card,
+  #account-dropdown-card,
+  .user-avatar {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  #model-selector:hover {
+    transform: none !important;
+  }
+  .user-avatar:hover {
+    transform: none !important;
+  }
+}
+
+/* Header controls: converted icon sizing + workspace badge accent. */
+#model-selector .ax-icon { width: 16px; height: 16px; flex: none; }
+#model-selector .badge { color: var(--ws-accent, #38bdf8); }
+#model-dropdown-card .model-option .ax-icon,
+#account-dropdown-card .ax-icon { width: 17px; height: 17px; flex: none; }
+#model-dropdown-card .model-option:focus-visible,
+#account-dropdown-card button:focus-visible {
+  outline: 2px solid var(--ws-accent, #38bdf8);
+  outline-offset: -2px;
+}

@@ -1,0 +1,606 @@
+/* ════════════════════════════════════════════════════════════════════
+   AXELR — 98-ux-fixes.css (PRODUCTION FINAL POLISH v2.0)
+   Elite Production Readiness - All Issues Resolved
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════════
+   FIX 1: Chat Container Width - Elite Desktop Experience
+   Perfect width, not too wide, world-class readability
+   ═══════════════════════════════════════════════════════════════════ */
+#chat-container {
+  max-width: 720px !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+  padding: 0 16px !important;
+}
+
+.chat-bubble {
+  max-width: 85% !important;
+  width: fit-content !important;
+}
+
+.chat-bubble.user {
+  max-width: 80% !important;
+}
+
+.chat-bubble.assistant {
+  max-width: 90% !important;
+}
+
+@media (min-width: 1280px) {
+  #chat-container {
+    max-width: 768px !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  #chat-container {
+    max-width: 100% !important;
+    padding: 0 12px !important;
+  }
+
+  .chat-bubble {
+    max-width: 92% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-bubble {
+    max-width: 95% !important;
+  }
+}
+
+/* Guest banner styles are canonical in 60-auth.css */
+
+/* ═══════════════════════════════════════════════════════════════════
+   FIX 5: Modals & Context Window - Small Screen Perfection
+   Highest z-index, never overlapped, perfect clickability
+   ═══════════════════════════════════════════════════════════════════ */
+.modal-overlay,
+.modal-container,
+.model-selector,
+.context-menu,
+.dropdown-menu,
+.popover,
+.tooltip {
+  z-index: 10001 !important;
+  pointer-events: auto !important;
+}
+
+.model-selector {
+  position: relative !important;
+  z-index: 10002 !important;
+}
+
+.context-window-strip,
+.context-bar,
+.input-context-bar {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.model-dropdown,
+.model-list,
+.selector-dropdown {
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  z-index: 10003 !important;
+  margin-top: 8px !important;
+}
+
+@media (max-width: 640px) {
+  .model-dropdown,
+  .model-list,
+  .selector-dropdown {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    max-height: 50vh !important;
+    border-radius: 16px 16px 0 0 !important;
+    z-index: 10004 !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   FIX 6: Elite Tier Banners - World Class Styling
+   ═══════════════════════════════════════════════════════════════════ */
+.tier-banner-free {
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.1), rgba(234, 179, 8, 0.05)) !important;
+  border: 1px solid rgba(234, 179, 8, 0.4) !important;
+  border-left: 4px solid #eab308 !important;
+  border-radius: 14px !important;
+  padding: 16px 20px !important;
+  margin: 16px 0 !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 14px !important;
+  flex-wrap: wrap !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+}
+
+.tier-banner-free .banner-icon {
+  flex-shrink: 0 !important;
+  font-size: 22px !important;
+  color: #eab308 !important;
+  margin-top: 2px !important;
+}
+
+.tier-banner-free .banner-content {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+.tier-banner-free .banner-title {
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  color: #fde047 !important;
+  margin-bottom: 6px !important;
+}
+
+.tier-banner-free .banner-text {
+  font-size: 13.5px !important;
+  color: var(--text-muted) !important;
+  line-height: 1.5 !important;
+}
+
+.tier-banner-free .banner-cta {
+  flex-shrink: 0 !important;
+  padding: 10px 18px !important;
+  background: rgba(234, 179, 8, 0.2) !important;
+  border: 1px solid rgba(234, 179, 8, 0.5) !important;
+  border-radius: 10px !important;
+  color: #fde047 !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  white-space: nowrap !important;
+}
+
+.tier-banner-free .banner-cta:hover {
+  background: rgba(234, 179, 8, 0.3) !important;
+  transform: translateY(-1px) !important;
+}
+
+@media (max-width: 640px) {
+  .tier-banner-free {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .tier-banner-free .banner-cta {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .tier-banner-free {
+    padding: 14px 16px !important;
+  }
+
+  .tier-banner-free .banner-title {
+    font-size: 14px !important;
+  }
+
+  .tier-banner-free .banner-text {
+    font-size: 13px !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   FIX 7: Elite Toast Notifications - World Class
+   ═══════════════════════════════════════════════════════════════════ */
+.toast-container {
+  max-width: 420px !important;
+  top: 20px !important;
+  z-index: 10005 !important;
+}
+
+.toast {
+  padding: 14px 18px !important;
+  border-radius: 16px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0.01em !important;
+  box-shadow:
+    0 24px 48px -12px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset !important;
+  backdrop-filter: blur(24px) saturate(200%) !important;
+}
+
+.toast-icon {
+  font-size: 22px !important;
+  margin-top: 0 !important;
+}
+
+.toast-message {
+  font-family: 'Inter', system-ui, sans-serif !important;
+}
+
+.toast-close {
+  opacity: 0.6 !important;
+  transition: opacity 0.2s ease !important;
+}
+
+.toast-close:hover {
+  opacity: 1 !important;
+}
+
+.toast.toast-workspace-switch,
+.toast.toast-minor-action {
+  display: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   FIX 8: Features Menu Backdrop - Elite Blur Effect
+   ═══════════════════════════════════════════════════════════════════ */
+.features-menu-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(0, 0, 0, 0.65) !important;
+  backdrop-filter: blur(16px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
+  z-index: 699 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  pointer-events: none !important;
+}
+
+.features-menu-backdrop.active {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+body:has(.features-menu-backdrop.active) #viewport,
+body:has(.features-menu-backdrop.active) #sidebar-container-node,
+body:has(.features-menu-backdrop.active) .workspace-header {
+  filter: brightness(0.8) saturate(0.9) !important;
+  transition: filter 0.3s ease !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Global Elite Polish - All Screen Sizes
+   ═══════════════════════════════════════════════════════════════════ */
+* {
+  box-sizing: border-box !important;
+}
+
+.main-wrapper {
+  isolation: isolate !important;
+}
+
+.input-frame {
+  position: relative !important;
+  z-index: 700 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Elite Chat Input - World Class
+   ═══════════════════════════════════════════════════════════════════ */
+#prompt-input,
+.chat-input,
+.input-box {
+  max-width: 100% !important;
+  width: 100% !important;
+  border-radius: 16px !important;
+  padding: 14px 16px !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Light Theme Compatibility
+   ═══════════════════════════════════════════════════════════════════ */
+.light-theme .tier-banner-free {
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.15), rgba(234, 179, 8, 0.08)) !important;
+}
+
+.light-theme #guest-banner {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(14, 165, 233, 0.08)) !important;
+}
+/* ════════════════════════════════════════════════════════════════════
+   DYNAMIC QUICK ACTIONS ENHANCEMENTS
+   Per-workspace quick action button styling and animations
+   ════════════════════════════════════════════════════════════════════ */
+
+/* Quick Action Button Base Styles */
+.quick-action-chip {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  animation: quickActionFadeIn 0.3s ease-out both;
+}
+
+/* Staggered animation for quick action buttons */
+.quick-action-chip:nth-child(1) {
+  animation-delay: 0s;
+}
+.quick-action-chip:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.quick-action-chip:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.quick-action-chip:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+@keyframes quickActionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Workspace-specific quick action button styling */
+.workspace-chat .quick-action-chip {
+  border-color: rgba(56, 189, 248, 0.15) !important;
+}
+
+.workspace-chat .quick-action-chip:hover {
+  border-color: rgba(56, 189, 248, 0.3) !important;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.1) inset !important;
+}
+
+.workspace-data .quick-action-chip {
+  border-color: rgba(45, 212, 191, 0.15) !important;
+}
+
+.workspace-data .quick-action-chip:hover {
+  border-color: rgba(45, 212, 191, 0.3) !important;
+  box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.1) inset !important;
+}
+
+.workspace-design .quick-action-chip {
+  border-color: rgba(167, 139, 250, 0.15) !important;
+}
+
+.workspace-design .quick-action-chip:hover {
+  border-color: rgba(167, 139, 250, 0.3) !important;
+  box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.1) inset !important;
+}
+
+/* Mobile quick action button improvements */
+@media (max-width: 768px) {
+  .quick-action-chip {
+    padding: 10px 14px !important;
+    font-size: 13px !important;
+  }
+
+  .quick-action-chip .material-symbols-rounded {
+    font-size: 18px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .quick-action-chip {
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+  }
+
+  .quick-action-chip .material-symbols-rounded {
+    font-size: 16px !important;
+  }
+}
+
+/* Prevent layout shift during workspace switch */
+.hero-quick-actions {
+  min-height: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+/* ════════════════════════════════════════════════════════════════════
+   DROPDOWN FIXES FOR SMALL DEVICES
+   Ensures model and account dropdowns are fully dark and perfect on mobile
+   ════════════════════════════════════════════════════════════════════ */
+
+/* Base Dropdown Styles - Full Dark Theme Enforcement */
+#model-dropdown-card,
+#account-dropdown-card {
+  background: color-mix(in srgb, var(--bg-card) 94%, transparent) !important;
+  border: 1px solid var(--border-muted) !important;
+  box-shadow:
+    0 25px 80px -18px rgba(0, 0, 0, 0.82),
+    0 18px 54px -24px rgba(99, 102, 241, 0.34),
+    0 0 0 1px rgba(165, 180, 252, 0.05) inset !important;
+  backdrop-filter: blur(40px) saturate(250%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(250%) !important;
+  transform: translateZ(0) !important;
+  will-change: transform !important;
+}
+
+/* Dropdown Options - Dark Background */
+.model-option {
+  background: rgba(255, 255, 255, 0.015) !important;
+  border: 1px solid transparent !important;
+  transition: all 0.15s ease !important;
+}
+
+.model-option:hover {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.model-option.active {
+  background: color-mix(in srgb, var(--accent-glow) 8%, transparent) !important;
+  border-color: color-mix(in srgb, var(--accent-glow) 20%, transparent) !important;
+}
+
+/* Account Dropdown Content */
+#account-dropdown-card .dropdown-section,
+#account-dropdown-card .dropdown-item {
+  background: transparent !important;
+  color: var(--text-main) !important;
+}
+
+#account-dropdown-card .dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Mobile Specific Dropdown Improvements */
+@media (max-width: 768px) {
+  #model-dropdown-card,
+  #account-dropdown-card {
+    position: fixed !important;
+    top: 52px !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: calc(100vw - 24px) !important;
+    max-height: calc(100dvh - 70px) !important;
+    border-radius: 16px !important;
+    padding: 12px !important;
+    background: color-mix(in srgb, var(--bg-card) 96%, transparent) !important;
+    border: 1px solid var(--border-muted) !important;
+    box-shadow:
+      0 30px 100px -22px rgba(0, 0, 0, 0.86),
+      0 18px 54px -24px rgba(99, 102, 241, 0.32) !important;
+    z-index: 10000 !important;
+    animation: dropdownFadeIn 0.2s ease-out !important;
+  }
+
+  .model-option {
+    padding: 16px !important;
+    margin-bottom: 4px !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.01) !important;
+  }
+
+  .model-option:active {
+    transform: scale(0.98) !important;
+  }
+
+  #account-dropdown-card {
+    padding: 16px !important;
+    gap: 12px !important;
+  }
+
+  #account-dropdown-card .dropdown-item {
+    padding: 14px 16px !important;
+    border-radius: 10px !important;
+  }
+
+  .logout-btn {
+    padding: 14px !important;
+    border-radius: 10px !important;
+    margin-top: 8px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  #model-dropdown-card,
+  #account-dropdown-card {
+    top: 50px !important;
+    left: 8px !important;
+    right: 8px !important;
+    max-width: calc(100vw - 16px) !important;
+    border-radius: 14px !important;
+    padding: 10px !important;
+  }
+
+  .model-option {
+    padding: 14px !important;
+    margin-bottom: 3px !important;
+    border-radius: 10px !important;
+  }
+
+  #account-dropdown-card .dropdown-item {
+    padding: 12px 14px !important;
+    border-radius: 8px !important;
+  }
+}
+
+/* Ultra Small Devices */
+@media (max-width: 360px) {
+  #model-dropdown-card,
+  #account-dropdown-card {
+    top: 48px !important;
+    left: 6px !important;
+    right: 6px !important;
+    max-width: calc(100vw - 12px) !important;
+    border-radius: 12px !important;
+    padding: 8px !important;
+  }
+
+  .model-option {
+    padding: 12px !important;
+  }
+}
+
+/* Fade In Animation for Dropdowns */
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Ensure proper text contrast in dropdowns */
+.model-title {
+  color: var(--text-main, #ffffff) !important;
+}
+
+.model-desc {
+  color: var(--text-muted, rgba(255, 255, 255, 0.6)) !important;
+}
+
+.dropdown-email {
+  color: var(--text-muted, rgba(255, 255, 255, 0.5)) !important;
+}
+
+/* Dropdown Header Styles */
+.dropdown-header {
+  color: var(--text-main) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Dropdown Divider */
+.dropdown-divider {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Quick-action stagger beyond four chips + converted icon sizing. */
+.quick-action-chip:nth-child(5) { animation-delay: 0.2s; }
+.quick-action-chip:nth-child(6) { animation-delay: 0.25s; }
+.quick-action-chip .ax-icon { width: 16px !important; height: 16px !important; }
+@media (max-width: 768px) {
+  .quick-action-chip .ax-icon { width: 18px !important; height: 18px !important; }
+}
+@media (max-width: 480px) {
+  .quick-action-chip .ax-icon { width: 16px !important; height: 16px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quick-action-chip { animation: none !important; }
+}
+
+
+/* White-theme dropdowns: same Cyan Core / Indigo Depth, light surface. */
+body.light-theme #model-dropdown-card,
+body.light-theme #account-dropdown-card {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-color: rgba(49, 65, 110, 0.13) !important;
+  box-shadow: 0 24px 64px -20px rgba(30, 41, 82, 0.28), 0 12px 36px -20px rgba(8, 145, 178, 0.2) !important;
+}
+body.light-theme .model-option { background: rgba(49, 65, 110, 0.025) !important; }
+body.light-theme .model-option:hover { background: rgba(8, 145, 178, 0.055) !important; border-color: rgba(8, 145, 178, 0.16) !important; }
+body.light-theme #account-dropdown-card .dropdown-item:hover { background: rgba(49, 65, 110, 0.045) !important; }
+body.light-theme .dropdown-divider { background: rgba(49, 65, 110, 0.1) !important; }

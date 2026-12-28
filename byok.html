@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bring Your Own Key — AXELR AI</title>
+  <meta name="theme-color" content="#070a13" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://axelr.in/favicon.png?v=cyan1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://axelr.in/favicon.png?v=cyan1" />
+  <link rel="stylesheet" href="css/00-tokens.css" />
+  <link rel="stylesheet" href="css/05-brand.css" />
+  <link rel="stylesheet" href="css/pages/byok.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet" />
+</head>
+<body class="byok-page" id="byok-root">
+  <header class="page-header">
+    <a class="axelr-lockup" href="https://axelr.in/" aria-label="AXELR — home">
+      <svg class="axelr-lockup__mark" viewBox="18 13 64 74" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 15 L20 32.5 L20 67.5 L50 85" stroke="var(--logo-stroke-primary)" stroke-width="6" stroke-linejoin="bevel"
+          fill="var(--logo-fill-primary)" />
+        <path d="M50 15 L80 32.5 L50 50 L80 67.5 L50 85" stroke="currentColor" stroke-width="6" stroke-linejoin="bevel"
+          fill="none" />
+        <path d="M20 32.5 L50 50 L20 67.5" stroke="var(--logo-stroke-secondary)" stroke-width="3" stroke-linejoin="bevel"
+          opacity="0.5" />
+      </svg>
+      <svg class="axelr-lockup__word" xmlns="http://www.w3.org/2000/svg" viewBox="85 10 597 206" role="img"
+        aria-label="AXELR">
+        <g fill="currentColor" fill-rule="evenodd">
+          <path
+            d="M369.1,126.7 L370.4,141.1 L510.3,139.3 L507.4,109.7 L495.8,86.3 L477.3,70.1 L449.7,61.1 L415.7,64.1 L393.7,76.1 L375.8,100.0 Z M514.7,12.7 L518.7,27.0 L518.9,211.6 L559.6,212.5 L560.5,13.7 Z M166.6,34.9 L96.6,200.7 L87.3,212.5 L134.3,212.6 L188.7,89.0 Z M166.6,12.2 L223.6,138.9 L273.0,139.6 L214.3,12.8 Z M568.2,62.7 L573.3,79.7 L573.3,199.0 L567.9,212.3 L611.6,212.5 L612.5,63.4 Z M370.0,153.0 L376.8,175.3 L393.3,197.2 L415.3,209.4 L439.3,213.3 L464.7,209.5 L485.0,198.3 L500.8,178.7 L508.4,156.4 L471.0,155.1 L459.7,174.3 L439.3,179.7 L421.1,172.2 L410.6,151.6 Z M296.1,139.4 L339.8,212.1 L392.5,212.3 L381.3,200.3 L344.2,139.6 Z M159.7,188.4 L246.3,188.7 L272.2,150.3 L175.7,149.9 Z M247.5,61.9 L259.6,75.7 L290.8,127.1 L339.9,127.3 L299.9,62.2 Z M679.7,62.4 L635.3,70.2 L622.4,75.7 L620.9,79.6 L624.3,81.0 L624.3,124.5 L635.0,110.9 L679.7,100.8 Z M287.5,148.3 L253.4,200.7 L242.1,212.3 L290.7,212.3 L294.8,210.0 L310.3,185.3 Z M393.4,61.9 L343.7,61.7 L340.7,63.3 L327.7,85.7 L350.0,122.0 L380.9,75.3 Z M410.6,123.7 L412.9,112.3 L417.8,102.7 L427.0,95.2 L436.7,92.7 L451.3,94.2 L459.7,99.4 L465.9,108.3 L469.0,123.0 L468.4,125.4 L413.0,126.0 Z" />
+        </g>
+      </svg>
+    </a>
+    <a class="back-link" href="https://axelr.in/"><span class="material-symbols-rounded">arrow_back</span> Back</a>
+  </header>
+
+  <main class="byok-main">
+    <section class="byok-hero">
+      <div class="hero-eyebrow">
+        <span class="material-symbols-rounded">vpn_key</span>
+        <span>Settings · Bring Your Own Key</span>
+      </div>
+      <h1>Bring Your Own Key</h1>
+      <p class="byok-subtitle">Your key, your quota. Unlimited actions while unlocked.</p>
+    </section>
+
+    <div class="disclosure" role="note" aria-label="BYOK disclosure">
+      Your key is encrypted with your passphrase and stored only in this tab’s <code>sessionStorage</code> — it is cleared when the tab closes. Providers marked <strong>browser-direct</strong> are called straight from your browser. Everyone else uses a stateless AXELR relay that does not log the key. AXELR never stores your key on a server. You are responsible for your provider account, billing, and data policies.
+    </div>
+
+    <section class="passphrase-box">
+      <div class="passphrase-header">
+        <div class="passphrase-title">
+          <span class="material-symbols-rounded">lock</span>
+          <h2>Session passphrase</h2>
+        </div>
+        <span class="status-pill" id="lock-state">LOCKED</span>
+      </div>
+      <p class="hint">Enter a passphrase to encrypt your keys in this tab. It is never stored. <strong>Keys do not survive a tab close by design.</strong></p>
+      <div class="passphrase-row">
+        <input type="password" id="passphrase-input" placeholder="Passphrase (min 8 chars)" autocomplete="new-password" />
+        <button id="passphrase-unlock" class="btn btn-primary">
+          <span class="material-symbols-rounded">lock_open</span> Unlock
+        </button>
+        <button id="purge-all" class="btn btn-danger">
+          <span class="material-symbols-rounded">delete_sweep</span> Purge all keys
+        </button>
+      </div>
+      <div id="passphrase-status" class="status-line"></div>
+    </section>
+
+    <section class="byok-builder" aria-label="Add a key">
+      <div class="builder-head">
+        <span class="material-symbols-rounded">add_circle</span>
+        <h2>Add a key</h2>
+      </div>
+      <div class="builder-grid">
+        <div class="builder-field">
+          <label for="byok-provider">Provider</label>
+          <select id="byok-provider"></select>
+        </div>
+
+        <div class="builder-field" id="byok-model-field">
+          <label for="byok-model">Model <a id="byok-models-link" class="models-link" target="_blank" rel="noopener" hidden>See all models ↗</a></label>
+          <select id="byok-model"></select>
+          <div class="field-note" id="byok-model-note"></div>
+        </div>
+
+        <div class="builder-field" id="byok-custom-model-field" hidden>
+          <label for="byok-custom-model">Model ID</label>
+          <input type="text" id="byok-custom-model" placeholder="exact model name from the provider" autocomplete="off" />
+          <div class="field-note">Use this for any model not shown in the dropdown. It must match the provider’s API name exactly.</div>
+        </div>
+
+        <div class="builder-field" id="byok-base-url-field" hidden>
+          <label for="byok-base-url">Base URL</label>
+          <input type="text" id="byok-base-url" placeholder="https://api.example.com/v1" autocomplete="off" />
+          <div class="field-note">The provider’s OpenAI-compatible base URL. We append <code>/chat/completions</code> automatically.</div>
+        </div>
+
+        <div class="builder-field" id="byok-account-field" hidden>
+          <label for="byok-account">Account ID <span class="req">required</span></label>
+          <input type="text" id="byok-account" placeholder="Cloudflare account ID" autocomplete="off" />
+        </div>
+
+        <div class="builder-field builder-field--full">
+          <label for="byok-key">API key</label>
+          <div class="key-input-wrap">
+            <input type="password" id="byok-key" placeholder="Paste your API key" autocomplete="new-password" />
+            <a id="byok-help" class="help-link" target="_blank" rel="noopener" title="Get a key" hidden>
+              <span class="material-symbols-rounded">open_in_new</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="builder-actions">
+        <button id="byok-connect" class="btn btn-primary">
+          <span class="material-symbols-rounded">bolt</span> Connect &amp; verify
+        </button>
+        <button id="byok-test-only" class="btn btn-ghost">
+          <span class="material-symbols-rounded">science</span> Test only
+        </button>
+      </div>
+      <div id="byok-builder-status" class="builder-status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="connected-section" aria-label="Connected keys">
+      <div class="connected-head">
+        <span class="material-symbols-rounded">verified_user</span>
+        <h2>Connected keys</h2>
+      </div>
+      <div id="byok-connected-list" class="connected-list"></div>
+    </section>
+
+    <section class="keyless-note" aria-label="Keyless gateways">
+      <div class="keyless-header">
+        <span class="material-symbols-rounded">bolt</span>
+        <h3>Keyless gateways — no BYOK needed</h3>
+      </div>
+      <p>These are integrated by Axelr and are used automatically as fallbacks when no BYOK key is active.</p>
+      <div class="keyless-chips" id="keyless-chips"></div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>Keys live only in this tab’s memory and as encrypted text in <code>sessionStorage</code>. Closing the tab deletes them. The relay forwards each request once and never writes the key to a log.</p>
+  </footer>
+
+  <script src="js/byok.js"></script>
+</body>
+</html>

@@ -1,0 +1,1390 @@
+/* World-class production grade spinner system — 8-layer premium animation */
+:root {
+  --spinner-track: rgba(255, 255, 255, 0.08);
+  --spinner-arc: #00f2fe;
+  --spinner-glow: 0 0 24px rgba(0, 242, 254, 0.5);
+  --spinner-duration: 0.85s;
+  --spinner-ease: cubic-bezier(0.28, 0, 0.42, 1);
+  --spinner-tension: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes axelr-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes axelr-spin-ease {
+  0% {
+    transform: rotate(0deg) scale(1);
+    animation-timing-function: var(--spinner-tension);
+  }
+
+  25% {
+    transform: rotate(110deg) scale(1.08);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+
+  65% {
+    transform: rotate(250deg) scale(0.97);
+    animation-timing-function: var(--spinner-ease);
+  }
+
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes axelr-spin-premium {
+  0% {
+    transform: rotate(0deg) scale(1) translateZ(0);
+    filter: brightness(1);
+    animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  20% {
+    transform: rotate(85deg) scale(1.12) translateZ(0);
+    filter: brightness(1.3);
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+
+  50% {
+    transform: rotate(180deg) scale(0.95) translateZ(0);
+    filter: brightness(0.9);
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+
+  80% {
+    transform: rotate(290deg) scale(1.05) translateZ(0);
+    filter: brightness(1.15);
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+
+  100% {
+    transform: rotate(360deg) scale(1) translateZ(0);
+    filter: brightness(1);
+  }
+}
+
+@keyframes axelr-spin-arc {
+  0% {
+    transform: rotate(0deg);
+    stroke-dashoffset: 150;
+  }
+
+  50% {
+    transform: rotate(180deg);
+    stroke-dashoffset: 75;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  100% {
+    transform: rotate(360deg);
+    stroke-dashoffset: 150;
+  }
+}
+
+@keyframes axelr-pulse-core {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  30% {
+    transform: scale(1.15);
+    opacity: 0.85;
+  }
+
+  60% {
+    transform: scale(0.9);
+    opacity: 1;
+  }
+}
+
+@keyframes axelr-spin-double {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(720deg);
+  }
+}
+
+@keyframes axelr-arc-trail {
+  0% {
+    stroke-dasharray: 0 150;
+  }
+
+  50% {
+    stroke-dasharray: 100 150;
+  }
+
+  100% {
+    stroke-dasharray: 0 150;
+  }
+}
+
+@keyframes axelr-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.auth-spinner {
+  --spinner-size: 44px;
+  --stroke: 3px;
+    --spinner-track: rgba(255, 255, 255, 0.1);
+  --spinner-arc: #00f2fe;
+  position: relative;
+  width: var(--spinner-size); height: var(--spinner-size);
+  flex-shrink: 0;
+  display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  isolation: isolate;
+  animation: axelr-fade-in 0.3s ease-out;
+    transform: translateZ(0);
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+.auth-spinner::before {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  border: var(--stroke) solid var(--spinner-track);
+}
+
+.auth-spinner::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  border: var(--stroke) solid transparent;
+  border-top-color: var(--spinner-arc);
+  border-right-color: var(--spinner-arc);
+  animation: axelr-spin-premium var(--spinner-duration, 0.85s) infinite;
+    will-change: transform, filter;
+    transform: translateZ(0);
+    perspective: 1000px;
+    -webkit-font-smoothing: subpixel-antialiased;
+  }
+
+  .auth-spinner__glow {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--spinner-arc) 0%, transparent 70%);
+    opacity: 0.15;
+    filter: blur(8px);
+    animation: axelr-pulse-core 2s ease-in-out infinite;
+}
+.auth-spinner__core {
+  position: relative;
+  width: 22%;
+  height: 22%;
+  border-radius: 50%;
+  background: var(--spinner-arc);
+  box-shadow: var(--spinner-glow);
+    animation: axelr-pulse-core 1.4s ease-in-out infinite;
+    z-index: 1;
+  }
+
+  .auth-spinner--xs {
+    --spinner-size: 16px;
+    --stroke: 1.5px;
+  }
+
+  .auth-spinner--sm {
+    --spinner-size: 22px;
+    --stroke: 2px;
+  }
+
+  .auth-spinner--md {
+    --spinner-size: 32px;
+    --stroke: 2.5px;
+  }
+
+  .auth-spinner--lg {
+    --spinner-size: 56px;
+    --stroke: 3.5px;
+  }
+
+  .auth-spinner--xl {
+    --spinner-size: 80px;
+    --stroke: 4px;
+}
+
+.auth-provider-btn[data-loading="true"] { pointer-events: none; }
+.auth-provider-btn[data-loading="true"] .auth-provider-label { opacity: 0.6; }
+
+body.light-theme .auth-spinner,
+body.light-theme {
+  --spinner-track: rgba(15, 23, 42, 0.12);
+  --spinner-arc: #0ea5e9;
+  --spinner-glow: 0 0 20px rgba(14, 165, 233, 0.3);
+}
+
+.icon-spin,
+.icon-spin-ease,
+.spinning,
+[data-spinner] {
+  animation: axelr-spin-premium var(--spinner-duration, 0.85s) infinite;
+  will-change: transform, filter;
+  transform: translateZ(0);
+  perspective: 1000px;
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-spinner::after,
+    .icon-spin,
+    .icon-spin-ease,
+    .spinning,
+    [data-spinner] {
+      animation: none !important;
+      transform: rotate(45deg);
+    }
+
+    .auth-spinner__core,
+    .auth-spinner__glow {
+      animation: none !important;
+      opacity: 1;
+      transform: scale(1);
+    }
+}
+
+/* ============================================================
+   GLASS PRIMITIVES
+   ============================================================ */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+.glass-3d {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+/* ============================================================
+   GUEST BANNER — centered card, fully responsive
+   Uses !important to override the inline styles in index.html.
+   ============================================================ */
+#guest-banner {
+  word-wrap: break-word !important;
+  overflow-wrap: anywhere !important;
+  max-width: calc(100vw - 24px) !important;
+  position: fixed !important;
+  top: 68px !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  z-index: var(--z-floating, 10000) !important;
+
+  width: calc(100% - 24px) !important;
+  max-width: 780px !important;
+
+  background: rgba(234, 179, 8, 0.12) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(234, 179, 8, 0.3) !important;
+  border-left: 4px solid #eab308 !important;
+  border-radius: 10px !important;
+  padding: 10px 18px !important;
+
+  text-align: center !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  color: var(--text-muted) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.3px !important;
+
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+}
+
+.guest-banner-close {
+  background: transparent !important;
+  border: none !important;
+  color: var(--text-muted) !important;
+  cursor: pointer !important;
+  padding: 4px !important;
+  border-radius: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  transition: all 150ms ease !important;
+  margin-left: auto !important;
+}
+
+.guest-banner-close:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: var(--text-main) !important;
+}
+
+.guest-banner-close .material-symbols-rounded {
+  font-size: 16px !important;
+  line-height: 1 !important;
+}
+
+/* Guest banner ONLY appears in guest mode - NEVER for logged-in users */
+body:not(.guest-mode) #guest-banner {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+#auth-wall ~ #guest-banner,
+#auth-wall + #guest-banner,
+body:has(#auth-wall:not([style*='display: none'])) #guest-banner {
+  display: none !important;
+}
+
+#guest-banner strong {
+  color: #fde047 !important;
+}
+
+body.light-theme #guest-banner {
+  word-wrap: break-word !important;
+  overflow-wrap: anywhere !important;
+  background: rgba(234, 179, 8, 0.15) !important;
+  border-color: rgba(234, 179, 8, 0.4) !important;
+  border-left-color: #ca8a04 !important;
+  color: #78350f !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08) !important;
+}
+body.light-theme #guest-banner strong {
+  color: #854d0e !important;
+}
+
+@media (max-width: 768px) {
+  #guest-banner {
+    top: 64px !important;
+    width: calc(100% - 16px) !important;
+    padding: 9px 14px !important;
+    font-size: 12px !important;
+    border-radius: 8px !important;
+  }
+}
+@media (max-width: 480px) {
+  #guest-banner {
+    top: 62px !important;
+    width: calc(100% - 12px) !important;
+    padding: 8px 12px !important;
+    font-size: 11.5px !important;
+    line-height: 1.5 !important;
+  }
+}
+
+/* ============================================================
+   AUTH WALL — MASTER (single canonical, top-tier production)
+   ============================================================ */
+#auth-wall {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-auth-wall);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 50% -10%,
+      rgba(0, 242, 254, 0.09),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 50% 110%,
+      rgba(139, 92, 246, 0.09),
+      transparent 60%
+    ),
+    var(--bg-primary);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  opacity: 1;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity;
+}
+#auth-wall::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse at center, #000 40%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, transparent 75%);
+  pointer-events: none;
+}
+
+/* ============================================================
+   AUTH CARD — MASTER
+   ============================================================ */
+.auth-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.auth-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 32px 32px;
+  background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+  border: 1px solid var(--border-glass);
+  border-radius: 24px;
+  text-align: center;
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+    0 30px 80px -20px rgba(0, 0, 0, 0.75),
+    0 0 100px -34px rgba(0, 242, 254, 0.42), 0 0 120px -44px rgba(99, 102, 241, 0.4);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  overflow: hidden;
+  transition:
+    transform var(--transition-base),
+    opacity var(--transition-base);
+}
+.auth-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: 24px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 242, 254, 0.5),
+    rgba(56, 189, 248, 0.16) 34%,
+    transparent 58%,
+    rgba(139, 92, 246, 0.42)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ============================================================
+   AUTH BRAND + TAGLINE
+   ============================================================ */
+.auth-logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.auth-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.auth-tagline {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 26px;
+  letter-spacing: -0.005em;
+}
+.auth-sub {
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+/* ============================================================
+   AUTH DIVIDER
+   ============================================================ */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-muted);
+}
+
+/* ============================================================
+   AUTH PROVIDERS
+   ============================================================ */
+.auth-providers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.auth-provider-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border-muted);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.15s,
+    box-shadow 0.2s;
+  font-family: 'Inter', sans-serif;
+  position: relative;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.auth-provider-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+.auth-provider-btn:active {
+  transform: scale(0.97);
+}
+
+/* Provider-specific ring colors */
+.auth-provider-btn.google {
+  box-shadow: 0 0 0 1px rgba(66, 133, 244, 0.2) inset;
+}
+.auth-provider-btn.github {
+  box-shadow: 0 0 0 1px rgba(88, 101, 242, 0.2) inset;
+}
+.auth-provider-btn.email {
+  box-shadow: 0 0 0 1px rgba(104, 185, 124, 0.2) inset;
+}
+.auth-provider-btn.passkey {
+  box-shadow: 0 0 0 1px rgba(227, 174, 17, 0.2) inset;
+}
+
+.auth-provider-btn.google:hover {
+  background: rgba(66, 133, 244, 0.15);
+  border-color: #0d2b5b;
+  box-shadow: 0 8px 25px rgba(66, 133, 244, 0.2);
+}
+.auth-provider-btn.github:hover {
+  background: rgba(88, 101, 242, 0.15);
+  border-color: rgba(88, 101, 242, 0.5);
+  box-shadow: 0 8px 25px rgba(88, 101, 242, 0.2);
+}
+.auth-provider-btn.email:hover {
+  background: rgba(104, 185, 124, 0.15);
+  border-color: rgba(104, 185, 124, 0.5);
+  box-shadow: 0 8px 25px rgba(104, 185, 124, 0.2);
+}
+.auth-provider-btn.passkey:hover {
+  background: rgba(227, 174, 17, 0.15);
+  border-color: rgba(227, 174, 17, 0.5);
+  box-shadow: 0 8px 25px rgba(227, 174, 17, 0.2);
+}
+
+/* ============================================================
+   AUTH TERMS
+   ============================================================ */
+.auth-terms {
+  margin-top: 22px;
+  font-size: 11.5px;
+  color: var(--text-dim);
+  line-height: 1.5;
+  text-align: center;
+}
+.auth-terms a {
+  color: var(--accent-glow);
+  text-decoration: none;
+}
+.auth-terms a:hover {
+  text-decoration: underline;
+}
+/* ============================================================
+   ELITE AUTH — aurora backdrop, button shine, brand bloom
+   ============================================================ */
+@layer elite {
+  /* Auth card — aurora background layer beneath content.
+   A conic gradient rotates slowly, giving the glass a living quality. */
+  .auth-card {
+    isolation: isolate;
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.08) inset,
+      0 40px 100px -20px rgba(0, 0, 0, 0.85),
+      0 0 140px -36px rgba(0, 242, 254, 0.34), 0 0 160px -48px rgba(99, 102, 241, 0.34);
+  }
+  .auth-card::after {
+    content: '';
+    position: absolute;
+    inset: -60%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      rgba(0, 242, 254, 0.11) 60deg,
+      transparent 140deg,
+      rgba(139, 92, 246, 0.11) 240deg,
+      transparent 360deg
+    );
+    animation: auroraRotate 24s linear infinite;
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: -1;
+    filter: blur(40px);
+  }
+  @keyframes auroraRotate {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Auth brand — subtle glow under the wordmark */
+  .auth-brand span {
+    filter: drop-shadow(0 0 24px color-mix(in srgb, var(--accent-glow) 30%, transparent));
+  }
+
+  /* Provider buttons — press physics + shine sweep on hover */
+  /* Merge shine effect into main auth-provider-btn to avoid duplicates */
+  .auth-provider-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.15) 50%, transparent 100%);
+    transform: translateX(-100%);
+    transition: transform var(--duration-glacial) var(--ease-smooth);
+    pointer-events: none;
+  }
+  .auth-provider-btn:hover::after {
+    transform: translateX(100%);
+  }
+
+  /* Explore Live Demo link — Elite small elegant secondary action */
+  .demo-link-wrap {
+    margin-top: 10px !important;
+    margin-bottom: 0 !important;
+  }
+  .demo-link {
+    color: var(--ws-core) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    transition: all var(--duration-swift) var(--ease-smooth) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+  }
+  .demo-link:hover {
+    color: var(--ws-core-deep) !important;
+    text-decoration: none !important;
+    transform: translateX(2px) !important;
+  }
+  .demo-link::after {
+    content: '→';
+    transition: transform var(--duration-swift) var(--ease-smooth) !important;
+    display: inline-block !important;
+  }
+  .demo-link:hover::after {
+    transform: translateX(3px) !important;
+  }
+
+  /* Guest button — tactile, distinguished */
+  .auth-guest-btn {
+    transition:
+      background var(--duration-swift) var(--ease-smooth),
+      color var(--duration-swift) var(--ease-smooth),
+      border-color var(--duration-swift) var(--ease-smooth),
+      transform var(--duration-quick) var(--ease-elastic),
+      box-shadow var(--duration-swift) var(--ease-smooth);
+  }
+  .auth-guest-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--accent-glow) 30%, transparent),
+      0 12px 32px -8px color-mix(in srgb, var(--accent-glow) 25%, transparent);
+  }
+
+  /* Guest banner — soft pulse for ambient presence */
+  #guest-banner {
+    box-shadow:
+      0 4px 20px rgba(0, 0, 0, 0.3),
+      0 0 40px -12px rgba(234, 179, 8, 0.35);
+  }
+} /* end @layer elite */
+/* ════════════════════════════════════════════════════════════
+   AUTH LOADING OVERLAY — cancel button (elite)
+   ════════════════════════════════════════════════════════════ */
+#google-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-floating);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(3, 3, 7, 0.72);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+#google-loading-overlay.active {
+  display: flex;
+}
+
+#google-loading-overlay .loading-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 32px 28px;
+  min-width: 280px;
+  max-width: 360px;
+  background: color-mix(in srgb, var(--bg-card) 92%, transparent);
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 40px 100px -20px rgba(0, 0, 0, 0.85),
+    0 0 100px -30px color-mix(in srgb, var(--accent-glow) 40%, transparent);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  animation: modalSpring 0.42s var(--ease-overshoot, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
+}
+@keyframes modalSpring {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#google-loading-overlay .loading-spinner {
+  color: var(--accent-glow);
+  font-size: 34px;
+  display: inline-flex;
+  animation: axelr-spin-premium 0.85s infinite;
+  filter: drop-shadow(0 0 16px color-mix(in srgb, var(--accent-glow) 55%, transparent));
+  will-change: transform, filter;
+    transform: translateZ(0);
+}
+
+#google-loading-overlay .loading-label {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: -0.005em;
+  text-align: center;
+}
+
+/* ── CANCEL BUTTON — first-class, not a browser default ── */
+#google-loading-overlay .cancel-btn,
+#google-loading-overlay button[data-action='cancel'],
+#google-loading-overlay .modal-submit-btn.cancel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin-top: 6px;
+  padding: 11px 26px;
+  min-width: 140px;
+
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1;
+
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-muted);
+  border-radius: 12px;
+  cursor: pointer;
+
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+
+  transition:
+    background 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, box-shadow;
+}
+#google-loading-overlay .cancel-btn:hover,
+#google-loading-overlay button[data-action='cancel']:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(239, 68, 68, 0.2),
+    0 14px 32px -12px rgba(239, 68, 68, 0.3),
+    0 6px 16px -6px rgba(0, 0, 0, 0.45);
+}
+#google-loading-overlay .cancel-btn:active,
+#google-loading-overlay button[data-action='cancel']:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 90ms;
+}
+#google-loading-overlay .cancel-btn:focus-visible,
+#google-loading-overlay button[data-action='cancel']:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--bg-deep),
+    0 0 0 4px color-mix(in srgb, var(--accent-glow) 70%, transparent);
+}
+
+/* Light theme */
+body.light-theme #google-loading-overlay {
+  background: rgba(248, 250, 252, 0.78);
+}
+body.light-theme #google-loading-overlay .loading-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.08);
+  box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.2);
+}
+body.light-theme #google-loading-overlay .loading-label {
+  color: #475569;
+}
+body.light-theme #google-loading-overlay .cancel-btn,
+body.light-theme #google-loading-overlay button[data-action='cancel'] {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+body.light-theme #google-loading-overlay .cancel-btn:hover,
+body.light-theme #google-loading-overlay button[data-action='cancel']:hover {
+  background: rgba(220, 38, 38, 0.08);
+  border-color: rgba(220, 38, 38, 0.35);
+  color: #b91c1c;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  #google-loading-overlay .loading-card {
+    animation: none;
+  }
+  #google-loading-overlay .cancel-btn:hover {
+    transform: none;
+  }
+}
+/* ════════════════════════════════════════════════════════════
+   AUTH LOADING OVERLAY — nuclear cancel button reset
+   Targets ANY button inside the overlay, regardless of class.
+   ════════════════════════════════════════════════════════════ */
+#google-loading-overlay button {
+  /* Strip every browser default first */
+  -webkit-appearance: none;
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  line-height: normal;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: none;
+  outline: none;
+  text-transform: none;
+
+  /* Then apply elite design */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin-top: 10px;
+  min-width: 148px;
+  padding: 11px 26px;
+
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-muted);
+  border-radius: 12px;
+  cursor: pointer;
+
+  transition:
+    background 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, box-shadow;
+}
+
+#google-loading-overlay button:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.42);
+  color: #fca5a5;
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(239, 68, 68, 0.2),
+    0 14px 32px -12px rgba(239, 68, 68, 0.32),
+    0 6px 16px -6px rgba(0, 0, 0, 0.45);
+}
+#google-loading-overlay button:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 90ms;
+}
+#google-loading-overlay button:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--bg-deep),
+    0 0 0 4px color-mix(in srgb, var(--accent-glow) 70%, transparent);
+}
+
+/* Also normalise the overlay card itself if JS uses a raw div */
+#google-loading-overlay > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 24px;
+  min-width: 260px;
+  max-width: min(360px, calc(100vw - 40px));
+  background: color-mix(in srgb, var(--bg-card) 94%, transparent);
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 40px 100px -20px rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+}
+
+/* Light theme */
+body.light-theme #google-loading-overlay button {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+body.light-theme #google-loading-overlay button:hover {
+  background: rgba(220, 38, 38, 0.08);
+  border-color: rgba(220, 38, 38, 0.35);
+  color: #b91c1c;
+}
+body.light-theme #google-loading-overlay > div {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.08);
+  box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.18);
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   AUTH ELITE UPGRADE v1.0
+   Provider button OAuth loading state, wordmark shimmer, guest button
+   gradient ring, animated terms underline, keyboard hint, error/success
+   states. All additive — zero override of existing behavior.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── Provider button — loading state during OAuth ──────────────────── */
+.auth-provider-btn[data-loading='true'] {
+  pointer-events: none;
+  opacity: 0.72;
+  position: relative;
+}
+.auth-provider-btn[data-loading='true'] > * {
+  opacity: 0.35;
+  visibility: hidden;
+}
+.auth-provider-btn[data-loading='true']::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: authSpin 0.75s linear infinite;
+}
+@keyframes authSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Provider button — success state ──────────────────────────────── */
+.auth-provider-btn[data-state='success'] {
+  background: rgba(16, 185, 129, 0.12) !important;
+  border-color: rgba(16, 185, 129, 0.55) !important;
+  color: #34d399 !important;
+}
+.auth-provider-btn[data-state='success']::after {
+  content: '✓';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font-size: 20px;
+  font-weight: 800;
+  color: #34d399;
+  animation: authCheckPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes authCheckPop {
+  from {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* ── Guest button — gradient ring on hover ───────────────────────── */
+#auth-wall .auth-guest-btn:hover {
+  border-color: transparent !important;
+  background-image:
+    linear-gradient(
+      rgba(56, 189, 248, 0.08),
+      rgba(56, 189, 248, 0.08)
+    ),
+    linear-gradient(135deg, #00f2fe, #38bdf8 46%, #6366f1);
+  background-origin: border-box !important;
+  background-clip: padding-box, border-box !important;
+}
+body.light-theme #auth-wall .auth-guest-btn:hover {
+  background-image:
+    linear-gradient(rgba(14, 165, 233, 0.07), rgba(14, 165, 233, 0.07)),
+    linear-gradient(135deg, #0891b2 0%, #0284c7 50%, #7c3aed 100%) !important;
+}
+
+/* ── Terms links — animated underline ────────────────────────────── */
+#auth-wall .auth-terms a:not([onclick*='continueAsGuest']) {
+  position: relative;
+  color: var(--accent-glow);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+#auth-wall .auth-terms a:not([onclick*='continueAsGuest'])::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#auth-wall .auth-terms a:not([onclick*='continueAsGuest']):hover::after {
+  transform: scaleX(1);
+}
+
+/* ── Keyboard hint near auth card ────────────────────────────────── */
+.auth-keyboard-hint {
+  display: none;
+  margin-top: 14px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-dim);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.5px;
+  opacity: 0.7;
+}
+.auth-keyboard-hint kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 10px;
+  margin: 0 2px;
+  font-family: inherit;
+}
+@media (hover: hover) and (pointer: fine) {
+  .auth-keyboard-hint {
+    display: block;
+  }
+}
+
+/* ── Email/password field enhancements (if email login exists) ───── */
+.auth-input {
+  position: relative;
+  width: 100%;
+  padding: 12px 42px 12px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-muted);
+  border-radius: 12px;
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.auth-input:focus {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: color-mix(in srgb, var(--ws-accent) 45%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-accent) 12%, transparent);
+}
+.auth-input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text-main);
+  caret-color: var(--text-main);
+  transition: background-color 9999s ease-in-out 0s;
+}
+.auth-input[data-state='err'] {
+  border-color: rgba(239, 68, 68, 0.5);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+  animation: authInputShake 0.3s;
+}
+@keyframes authInputShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+/* Password visibility toggle */
+.auth-password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: 0;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition:
+    color 0.18s ease,
+    background 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.auth-password-toggle:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Caps Lock warning */
+.auth-caps-warning {
+  display: none;
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: #fbbf24;
+  font-weight: 500;
+  animation: fadeIn 0.2s ease;
+}
+.auth-caps-warning.visible {
+  display: block;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .auth-provider-btn[data-loading='true']::after,
+  .auth-provider-btn[data-state='success']::after,
+  .auth-input[data-state='err'] {
+    animation: none !important;
+  }
+}
+
+/* 60-auth.css */
+.auth-provider-btn.github .spinning {
+  animation: axelr-spin-premium 0.85s infinite;
+    will-change: transform, filter;
+    transform: translateZ(0);
+}
+
+/* Cancel button for Google Sign-In overlay */
+.g-cancel-btn {
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background-color: #ef4444; /* Red-500 */
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+
+.g-cancel-btn:hover {
+  background-color: #dc2626; /* Red-600 */
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   ELITE SIGNING ANIMATION
+   ════════════════════════════════════════════════════════════════════ */
+#google-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 5, 8, 0.7);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  animation: fadeIn 0.3s ease;
+}
+
+#google-loading-overlay .loading-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-muted);
+  border-radius: 24px;
+  box-shadow:
+    0 40px 100px -20px rgba(0, 0, 0, 0.8),
+    0 0 80px -20px color-mix(in srgb, var(--accent-glow) 30%, transparent);
+  min-width: 320px;
+  animation: modalSpring 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.loading-brand svg {
+  filter: drop-shadow(0 0 20px color-mix(in srgb, var(--accent-glow) 50%, transparent));
+  animation: logoPulse 2s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+.loading-bar-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  margin: 28px 0 16px;
+  overflow: hidden;
+  position: relative;
+}
+
+.loading-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 50%;
+  background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
+  border-radius: 4px;
+  animation: loadingSweep 1.5s infinite linear;
+}
+
+@keyframes loadingSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.loading-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+
+#google-loading-overlay .cancel-btn {
+  background: transparent;
+  border: 1px solid var(--border-muted);
+  color: var(--text-muted);
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+#google-loading-overlay .cancel-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* Auth controls: visible focus, honest disabled state, calm spinner. */
+.auth-provider-btn:focus-visible, .auth-guest-btn:focus-visible,
+.modal-submit-btn:focus-visible, #google-loading-overlay .cancel-btn:focus-visible {
+  outline: 2px solid var(--brand-sky, #38bdf8);
+  outline-offset: 2px;
+}
+.auth-provider-btn:disabled, .auth-guest-btn:disabled, .modal-submit-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+.auth-provider-btn .ax-icon, .auth-guest-btn .ax-icon { width: 18px; height: 18px; }
+@media (prefers-reduced-motion: reduce) {
+  .auth-spinner, .elite-spinner, .spinning { animation-duration: 1.6s; }
+}

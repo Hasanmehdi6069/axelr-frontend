@@ -1,0 +1,1516 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Admin Control Room — AXELR AI</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0D0F12" />
+    <link rel="icon" type="image/png" href="https://axelr.in/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://axelr-backend.onrender.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/05-brand.css" />
+    <link rel="stylesheet" href="css/pages/admin.css" />
+    <style>
+      .ax-icon {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        vertical-align: -3px
+      }
+
+      .ax-icon svg {
+        width: 100%;
+        height: 100%;
+        display: block
+      }
+
+      .ax-spin {
+        display: inline-block;
+        flex: none;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 2px solid currentColor;
+        border-top-color: transparent;
+        opacity: .75;
+        animation: ax-spin .7s linear infinite;
+        vertical-align: -2px
+      }
+
+      @keyframes ax-spin {
+        to {
+          transform: rotate(360deg)
+        }
+      }
+
+      .kpi-icon .ax-icon,
+      .quota-icon .ax-icon,
+      .modal-icon .ax-icon,
+      .activity-icon .ax-icon {
+        vertical-align: 0
+      }
+
+      @media (prefers-reduced-motion:reduce) {
+        .ax-spin {
+          animation: none
+        }
+      }
+    </style>
+</head>
+  <body>
+    <header class="topbar">
+      <div class="brand-container">
+        <a class="brand axelr-lockup" href="https://axelr.in/index.html" aria-label="AXELR — home">
+          <svg class="axelr-lockup__mark" viewBox="18 13 64 74" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M50 15 L20 32.5 L20 67.5 L50 85"
+              stroke="var(--logo-stroke-primary)"
+              stroke-width="6"
+              stroke-linejoin="bevel"
+              fill="var(--logo-fill-primary)"
+            />
+            <path
+              d="M50 15 L80 32.5 L50 50 L80 67.5 L50 85"
+              stroke="currentColor"
+              stroke-width="6"
+              stroke-linejoin="bevel"
+              fill="none"
+            />
+            <path
+              d="M20 32.5 L50 50 L20 67.5"
+              stroke="var(--logo-stroke-secondary)"
+              stroke-width="3"
+              stroke-linejoin="bevel"
+              opacity="0.5"
+            />
+          </svg>
+          <svg
+            class="axelr-lockup__word"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="85 10 597 206"
+            role="img"
+            aria-label="AXELR"
+          >
+            <g fill="currentColor" fill-rule="evenodd">
+              <path
+                d="M369.1,126.7 L370.4,141.1 L510.3,139.3 L507.4,109.7 L495.8,86.3 L477.3,70.1 L449.7,61.1 L415.7,64.1 L393.7,76.1 L375.8,100.0 Z M514.7,12.7 L518.7,27.0 L518.9,211.6 L559.6,212.5 L560.5,13.7 Z M166.6,34.9 L96.6,200.7 L87.3,212.5 L134.3,212.6 L188.7,89.0 Z M166.6,12.2 L223.6,138.9 L273.0,139.6 L214.3,12.8 Z M568.2,62.7 L573.3,79.7 L573.3,199.0 L567.9,212.3 L611.6,212.5 L612.5,63.4 Z M370.0,153.0 L376.8,175.3 L393.3,197.2 L415.3,209.4 L439.3,213.3 L464.7,209.5 L485.0,198.3 L500.8,178.7 L508.4,156.4 L471.0,155.1 L459.7,174.3 L439.3,179.7 L421.1,172.2 L410.6,151.6 Z M296.1,139.4 L339.8,212.1 L392.5,212.3 L381.3,200.3 L344.2,139.6 Z M159.7,188.4 L246.3,188.7 L272.2,150.3 L175.7,149.9 Z M247.5,61.9 L259.6,75.7 L290.8,127.1 L339.9,127.3 L299.9,62.2 Z M679.7,62.4 L635.3,70.2 L622.4,75.7 L620.9,79.6 L624.3,81.0 L624.3,124.5 L635.0,110.9 L679.7,100.8 Z M287.5,148.3 L253.4,200.7 L242.1,212.3 L290.7,212.3 L294.8,210.0 L310.3,185.3 Z M393.4,61.9 L343.7,61.7 L340.7,63.3 L327.7,85.7 L350.0,122.0 L380.9,75.3 Z M410.6,123.7 L412.9,112.3 L417.8,102.7 L427.0,95.2 L436.7,92.7 L451.3,94.2 L459.7,99.4 L465.9,108.3 L469.0,123.0 L468.4,125.4 L413.0,126.0 Z"
+              />
+            </g>
+          </svg>
+        </a>
+      </div>
+      <div class="topbar-actions">
+        <span class="admin-email" id="admin-email">—</span>
+      </div>
+    </header>
+
+    <main class="shell" id="main">
+      <!-- STATE CONTAINER: Ensures perfect centering and prevents overlapping -->
+      <div class="state-container">
+        <!-- LOADING -->
+        <div class="state-card" id="loading">
+          <div class="spinner" aria-hidden="true"></div>
+          <h2>Verifying access</h2>
+          <p>Confirming administrator credentials</p>
+        </div>
+
+        <!-- DENIED -->
+        <div class="state-card" id="denied" hidden>
+          <span class="ax-icon" aria-hidden="true" style="width:32px;height:32px"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="11" width="16" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg></span>
+          <h2>Access denied</h2>
+          <p>
+            This page is restricted to Axelr administrators. If you believe this is an error, sign in as the admin
+            account.
+          </p>
+          <a href="https://axelr.in/index.html"><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg
+                viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg></span>Return to platform</a>
+        </div>
+
+        <!-- PIN GATE -->
+        <div class="state-card pin-card" id="pin-gate" hidden>
+          <span class="ax-icon pin-icon" aria-hidden="true" style="width:36px;height:36px"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="11" width="16" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg></span>
+          <h2>Admin PIN required</h2>
+          <p>
+            Enter the 4-digit PIN to unlock the control room.<br />You have
+            <strong id="pin-attempts">5</strong> attempts.
+          </p>
+          <form id="pin-form" class="pin-form" novalidate autocomplete="off">
+            <label class="vh" for="pin-input">Admin PIN</label>
+            <input
+              class="pin-input"
+              id="pin-input"
+              type="password"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="4"
+              placeholder="••••"
+            />
+            <button class="pin-submit" type="submit">
+              <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="11" width="16" height="10" rx="2" />
+                  <path d="M8 11V7a4 4 0 0 1 7.8-1.3" />
+                  <path d="M12 15.5v2" />
+                </svg></span>Unlock
+            </button>
+          </form>
+          <p class="pin-error" id="pin-error" role="alert" hidden></p>
+          <a class="pin-back" href="https://axelr.in/index.html"
+            ><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>Return to platform</a
+          >
+        </div>
+      </div>
+
+      <!-- SYSTEM UNLOCK MODAL (proper overlay) -->
+      <div id="system-unlock-modal" class="modal-overlay" hidden>
+        <div class="system-unlock-card" role="dialog" aria-modal="true" aria-labelledby="unlock-title">
+          <button class="modal-close-btn" id="close-unlock-modal" type="button" aria-label="Close">
+            <span class="ax-icon" aria-hidden="true" style="width:19px;height:19px"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg></span>
+          </button>
+          <span class="ax-icon pin-icon" aria-hidden="true" style="width:36px;height:36px"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z" />
+              <path d="m9 11.5 2 2 4-4" />
+            </svg></span>
+          <h2 id="unlock-title">Unlock Advanced System Controls</h2>
+          <p class="modal-subtitle">
+            Re-authenticate to access destructive system operations and global configuration.
+          </p>
+          <ul class="unlock-features-list">
+            <li>
+              <span class="ax-icon check" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8.4 12.3 2.5 2.5 4.7-5.1" />
+                </svg></span>Global infrastructure management &amp;
+              scaling
+            </li>
+            <li>
+              <span class="ax-icon check" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8.4 12.3 2.5 2.5 4.7-5.1" />
+                </svg></span>User data exports &amp; GDPR compliance
+            </li>
+            <li><span class="ax-icon check" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8.4 12.3 2.5 2.5 4.7-5.1" />
+                </svg></span>Billing &amp; payment configuration</li>
+            <li>
+              <span class="ax-icon check" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8.4 12.3 2.5 2.5 4.7-5.1" />
+                </svg></span>Emergency shutdown &amp; maintenance mode
+            </li>
+          </ul>
+          <form id="unlock-pin-form" class="pin-form" novalidate autocomplete="off">
+            <label class="vh" for="unlock-pin-input">System PIN</label>
+            <input
+              class="pin-input"
+              id="unlock-pin-input"
+              type="password"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="4"
+              placeholder="••••"
+            />
+            <p class="pin-error" id="unlock-pin-error" role="alert" hidden></p>
+            <div class="attempts-remaining">Attempts remaining: <span id="unlock-pin-attempts">3</span></div>
+            <button class="pin-submit unlock-submit" type="submit">
+              <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="11" width="16" height="10" rx="2" />
+                  <path d="M8 11V7a4 4 0 0 1 7.8-1.3" />
+                  <path d="M12 15.5v2" />
+                </svg></span>Unlock Advanced Controls
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div id="dashboard" hidden>
+        <section class="hero">
+          <div class="hero-pill"><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z" />
+                <path d="m9 11.5 2 2 4-4" />
+              </svg></span>Live telemetry</div>
+          <h1>Admin <span class="grad">Control Room</span></h1>
+          <p>Every number below is fetched live from the Axelr backend. Use the refresh button to pull fresh data.</p>
+          <div class="hero-meta">
+            <span class="hero-meta-item"
+              ><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span id="last-updated">—</span></span
+            >
+            <span class="hero-meta-item"
+              ><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h1.5"/></svg></span><span id="provider-count">—</span></span
+            >
+          </div>
+        </section>
+
+        <section class="kpi-grid" aria-label="Key metrics">
+          <article class="kpi-card">
+            <div class="kpi-icon"><span class="ax-icon" aria-hidden="true" style="width:21px;height:21px"><svg viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9" cy="8" r="3.5" />
+                  <path d="M2.5 20c.6-3.4 3.2-5 6.5-5s5.9 1.6 6.5 5M16 4.6a3.5 3.5 0 0 1 0 6.8M17.5 15.3c2.2.5 3.6 2 4 4.7" />
+                </svg></span></div>
+            <div class="kpi-label">Total Users</div>
+            <div class="kpi-value accent" id="kpi-total-users">—</div>
+            <div class="kpi-trend" id="trend-total-users">+0% from last week</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-icon"><span class="ax-icon" aria-hidden="true" style="width:21px;height:21px"><svg viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.5 10h-15Z" />
+                </svg></span></div>
+            <div class="kpi-label">Pro Subscribers</div>
+            <div class="kpi-value accent" id="kpi-pro-users">—</div>
+            <div class="kpi-trend" id="trend-pro-users">+0% from last week</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-icon"><span class="ax-icon" aria-hidden="true" style="width:21px;height:21px"><svg viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="3" width="14" height="18" rx="1" />
+                  <path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3" />
+                </svg></span></div>
+            <div class="kpi-label">Business Subs</div>
+            <div class="kpi-value accent" id="kpi-business-users">—</div>
+            <div class="kpi-trend" id="trend-business-users">+0% from last week</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-icon"><span class="ax-icon" aria-hidden="true" style="width:21px;height:21px"><svg viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />
+                </svg></span></div>
+            <div class="kpi-label">Total Chats</div>
+            <div class="kpi-value" id="kpi-total-chats">—</div>
+            <div class="kpi-trend" id="trend-total-chats">+0% from last week</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-icon"><span class="ax-icon" aria-hidden="true" style="width:21px;height:21px"><svg viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z" />
+                </svg></span></div>
+            <div class="kpi-label">Today's Queries</div>
+            <div class="kpi-value" id="kpi-daily-queries">—</div>
+            <div class="kpi-trend positive">Live</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-icon"><span class="ax-icon" aria-hidden="true" style="width:21px;height:21px"><svg viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="8" ry="3" />
+                  <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5" />
+                  <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+                </svg></span></div>
+            <div class="kpi-label">Storage Used</div>
+            <div class="kpi-value" id="kpi-storage">—</div>
+            <div class="kpi-trend">of total allocated</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-icon" style="background: var(--teal-soft); color: var(--teal)">
+              <span class="ax-icon" aria-hidden="true" style="width:21px;height:21px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg></span>
+            </div>
+            <div class="kpi-label">Current Online</div>
+            <div class="kpi-value accent" id="kpi-current-online">—</div>
+            <div class="kpi-trend positive">Currently active</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-icon" style="background: var(--amber-soft); color: var(--amber)">
+              <span class="ax-icon" aria-hidden="true" style="width:21px;height:21px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />
+                </svg></span>
+            </div>
+            <div class="kpi-label">Active Chats</div>
+            <div class="kpi-value" id="kpi-active-chats">—</div>
+            <div class="kpi-trend">Processing</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-icon" style="background: rgba(59, 130, 246, 0.14); color: #3b82f6">
+              <span class="ax-icon" aria-hidden="true" style="width:21px;height:21px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 19a9 9 0 1 1 14 0" />
+                  <path d="m12 13 4-4" />
+                  <path d="M12 21h.01" />
+                </svg></span>
+            </div>
+            <div class="kpi-label">Avg Response</div>
+            <div class="kpi-value" id="kpi-avg-response">—</div>
+            <div class="kpi-trend">milliseconds</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-icon" style="background: rgba(168, 85, 247, 0.14); color: #a855f7">
+              <span class="ax-icon" aria-hidden="true" style="width:21px;height:21px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="2" />
+                  <path d="M2 10h20" />
+                </svg></span>
+            </div>
+            <div class="kpi-label">MRR</div>
+            <div class="kpi-value accent" id="kpi-mrr">—</div>
+            <div class="kpi-trend" id="trend-mrr">Monthly Recurring Revenue</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-icon" style="background: rgba(236, 72, 153, 0.14); color: #ec4899">
+              <span class="ax-icon" aria-hidden="true" style="width:21px;height:21px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m3 17 6-6 4 4 8-8" />
+                  <path d="M15 7h6v6" />
+                </svg></span>
+            </div>
+            <div class="kpi-label">Today's Revenue</div>
+            <div class="kpi-value" id="kpi-daily-revenue">—</div>
+            <div class="kpi-trend positive">Revenue today</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-icon" style="background: rgba(34, 211, 238, 0.14); color: #22d3ee">
+              <span class="ax-icon" aria-hidden="true" style="width:21px;height:21px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="10" cy="8" r="3.5" />
+                  <path d="M3.5 20c.6-3.2 3.2-5 6.5-5 1.2 0 2.3.25 3.3.75M18 14v6M15 17h6" />
+                </svg></span>
+            </div>
+            <div class="kpi-label">New Signups (7d)</div>
+            <div class="kpi-value" id="kpi-new-signups">—</div>
+            <div class="kpi-trend" id="trend-new-signups">vs previous week</div>
+          </article>
+        </section>
+
+        <section class="panel" aria-labelledby="providers-title">
+          <div class="panel-head">
+            <h2 id="providers-title">AI Provider Health</h2>
+            <span class="panel-sub">Sorted by status · refresh to re-poll</span>
+          </div>
+          <div class="provider-table-wrap">
+            <table class="provider-table">
+              <thead>
+                <tr>
+                  <th scope="col">Provider</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Daily</th>
+                  <th scope="col">Total</th>
+                  <th scope="col">Capacity</th>
+                </tr>
+              </thead>
+              <tbody id="provider-tbody">
+                <tr>
+                  <td colspan="5" style="text-align: center; padding: 24px; color: var(--text-dim)"><span class="ax-spin"
+                      aria-hidden="true"></span> Loading</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="infra-title">
+          <div class="panel-head">
+            <h2 id="infra-title">Infrastructure Health</h2>
+            <span class="panel-sub">Server resources · real-time</span>
+          </div>
+          <div class="infra-grid">
+            <div class="infra-card">
+              <div class="infra-header">
+                <span class="ax-icon" aria-hidden="true" style="width:19px;height:19px;color: var(--teal)"><svg viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="5" width="14" height="14" rx="2" />
+                    <rect x="9.5" y="9.5" width="5" height="5" rx="1" />
+                    <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" />
+                  </svg></span><span class="infra-label">Memory</span>
+              </div>
+              <div class="infra-value" id="infra-memory">—</div>
+              <div class="infra-bar"><div class="infra-fill" id="infra-memory-fill" style="width: 0%"></div></div>
+            </div>
+            <div class="infra-card">
+              <div class="infra-header">
+                <span class="ax-icon" aria-hidden="true" style="width:19px;height:19px;color: var(--amber)"><svg viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="5" width="14" height="14" rx="2" />
+                    <rect x="9.5" y="9.5" width="5" height="5" rx="1" />
+                    <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" />
+                  </svg></span><span class="infra-label">CPU Load</span>
+              </div>
+              <div class="infra-value" id="infra-cpu">—</div>
+              <div class="infra-bar"><div class="infra-fill" id="infra-cpu-fill" style="width: 0%"></div></div>
+            </div>
+            <div class="infra-card">
+              <div class="infra-header">
+                <span class="ax-icon" aria-hidden="true" style="width:19px;height:19px;color: var(--emerald)"><svg viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="5" rx="8" ry="3" />
+                    <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5" />
+                    <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+                  </svg></span><span class="infra-label">Disk</span>
+              </div>
+              <div class="infra-value" id="infra-disk">—</div>
+              <div class="infra-bar"><div class="infra-fill" id="infra-disk-fill" style="width: 0%"></div></div>
+            </div>
+            <div class="infra-card">
+              <div class="infra-header">
+                <span class="ax-icon" aria-hidden="true" style="width:19px;height:19px;color: #a855f7"><svg viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12h4l2.5-6 4 12L16 12h5" />
+                  </svg></span><span class="infra-label">Network I/O</span>
+              </div>
+              <div class="infra-value" id="infra-network">—</div>
+              <div class="infra-stats" id="infra-network-stats">↑ 0 MB/s ↓ 0 MB/s</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="activity-title">
+          <div class="panel-head">
+            <h2 id="activity-title">Recent Activity</h2>
+            <span class="panel-sub">Live user actions · 24h</span>
+          </div>
+          <div class="activity-feed" id="activity-feed">
+            <div class="activity-loading"><span class="ax-spin" aria-hidden="true"></span> Loading activity</div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="errors-title">
+          <div class="panel-head">
+            <h2 id="errors-title">Error Tracking</h2>
+            <span class="panel-sub">System errors · warnings</span>
+          </div>
+          <div class="errors-grid">
+            <div class="error-stat">
+              <div class="error-count" id="error-critical">0</div>
+              <div class="error-label critical">Critical</div>
+            </div>
+            <div class="error-stat">
+              <div class="error-count" id="error-warnings">0</div>
+              <div class="error-label warning">Warnings</div>
+            </div>
+            <div class="error-stat">
+              <div class="error-count" id="error-api">0</div>
+              <div class="error-label api">API Failures</div>
+            </div>
+            <div class="error-stat">
+              <div class="error-count" id="error-rate-limits">0</div>
+              <div class="error-label rate">Rate Limits</div>
+            </div>
+          </div>
+          <div class="errors-list" id="errors-list">
+            <div class="error-item" style="text-align: center; padding: 16px; color: var(--text-dim)">
+              No recent errors
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="sessions-title">
+          <div class="panel-head">
+            <h2 id="sessions-title">Active Sessions</h2>
+            <span class="panel-sub">Currently connected · real-time</span>
+          </div>
+          <div class="sessions-table-wrap">
+            <table class="sessions-table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Plan</th>
+                  <th>Duration</th>
+                  <th>Action</th>
+                  <th>Location</th>
+                  <th>Since</th>
+                </tr>
+              </thead>
+              <tbody id="sessions-tbody">
+                <tr>
+                  <td colspan="6" style="text-align: center; padding: 24px; color: var(--text-dim)">
+                    <span class="ax-spin" aria-hidden="true"></span> Loading sessions
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="tier-title">
+          <div class="panel-head">
+            <h2 id="tier-title">Tier Management</h2>
+            <span class="panel-sub">Preview · grant · provision</span>
+          </div>
+
+          <div class="tier-mgmt-grid">
+            <div class="tier-mgmt-card">
+              <div class="tier-mgmt-head">
+                <span class="ax-icon" aria-hidden="true" style="width:20px;height:20px;color: var(--amber)"><svg viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg></span>
+                <h3>Preview User Experience</h3>
+              </div>
+              <p class="tier-mgmt-desc">Switch tiers to see exactly what users will experience.</p>
+              <select id="preview-tier-select" class="form-control">
+                <option value="free">Free Tier</option>
+                <option value="pro">Pro Tier</option>
+                <option value="business">Business Tier</option>
+              </select>
+              <button id="switch-preview-tier-btn" class="btn btn-primary">
+                <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m17 3 3 3-3 3M20 6H8a4 4 0 0 0-4 4M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4" />
+                  </svg></span>Switch Preview Tier
+              </button>
+              <div id="preview-status" class="form-hint"></div>
+            </div>
+
+            <div class="tier-mgmt-card">
+              <div class="tier-mgmt-head">
+                <span class="ax-icon" aria-hidden="true" style="width:20px;height:20px;color: var(--emerald)"><svg viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z" />
+                    <path d="m9 11.5 2 2 4-4" />
+                  </svg></span>
+                <h3>Grant Tier to User</h3>
+              </div>
+              <p class="tier-mgmt-desc">Manually provision Pro / Business access.</p>
+              <form id="grant-tier-form" class="tier-mgmt-form">
+                <input
+                  type="email"
+                  id="grant-user-email"
+                  placeholder="user@example.com"
+                  required
+                  class="form-control"
+                />
+                <select id="grant-tier-select" required class="form-control">
+                  <option value="">Select Tier</option>
+                  <option value="pro">Pro Tier</option>
+                  <option value="business">Business Tier</option>
+                  <option value="free">Reset to Free</option>
+                </select>
+                <input type="text" id="grant-reason" placeholder="Reason (optional)" class="form-control" />
+                <input type="datetime-local" id="grant-expires-at" class="form-control" />
+                <button type="submit" class="btn btn-primary btn-emerald">
+                  <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.5 10h-15Z" />
+                    </svg></span>Grant Tier Access
+                </button>
+                <div id="grant-status" class="form-hint"></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="tier-mgmt-users">
+            <div class="tier-mgmt-users-head">
+              <h3>Users with Manually Provisioned Tiers</h3>
+              <button id="refresh-users-btn" class="icon-btn" title="Refresh user list">
+                <span class="ax-icon" aria-hidden="true" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                    <path d="M21 3v6h-6" />
+                  </svg></span>
+              </button>
+            </div>
+            <div class="sessions-table-wrap">
+              <table class="sessions-table">
+                <thead>
+                  <tr>
+                    <th>User Email</th>
+                    <th>Tier</th>
+                    <th>Provisioned By</th>
+                    <th>Provisioned At</th>
+                    <th>Expires At</th>
+                    <th>Reason</th>
+                  </tr>
+                </thead>
+                <tbody id="managed-users-tbody">
+                  <tr>
+                    <td colspan="6" style="text-align: center; padding: 24px; color: var(--text-dim)"><span class="ax-spin"
+                        aria-hidden="true"></span> Loading</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <div class="footer-note"><span id="revision">Axelr Admin · v25.0</span></div>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+        // Icons: same inline SVG system as 00-core.js. No icon font.
+        const AX_ICON_PATHS = {
+          card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+          info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+          lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+          lockOpen: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.8-1.3"/><path d="M12 15.5v2"/>',
+          message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/>',
+          moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>',
+          settings: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+          sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+          userPlus: '<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.6-3.2 3.2-5 6.5-5 1.2 0 2.3.25 3.3.75M18 14v6M15 17h6"/>'
+        };
+        const AX_ICON_NAMES = { person_add: 'userPlus', chat: 'message', payments: 'card', light_mode: 'sun', dark_mode: 'moon', lock_open: 'lockOpen' };
+        const axSvgInner = (name) => {
+          const p = AX_ICON_PATHS[AX_ICON_NAMES[name] || name];
+          return p ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>' : '';
+        };
+        const axIcon = (name, size) =>
+          '<span class="ax-icon" aria-hidden="true" style="width:' + (size || 16) + 'px;height:' + (size || 16) + 'px">' + axSvgInner(name) + '</span>';
+
+
+        // ═══════════════════════════════════════════════════════════════════
+        //  CONSTANTS — single source of truth (BUG 1 fix)
+        // ═══════════════════════════════════════════════════════════════════
+        var API_BASE =
+          location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+            ? 'http://localhost:8080'
+            : 'https://axelr-backend.onrender.com';
+        var ADMIN_EMAIL = 'shanh1346@gmail.com';
+        var ADMIN_PIN = '2009'; // ← ONLY declaration. Do not re-declare.
+        var $ = function (s, r) {
+          return (r || document).querySelector(s);
+        };
+
+        function getAuthToken() {
+          var keys = ['google_auth_token', 'auth_token', 'axelr_auth_token'];
+          for (var i = 0; i < keys.length; i++) {
+            try {
+              var v = localStorage.getItem(keys[i]);
+              if (v) return v;
+            } catch (e) {}
+          }
+          return '';
+        }
+
+        // ═══════════════════════════════════════════════════════════════════
+        //  fetchJSON — single definition. POST when body provided.
+        // ═══════════════════════════════════════════════════════════════════
+        async function fetchJSON(path, token, body) {
+          var headers = { 'Content-Type': 'application/json' };
+          if (token) headers['Authorization'] = 'Bearer ' + token;
+          var options = { headers: headers, method: 'GET' };
+          if (body !== undefined && body !== null) {
+            options.method = 'POST';
+            options.body = JSON.stringify(body);
+          }
+          var res = await fetch(API_BASE + path, options);
+          if (!res.ok) {
+            var errText = '';
+            try {
+              errText = await res.text();
+            } catch (e) {}
+            var err = new Error('HTTP ' + res.status + (errText ? ': ' + errText : ''));
+            err.status = res.status;
+            throw err;
+          }
+          return res.json();
+        }
+
+        // ═══════════════════════════════════════════════════════════════════
+        //  HELPERS
+        // ═══════════════════════════════════════════════════════════════════
+        function formatNumber(n) {
+          return n === null || n === undefined ? '—' : Number(n).toLocaleString('en-IN');
+        }
+        function capitalize(s) {
+          return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+        }
+        function escapeHtml(t) {
+          if (!t) return '';
+          var d = document.createElement('div');
+          d.textContent = t;
+          return d.innerHTML;
+        }
+        function statusClass(st) {
+          if (!st) return 'unknown';
+          var s = String(st).toLowerCase();
+          if (['healthy', 'ok', 'up', 'active'].indexOf(s) > -1) return 'healthy';
+          if (['degraded', 'warning', 'slow', 'limited'].indexOf(s) > -1) return 'degraded';
+          if (['down', 'error', 'offline', 'failed'].indexOf(s) > -1) return 'down';
+          return 'unknown';
+        }
+        function timeAgo(ts) {
+          if (!ts) return '—';
+          var diff = Math.floor((Date.now() - new Date(ts).getTime()) / 1000);
+          if (diff < 60) return 'Just now';
+          if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
+          if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
+          if (diff < 604800) return Math.floor(diff / 86400) + 'd ago';
+          return new Date(ts).toLocaleDateString();
+        }
+        function formatDuration(ms) {
+          if (!ms) return '—';
+          var s = Math.floor(ms / 1000),
+            m = Math.floor(s / 60),
+            h = Math.floor(m / 60);
+          if (h > 0) return h + 'h ' + (m % 60) + 'm';
+          if (m > 0) return m + 'm ' + (s % 60) + 's';
+          return s + 's';
+        }
+        function animateValue(el, end, duration) {
+          if (!el) return;
+          var start = 0,
+            t0 = performance.now(),
+            dur = duration || 800;
+          function step(t) {
+            var p = Math.min((t - t0) / dur, 1);
+            var e = 1 - Math.pow(1 - p, 3);
+            el.textContent = formatNumber(Math.floor(start + (end - start) * e));
+            if (p < 1) requestAnimationFrame(step);
+            else el.textContent = formatNumber(end);
+          }
+          requestAnimationFrame(step);
+        }
+
+        // ═══════════════════════════════════════════════════════════════════
+        //  RENDERERS
+        // ═══════════════════════════════════════════════════════════════════
+        function renderKPIs(d) {
+          animateValue($('#kpi-total-users'), d.totalUsers || 0);
+          animateValue($('#kpi-pro-users'), d.proUsers || 0);
+          animateValue($('#kpi-business-users'), d.businessUsers || 0);
+          animateValue($('#kpi-total-chats'), d.totalChats || 0);
+          animateValue($('#kpi-daily-queries'), d.dailyQueries || 0);
+          var sm = d.metrics && d.metrics.totalBytesMB;
+          $('#kpi-storage').textContent = sm !== undefined && sm !== null ? Number(sm).toFixed(1) + ' MB' : '—';
+          animateValue($('#kpi-current-online'), d.currentOnlineUsers || 0);
+          animateValue($('#kpi-active-chats'), d.activeChats || 0);
+          $('#kpi-avg-response').textContent = formatNumber(d.avgResponseMs || 0);
+          $('#kpi-mrr').textContent = '$' + formatNumber(d.mrr || 0);
+          $('#kpi-daily-revenue').textContent = '$' + formatNumber(d.dailyRevenue || 0);
+          animateValue($('#kpi-new-signups'), d.newSignups7d || 0);
+        }
+
+        function renderProviders(d) {
+          var tbody = $('#provider-tbody');
+          var statusMap = d.providerStatus || {};
+          var quota = d.aiQuota || {};
+          var entries = Object.entries(statusMap);
+          if (!entries.length) {
+            tbody.innerHTML =
+              '<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text-dim)">No providers reported.</td></tr>';
+            $('#provider-count').textContent = '0 providers';
+            return;
+          }
+          var order = { healthy: 0, degraded: 1, down: 2, unknown: 3 };
+          entries.sort(function (a, b) {
+            return (
+              (order[statusClass(a[1] && a[1].status)] || 9) - (order[statusClass(b[1] && b[1].status)] || 9) ||
+              a[0].localeCompare(b[0])
+            );
+          });
+          var frag = document.createDocumentFragment();
+          entries.forEach(function (e) {
+            var name = e[0],
+              status = e[1] && e[1].status,
+              cn = capitalize(name);
+            var daily = quota['daily' + cn] || 0,
+              total = quota[name] || 0,
+              limit = quota[name + 'Limit'] || 0;
+            var pct = limit > 0 ? Math.min(100, (daily / limit) * 100) : 0;
+            var barCls = pct > 85 ? ' danger' : pct > 60 ? ' warn' : '';
+            var tr = document.createElement('tr');
+            tr.innerHTML =
+              '<td><span class="provider-name">' +
+              escapeHtml(name) +
+              '</span></td>' +
+              '<td><span class="status-pill ' +
+              statusClass(status) +
+              '">' +
+              escapeHtml(status || 'unknown') +
+              '</span></td>' +
+              '<td><span class="provider-num">' +
+              formatNumber(daily) +
+              '</span></td>' +
+              '<td><span class="provider-num">' +
+              formatNumber(total) +
+              '</span></td>' +
+              '<td>' +
+              (limit > 0
+                ? '<div class="capacity"><div class="capacity-bar"><div class="capacity-fill' +
+                  barCls +
+                  '" style="width:' +
+                  pct.toFixed(1) +
+                  '%"></div></div><span class="capacity-label">' +
+                  Math.round(pct) +
+                  '% of ' +
+                  formatNumber(limit) +
+                  '/day</span></div>'
+                : '<span class="capacity-label" style="color:var(--text-dim)">no cap</span>') +
+              '</td>';
+            frag.appendChild(tr);
+          });
+          tbody.innerHTML = '';
+          tbody.appendChild(frag);
+          $('#provider-count').textContent = entries.length + ' provider' + (entries.length === 1 ? '' : 's');
+        }
+
+        function renderInfra(d) {
+          if (!d.infra) return;
+          var m = d.infra.memory || 0,
+            c = d.infra.cpu || 0,
+            k = d.infra.disk || 0;
+          $('#infra-memory').textContent = m.toFixed(1) + '%';
+          $('#infra-memory-fill').style.width = m + '%';
+          $('#infra-cpu').textContent = c.toFixed(1) + '%';
+          $('#infra-cpu-fill').style.width = c + '%';
+          $('#infra-disk').textContent = k.toFixed(1) + '%';
+          $('#infra-disk-fill').style.width = k + '%';
+          var up = d.infra.networkUp || 0,
+            dn = d.infra.networkDown || 0;
+          $('#infra-network').textContent = (up + dn).toFixed(1) + ' MB/s';
+          $('#infra-network-stats').textContent = '↑ ' + up.toFixed(2) + ' MB/s ↓ ' + dn.toFixed(2) + ' MB/s';
+        }
+
+        function renderActivity(d) {
+          var feed = $('#activity-feed');
+          if (!d.recentActivity || !d.recentActivity.length) {
+            feed.innerHTML =
+              '<div style="text-align:center;padding:24px;color:var(--text-dim)">No recent activity</div>';
+            return;
+          }
+          var icons = { user: 'person_add', chat: 'chat', payment: 'payments', system: 'settings' };
+          var frag = document.createDocumentFragment();
+          d.recentActivity.slice(0, 50).forEach(function (a) {
+            var cls = icons[a.type] ? a.type : 'system';
+            var el = document.createElement('div');
+            el.className = 'activity-item';
+            el.innerHTML =
+              '<div class="activity-icon ' +
+              cls +
+            '">' +
+            axIcon(icons[a.type] || 'info', 18) +
+            '</div>' +
+              '<div class="activity-content"><div class="activity-title">' +
+              escapeHtml(a.title) +
+              '</div>' +
+              '<div class="activity-time">' +
+              timeAgo(a.timestamp) +
+              '</div></div>';
+            frag.appendChild(el);
+          });
+          feed.innerHTML = '';
+          feed.appendChild(frag);
+        }
+
+        function renderErrors(d) {
+          if (!d.errors) return;
+          animateValue($('#error-critical'), d.errors.critical || 0, 500);
+          animateValue($('#error-warnings'), d.errors.warnings || 0, 500);
+          animateValue($('#error-api'), d.errors.apiFailures || 0, 500);
+          animateValue($('#error-rate-limits'), d.errors.rateLimits || 0, 500);
+          var list = $('#errors-list');
+          if (!d.errors.recent || !d.errors.recent.length) {
+            list.innerHTML =
+              '<div class="error-item" style="text-align:center;padding:16px;color:var(--text-dim)">No recent errors</div>';
+            return;
+          }
+          var frag = document.createDocumentFragment();
+          d.errors.recent.slice(0, 20).forEach(function (err) {
+            var el = document.createElement('div');
+            el.className = 'error-item';
+            el.innerHTML =
+              '<div style="flex:1">' +
+              '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">' +
+              '<span class="status-dot" style="background:' +
+              (err.severity === 'critical' ? 'var(--red)' : 'var(--amber)') +
+              '"></span>' +
+              '<span style="font-weight:600">' +
+              escapeHtml(err.message) +
+              '</span>' +
+              '</div>' +
+              '<div style="font-size:12px;color:var(--text-dim)">' +
+              escapeHtml(err.context || '') +
+              ' · ' +
+              timeAgo(err.timestamp) +
+              '</div>' +
+              '</div>';
+            frag.appendChild(el);
+          });
+          list.innerHTML = '';
+          list.appendChild(frag);
+        }
+
+        function renderSessions(d) {
+          var tbody = $('#sessions-tbody');
+          if (!d.activeSessions || !d.activeSessions.length) {
+            tbody.innerHTML =
+              '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-dim)">No active sessions</td></tr>';
+            return;
+          }
+          var frag = document.createDocumentFragment();
+          d.activeSessions.slice(0, 100).forEach(function (s) {
+            var tr = document.createElement('tr');
+            tr.innerHTML =
+              '<td>' +
+              escapeHtml(s.userEmail || '—') +
+              '</td>' +
+              '<td><span class="plan-badge ' +
+              (s.plan || 'free') +
+              '">' +
+              capitalize(s.plan || 'free') +
+              '</span></td>' +
+              '<td>' +
+              formatDuration(s.duration || 0) +
+              '</td>' +
+              '<td>' +
+              escapeHtml(s.currentAction || 'Idle') +
+              '</td>' +
+              '<td>' +
+              escapeHtml(s.location || 'Unknown') +
+              '</td>' +
+              '<td>' +
+              timeAgo(s.connectedSince) +
+              '</td>';
+            frag.appendChild(tr);
+          });
+          tbody.innerHTML = '';
+          tbody.appendChild(frag);
+        }
+
+        // ═══════════════════════════════════════════════════════════════════
+        //  METRICS LOADER
+        // ═══════════════════════════════════════════════════════════════════
+        var autoRefreshInterval = null;
+        async function loadMetrics(token) {
+          var btn = $('#refresh-btn');
+          if (btn) btn.classList.add('spinning');
+          try {
+            var d = await fetchJSON('/api/admin/metrics', token);
+            renderKPIs(d);
+            renderProviders(d);
+            renderInfra(d);
+            renderActivity(d);
+            renderErrors(d);
+            renderSessions(d);
+            $('#last-updated').textContent = d.timestamp
+              ? 'Updated ' + new Date(d.timestamp).toLocaleTimeString()
+              : 'Updated just now';
+            $('#revision').textContent = 'Axelr Admin · v25.0 · ' + (d.revision || 'live');
+          } catch (err) {
+            console.error('[Admin] metrics fetch failed:', err);
+            var tb = $('#provider-tbody');
+            if (tb)
+              tb.innerHTML =
+                '<tr><td colspan="5" style="text-align:center;padding:24px;color:#f87171">Could not load metrics. Retrying</td></tr>';
+          } finally {
+            if (btn) btn.classList.remove('spinning');
+          }
+        }
+
+        function startAutoRefresh(token) {
+          if (autoRefreshInterval) clearInterval(autoRefreshInterval);
+          autoRefreshInterval = setInterval(function () {
+            loadMetrics(token);
+          }, 30000);
+          loadMetrics(token);
+        }
+
+        // ═══════════════════════════════════════════════════════════════════
+        //  TIER MANAGEMENT — single definition (BUG fix)
+        // ═══════════════════════════════════════════════════════════════════
+        function initTierManagement(token) {
+          var previewSelect = $('#preview-tier-select');
+          var previewStatus = $('#preview-status');
+          var switchBtn = $('#switch-preview-tier-btn');
+          var grantForm = $('#grant-tier-form');
+          var grantStatus = $('#grant-status');
+          var refreshUsersBtn = $('#refresh-users-btn');
+          var managedBody = $('#managed-users-tbody');
+
+          var currentPreviewTier = 'free';
+          try {
+            currentPreviewTier = localStorage.getItem('axelr_preview_tier') || 'free';
+          } catch (e) {}
+
+          function updatePreviewStatus() {
+            if (!previewStatus) return;
+            previewStatus.textContent = 'Previewing ' + capitalize(currentPreviewTier);
+            previewStatus.style.color = 'var(--amber)';
+          }
+          if (previewSelect) previewSelect.value = currentPreviewTier;
+          updatePreviewStatus();
+
+          async function loadManagedUsers() {
+            if (!managedBody) return;
+            try {
+              var users = await fetchJSON('/api/admin/users/list', token);
+              if (!users || !users.length) {
+                managedBody.innerHTML =
+                  '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-dim)">No users with manually provisioned tiers yet.</td></tr>';
+                return;
+              }
+              managedBody.innerHTML = users
+                .map(function (u) {
+                  var t = u.tier || 'free';
+                  var tcls = t === 'business' ? 'healthy' : t === 'pro' ? 'degraded' : '';
+                  return (
+                    '<tr>' +
+                    '<td>' +
+                    escapeHtml(u.email || '—') +
+                    '</td>' +
+                    '<td><span class="status-pill ' +
+                    tcls +
+                    '">' +
+                    capitalize(t) +
+                    '</span></td>' +
+                    '<td>' +
+                    escapeHtml(u.provisioned_by || '—') +
+                    '</td>' +
+                    '<td>' +
+                    (u.provisioned_at ? new Date(u.provisioned_at).toLocaleString() : '—') +
+                    '</td>' +
+                    '<td>' +
+                    (u.tier_expires_at ? new Date(u.tier_expires_at).toLocaleString() : 'Never') +
+                    '</td>' +
+                    '<td>' +
+                    escapeHtml(u.provision_reason || '—') +
+                    '</td>' +
+                    '</tr>'
+                  );
+                })
+                .join('');
+            } catch (err) {
+              managedBody.innerHTML =
+                '<tr><td colspan="6" style="text-align:center;padding:24px;color:#f87171">Failed to load users: ' +
+                escapeHtml(err.message) +
+                '</td></tr>';
+            }
+          }
+
+          if (switchBtn) {
+            switchBtn.addEventListener('click', async function () {
+              var selected = previewSelect.value;
+              try {
+                await fetchJSON('/api/admin/switch-view-tier', token, { tier: selected });
+                try {
+                  localStorage.setItem('axelr_preview_tier', selected);
+                } catch (e) {}
+                currentPreviewTier = selected;
+                updatePreviewStatus();
+                setTimeout(function () {
+                  location.reload();
+                }, 500);
+              } catch (err) {
+                previewStatus.textContent = 'Failed to switch tier: ' + err.message;
+                previewStatus.style.color = 'var(--red)';
+              }
+            });
+          }
+
+          if (grantForm) {
+            grantForm.addEventListener('submit', async function (e) {
+              e.preventDefault();
+              var email = $('#grant-user-email').value.trim();
+              var tier = $('#grant-tier-select').value;
+              var reason = $('#grant-reason').value.trim() || null;
+              var expiresAt = $('#grant-expires-at').value || null;
+              if (!email || !tier) {
+                grantStatus.textContent = 'Fill in the email and tier.';
+                grantStatus.style.color = 'var(--red)';
+                return;
+              }
+              try {
+                var result = await fetchJSON('/api/admin/users/grant-tier', token, {
+                  email: email,
+                  tier: tier,
+                  reason: reason,
+                  expires_at: expiresAt ? new Date(expiresAt).toISOString() : null,
+                });
+                grantStatus.textContent = (result && result.message) || 'Tier granted.';
+                grantStatus.style.color = 'var(--emerald)';
+                grantForm.reset();
+                loadManagedUsers();
+              } catch (err) {
+                grantStatus.textContent = 'Failed to grant tier: ' + err.message;
+                grantStatus.style.color = 'var(--red)';
+              }
+            });
+          }
+
+          if (refreshUsersBtn) refreshUsersBtn.addEventListener('click', loadManagedUsers);
+          loadManagedUsers();
+        }
+
+        // ═══════════════════════════════════════════════════════════════════
+        //  THEME
+        // ═══════════════════════════════════════════════════════════════════
+        function wireTheme() {
+          var btn = $('#theme-toggle');
+          if (!btn) return;
+          var icon = btn.querySelector('.ax-icon');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          function apply(isLight) {
+            document.body.classList.toggle('light-theme', isLight);
+            if (icon) icon.innerHTML = axSvgInner(isLight ? 'dark_mode' : 'light_mode');
+            btn.setAttribute('aria-pressed', String(isLight));
+            if (meta) meta.setAttribute('content', isLight ? '#f6f8fc' : '#0D0F12');
+          }
+          var stored = 'dark';
+          try {
+            stored = localStorage.getItem('axelr_theme') || 'dark';
+          } catch (e) {}
+          apply(stored === 'light');
+          btn.addEventListener('click', function () {
+            var next = !document.body.classList.contains('light-theme');
+            apply(next);
+            try {
+              localStorage.setItem('axelr_theme', next ? 'light' : 'dark');
+            } catch (e) {}
+          });
+        }
+
+        // ═══════════════════════════════════════════════════════════════════
+        //  SCREEN STATE
+        // ═══════════════════════════════════════════════════════════════════
+        function showOnly(id) {
+          ['loading', 'denied', 'pin-gate', 'dashboard'].forEach(function (k) {
+            var el = document.getElementById(k);
+            if (el) el.hidden = k !== id;
+          });
+        }
+        function showDashboard() {
+          showOnly('dashboard');
+          setTimeout(function () {
+            $('#dashboard').classList.add('visible');
+            progressiveReveal();
+          }, 50);
+        }
+        function progressiveReveal() {
+          var hero = document.querySelector('.hero');
+          if (hero) hero.classList.add('visible');
+          document.querySelectorAll('.kpi-card').forEach(function (c, i) {
+            setTimeout(
+              function () {
+                c.classList.add('visible');
+              },
+              80 * (i + 1)
+            );
+          });
+          document.querySelectorAll('.panel').forEach(function (p, i) {
+            setTimeout(
+              function () {
+                p.classList.add('visible');
+              },
+              200 + 150 * i
+            );
+          });
+        }
+
+        // ═══════════════════════════════════════════════════════════════════
+        //  REFRESH + UNLOCK WIRING (single flags)
+        // ═══════════════════════════════════════════════════════════════════
+        var refreshWired = false;
+        var unlockWired = false;
+        var systemUnlocked = false;
+
+        function wireRefresh(token) {
+          if (refreshWired) return;
+          var b = $('#refresh-btn');
+          if (!b) return;
+          b.addEventListener('click', function () {
+            loadMetrics(token);
+          });
+          refreshWired = true;
+        }
+
+        function wireUnlockSystem(token) {
+          if (unlockWired) return;
+          var unlockBtn = $('#unlock-system-btn');
+          var modal = $('#system-unlock-modal');
+          var closeBtn = $('#close-unlock-modal');
+          var form = $('#unlock-pin-form');
+          var input = $('#unlock-pin-input');
+          var errEl = $('#unlock-pin-error');
+          var attemptsEl = $('#unlock-pin-attempts');
+          if (!unlockBtn || !modal || !closeBtn || !form || !input) return;
+
+          var attempts = 3;
+
+          function updateButton() {
+            var ic = unlockBtn.querySelector('.ax-icon');
+            if (ic) ic.innerHTML = axSvgInner(systemUnlocked ? 'lock_open' : 'lock');
+            unlockBtn.setAttribute('aria-pressed', systemUnlocked ? 'true' : 'false');
+            unlockBtn.title = systemUnlocked
+              ? 'System unlocked — click to relock'
+              : 'Unlock advanced controls (PIN required)';
+          }
+          function resetForm() {
+            input.value = '';
+            if (errEl) {
+              errEl.hidden = true;
+              errEl.textContent = '';
+            }
+            attempts = 3;
+            if (attemptsEl) attemptsEl.textContent = String(attempts);
+          }
+          function openModal() {
+            if (systemUnlocked) {
+              systemUnlocked = false;
+              updateButton();
+              return;
+            }
+            resetForm();
+            modal.hidden = false;
+            requestAnimationFrame(function () {
+              try {
+                input.focus({ preventScroll: true });
+              } catch (e) {
+                input.focus();
+              }
+            });
+          }
+          function closeModal() {
+            modal.hidden = true;
+            resetForm();
+          }
+          function setErr(msg) {
+            if (!errEl) return;
+            if (!msg) {
+              errEl.hidden = true;
+              errEl.textContent = '';
+              return;
+            }
+            errEl.textContent = msg;
+            errEl.hidden = false;
+          }
+
+          unlockBtn.addEventListener('click', openModal);
+          closeBtn.addEventListener('click', closeModal);
+          modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeModal();
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !modal.hidden) closeModal();
+          });
+
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var v = String(input.value || '')
+              .replace(/\D/g, '')
+              .slice(0, 4);
+            if (!/^\d{4}$/.test(v)) {
+              setErr('Enter a valid 4-digit PIN.');
+              return;
+            }
+            if (v === ADMIN_PIN) {
+              setErr(null);
+              systemUnlocked = true;
+              updateButton();
+              closeModal();
+              document.querySelectorAll('.advanced-control').forEach(function (el) {
+                el.classList.add('enabled');
+              });
+              return;
+            }
+            attempts -= 1;
+            if (attemptsEl) attemptsEl.textContent = String(Math.max(attempts, 0));
+            input.value = '';
+            try {
+              input.focus();
+            } catch (e) {}
+            var card = modal.querySelector('.system-unlock-card');
+            if (card) {
+              card.classList.remove('shake');
+              void card.offsetWidth;
+              card.classList.add('shake');
+            }
+            if (attempts <= 0) {
+              setErr('Too many incorrect attempts. Cooldown 30s.');
+              unlockBtn.disabled = true;
+              setTimeout(function () {
+                unlockBtn.disabled = false;
+                resetForm();
+                closeModal();
+              }, 30000);
+            } else {
+              setErr('Incorrect PIN. ' + attempts + ' attempt' + (attempts === 1 ? '' : 's') + ' remaining.');
+            }
+          });
+
+          updateButton();
+          unlockWired = true;
+        }
+
+        // ═══════════════════════════════════════════════════════════════════
+        //  PIN GATE
+        // ═══════════════════════════════════════════════════════════════════
+        function showPinGate(token) {
+          showOnly('pin-gate');
+          refreshWired = false;
+          unlockWired = false;
+          systemUnlocked = false;
+
+          var gate = $('#pin-gate');
+          var form = $('#pin-form');
+          var input = $('#pin-input');
+          var errEl = $('#pin-error');
+          var attemptsEl = $('#pin-attempts');
+          var attempts = 5;
+
+          if (input) input.value = '';
+          if (errEl) {
+            errEl.hidden = true;
+            errEl.textContent = '';
+          }
+          if (attemptsEl) attemptsEl.textContent = String(attempts);
+          requestAnimationFrame(function () {
+            try {
+              input.focus({ preventScroll: true });
+            } catch (e) {
+              input.focus();
+            }
+          });
+
+          function setErr(msg) {
+            if (!errEl) return;
+            if (!msg) {
+              errEl.hidden = true;
+              errEl.textContent = '';
+              return;
+            }
+            errEl.textContent = msg;
+            errEl.hidden = false;
+          }
+
+          // Replace to remove prior listeners
+          var fresh = form.cloneNode(true);
+          form.parentNode.replaceChild(fresh, form);
+          form = fresh;
+          // Re-bind input/error/attempts after replace
+          input = form.querySelector('#pin-input');
+          errEl = form.querySelector('#pin-error') || errEl;
+
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var v = String(input.value || '')
+              .replace(/\D/g, '')
+              .slice(0, 4);
+            if (!/^\d{4}$/.test(v)) {
+              setErr('Enter the 4-digit admin PIN.');
+              return;
+            }
+
+            if (v === ADMIN_PIN) {
+              setErr(null);
+              showDashboard();
+              wireTheme();
+              wireRefresh(token);
+              wireUnlockSystem(token);
+              initTierManagement(token);
+              startAutoRefresh(token);
+              setTimeout(function () {
+                if (!unlockWired) wireUnlockSystem(token);
+              }, 500);
+              return;
+            }
+            attempts -= 1;
+            if (attemptsEl) attemptsEl.textContent = String(Math.max(attempts, 0));
+            input.value = '';
+            try {
+              input.focus();
+            } catch (e2) {}
+            if (gate) {
+              gate.classList.remove('shake');
+              void gate.offsetWidth;
+              gate.classList.add('shake');
+            }
+            if (attempts <= 0) {
+              setErr('Too many incorrect attempts. Wait 60 seconds.');
+              input.disabled = true;
+              var sb = form.querySelector('button[type="submit"]');
+              if (sb) sb.disabled = true;
+              setTimeout(function () {
+                attempts = 5;
+                if (attemptsEl) attemptsEl.textContent = String(attempts);
+                input.disabled = false;
+                if (sb) sb.disabled = false;
+                input.value = '';
+                setErr(null);
+                try {
+                  input.focus();
+                } catch (e3) {}
+              }, 60000);
+            } else {
+              setErr('Incorrect PIN. ' + attempts + ' attempt' + (attempts === 1 ? '' : 's') + ' remaining.');
+            }
+          });
+        }
+
+        // ═══════════════════════════════════════════════════════════════════
+        //  INIT
+        // ═══════════════════════════════════════════════════════════════════
+        async function init() {
+          wireTheme();
+          showOnly('loading');
+
+          var token = getAuthToken();
+          if (!token) {
+            showOnly('denied');
+            return;
+          }
+
+          var user;
+          try {
+            user = await fetchJSON('/api/user/profile', token);
+          } catch (err) {
+            console.error('[Admin] Profile fetch failed:', err);
+            showOnly('denied');
+            return;
+          }
+
+          var email = String(user.email || '').toLowerCase();
+          var isAdmin = user.isAdmin === true && email === ADMIN_EMAIL;
+          if (!isAdmin) {
+            showOnly('denied');
+            return;
+          }
+
+          $('#admin-email').textContent = user.email || ADMIN_EMAIL;
+
+          // Logout handler
+          var logout = $('#logout-btn');
+          if (logout)
+            logout.addEventListener('click', function () {
+              try {
+                localStorage.removeItem('google_auth_token');
+                localStorage.removeItem('auth_token');
+                localStorage.removeItem('axelr_auth_token');
+              } catch (e) {}
+              location.href = '/index.html';
+            });
+
+          showPinGate(token);
+        }
+
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local AI Models — AXELR AI</title>
+
+  <!-- ── Meta ─────────────────────────────────────────────────────────── -->
+  <meta name="description"
+    content="Run AI models locally in your browser. Chat, data, and design tools powered by your own device — no credits, no servers, 100% private." />
+  <meta name="theme-color" content="#070a13" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://axelr.in/favicon.png?v=cyan1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://axelr.in/favicon.png?v=cyan1" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Local AI Models — AXELR AI" />
+  <meta property="og:description"
+    content="The zero-limit local AI workspace for chat, data & design. Unlimited productivity in your browser — no credits, no servers, 100% private." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Local AI Models — AXELR AI" />
+  <meta name="twitter:description"
+    content="Run AI models locally in your browser. Chat, data, and design tools powered by your own device." />
+
+  <!-- ── Preconnect (fonts) ───────────────────────────────────────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- ── Stylesheets ──────────────────────────────────────────────────── -->
+  <link rel="stylesheet" href="css/00-tokens.css" />
+  <link rel="stylesheet" href="css/05-brand.css" />
+  <link rel="stylesheet" href="css/pages/local.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- ── Critical a11y & polish (self-contained) ──────────────────────── -->
+  <style>
+    /* Skip link — visible only on keyboard focus */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 9999;
+      padding: .75rem 1.25rem;
+      background: #111;
+      color: #fff;
+      font-weight: 600;
+      border-radius: 0 0 .5rem 0;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 0;
+    }
+
+    /* Consistent, visible focus ring */
+    :where(a, button, input, summary, [tabindex]):focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+      border-radius: .25rem;
+    }
+
+    /* Logo cloud — monochrome by default, brand colour on hover */
+    .logo-item {
+      --brand: currentColor;
+      transition: color .25s ease, transform .25s ease;
+    }
+
+    .logo-item:hover {
+      color: var(--brand);
+      transform: translateY(-1px);
+    }
+
+    .logo-item .logo-icon {
+      transition: color .25s ease;
+    }
+
+    /* Hero trust row */
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem 1.25rem;
+      list-style: none;
+      margin: 1.25rem 0 0;
+      padding: 0;
+      font-size: .8125rem;
+      opacity: .85;
+    }
+
+    .hero-trust li {
+      display: inline-flex;
+      align-items: center;
+      gap: .375rem;
+      white-space: nowrap;
+    }
+
+    .hero-trust .ax-icon {
+      font-size: 1.05em;
+      opacity: .8;
+    }
+
+    /* Footer */
+    .local-footer {
+      max-width: 1200px;
+      margin: 4rem auto 2rem;
+      padding: 1.75rem 1.5rem 2.5rem;
+      border-top: 1px solid rgba(128, 128, 128, .2);
+      font-size: .8125rem;
+      line-height: 1.6;
+      opacity: .8;
+    }
+
+    .local-footer__inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .local-footer__note {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      margin: 0;
+    }
+
+    .local-footer__note .ax-icon {
+      font-size: 1.1em;
+      opacity: .8;
+    }
+
+    .local-footer__meta {
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .local-footer a {
+      color: inherit;
+      text-underline-offset: 2px;
+    }
+
+    /* Tab panels: respect the hidden attribute even if a class is present */
+    .local-tab-panel[hidden] {
+      display: none !important;
+    }
+
+    /* Final promise */
+    .final-promise {
+      margin-top: 1.5rem;
+      padding: 1rem 1.25rem;
+      border-radius: .75rem;
+      background: rgba(var(--accent-rgb), .08);
+      border: 1px solid rgba(var(--accent-rgb), .2);
+    }
+
+    .final-promise p {
+      margin: 0;
+      font-size: .9375rem;
+      line-height: 1.6;
+    }
+
+    /* Honour reduced-motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+
+      .logo-item,
+      .logo-item .logo-icon {
+        transition: none;
+      }
+    }
+
+    .ax-icon{display:inline-flex;flex:none;align-items:center;justify-content:center;vertical-align:-3px}
+    .ax-icon svg{width:100%;height:100%;display:block}
+    .ax-spin{display:inline-block;flex:none;width:14px;height:14px;border-radius:50%;
+      border:2px solid currentColor;border-top-color:transparent;opacity:.75;
+      animation:ax-spin .7s linear infinite;vertical-align:-2px}
+    @keyframes ax-spin{to{transform:rotate(360deg)}}
+    .ax-thinking{display:inline-flex;align-items:center;gap:.55rem}
+    .ax-shimmer{background:linear-gradient(90deg,currentColor 40%,transparent 50%,currentColor 60%);
+      background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+      -webkit-text-fill-color:transparent;animation:ax-shimmer 1.6s linear infinite}
+    @keyframes ax-shimmer{to{background-position:-200% 0}}
+    @media (prefers-reduced-motion:reduce){.ax-spin,.ax-shimmer{animation:none}
+      .ax-shimmer{-webkit-text-fill-color:currentColor}}
+
+    .device-item .ax-icon,.local-tab .ax-icon{opacity:.85}
+    .search-box .ax-icon{opacity:.6}
+    .local-chat-welcome-icon .ax-icon{vertical-align:0}
+    .status-note .ax-icon{flex:none;margin-top:2px;opacity:.8}
+    .empty-state .ax-icon{opacity:.55}
+  </style>
+</head>
+
+<body class="local-page" id="local-root">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       HEADER
+       ══════════════════════════════════════════════════════════════════ -->
+  <header class="page-header">
+    <a class="axelr-lockup" href="https://axelr.in/" aria-label="AXELR — home">
+      <svg class="axelr-lockup__mark" viewBox="18 13 64 74" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 15 L20 32.5 L20 67.5 L50 85" stroke="var(--logo-stroke-primary)" stroke-width="6" stroke-linejoin="bevel"
+          fill="var(--logo-fill-primary)" />
+        <path d="M50 15 L80 32.5 L50 50 L80 67.5 L50 85" stroke="currentColor" stroke-width="6" stroke-linejoin="bevel"
+          fill="none" />
+        <path d="M20 32.5 L50 50 L20 67.5" stroke="var(--logo-stroke-secondary)" stroke-width="3" stroke-linejoin="bevel"
+          opacity="0.5" />
+      </svg>
+      <svg class="axelr-lockup__word" xmlns="http://www.w3.org/2000/svg" viewBox="85 10 597 206" role="img"
+        aria-label="AXELR">
+        <g fill="currentColor" fill-rule="evenodd">
+          <path
+            d="M369.1,126.7 L370.4,141.1 L510.3,139.3 L507.4,109.7 L495.8,86.3 L477.3,70.1 L449.7,61.1 L415.7,64.1 L393.7,76.1 L375.8,100.0 Z M514.7,12.7 L518.7,27.0 L518.9,211.6 L559.6,212.5 L560.5,13.7 Z M166.6,34.9 L96.6,200.7 L87.3,212.5 L134.3,212.6 L188.7,89.0 Z M166.6,12.2 L223.6,138.9 L273.0,139.6 L214.3,12.8 Z M568.2,62.7 L573.3,79.7 L573.3,199.0 L567.9,212.3 L611.6,212.5 L612.5,63.4 Z M370.0,153.0 L376.8,175.3 L393.3,197.2 L415.3,209.4 L439.3,213.3 L464.7,209.5 L485.0,198.3 L500.8,178.7 L508.4,156.4 L471.0,155.1 L459.7,174.3 L439.3,179.7 L421.1,172.2 L410.6,151.6 Z M296.1,139.4 L339.8,212.1 L392.5,212.3 L381.3,200.3 L344.2,139.6 Z M159.7,188.4 L246.3,188.7 L272.2,150.3 L175.7,149.9 Z M247.5,61.9 L259.6,75.7 L290.8,127.1 L339.9,127.3 L299.9,62.2 Z M679.7,62.4 L635.3,70.2 L622.4,75.7 L620.9,79.6 L624.3,81.0 L624.3,124.5 L635.0,110.9 L679.7,100.8 Z M287.5,148.3 L253.4,200.7 L242.1,212.3 L290.7,212.3 L294.8,210.0 L310.3,185.3 Z M393.4,61.9 L343.7,61.7 L340.7,63.3 L327.7,85.7 L350.0,122.0 L380.9,75.3 Z M410.6,123.7 L412.9,112.3 L417.8,102.7 L427.0,95.2 L436.7,92.7 L451.3,94.2 L459.7,99.4 L465.9,108.3 L469.0,123.0 L468.4,125.4 L413.0,126.0 Z"
+          />
+        </g>
+      </svg>
+    </a>
+    <a class="back-link" href="https://axelr.in/">
+      <span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg></span>
+      Back to workspace
+    </a>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       MAIN
+       ══════════════════════════════════════════════════════════════════ -->
+  <main class="local-main" id="main-content">
+
+    <!-- ── Hero ──────────────────────────────────────────────────────── -->
+    <section class="local-hero" aria-labelledby="hero-title">
+      <div class="hero-eyebrow">
+        <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="5" width="14" height="14" rx="2" />
+            <rect x="9.5" y="9.5" width="5" height="5" rx="1" />
+            <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" />
+          </svg></span>
+        <span>Local AI Workspace</span>
+      </div>
+      <h1 id="hero-title">Local AI Models</h1>
+      <p class="local-sub">
+        Run models on your own device, in this tab. No credits, no server round-trip,
+        and your prompts never leave the browser. Works offline after the first download.
+      </p>
+
+      <ul class="hero-trust" role="list">
+        <li>
+          <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="11" width="16" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg></span>
+          100% private — nothing leaves your device
+        </li>
+        <li>
+          <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z" />
+            </svg></span>
+          No credits, no rate limits
+        </li>
+        <li>
+          <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.5 19a4.5 4.5 0 1 1 .42-8.98 6 6 0 0 1 11.58 1.4A3.8 3.8 0 0 1 17.5 19Z" />
+              <path d="m3 3 18 18" />
+            </svg></span>
+          Works offline after first load
+        </li>
+      </ul>
+
+      <div class="company-logos">
+        <span class="logo-label">Models from leading AI companies:</span>
+        <div class="logo-grid" role="list">
+
+          <!-- OpenAI -->
+          <div class="logo-item" role="listitem" style="--brand:var(--text-main)">
+            <svg class="logo-icon openai" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path
+                d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.404 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6844 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3755-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654 2.602-1.4998 2.6114 1.5045v2.9995l-2.5972 1.4997-2.6162-1.5045z" />
+            </svg>
+            <span>OpenAI</span>
+          </div>
+
+          <!-- Qwen (Alibaba) -->
+          <div class="logo-item" role="listitem" style="--brand:#6f69f7">
+            <svg class="logo-icon qwen" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path fill="url(#qwen-fill)"
+                d="M12.604 1.34c.393.69.784 1.382 1.174 2.075a.18.18 0 0 0 .157.091h5.552c.174 0 .322.11.446.327l1.454 2.57c.19.337.24.478.024.837-.26.43-.513.864-.76 1.3l-.367.658c-.106.196-.223.28-.04.512l2.652 4.637c.172.301.111.494-.043.77-.437.785-.882 1.564-1.335 2.34-.159.272-.352.375-.68.37-.777-.016-1.552-.01-2.327.016a.099.099 0 0 0-.081.05 575.097 575.097 0 0 1-2.705 4.74c-.169.293-.38.363-.725.364-.997.003-2.002.004-3.017.002a.537.537 0 0 1-.465-.271l-1.335-2.323a.09.09 0 0 0-.083-.049H4.982c-.285.03-.553-.001-.805-.092l-1.603-2.77a.543.543 0 0 1-.002-.54l1.207-2.12a.198.198 0 0 0 0-.197 550.951 550.951 0 0 1-1.875-3.272l-.79-1.395c-.16-.31-.173-.496.095-.965.465-.813.927-1.625 1.387-2.436.132-.234.304-.334.584-.335a338.3 338.3 0 0 1 2.589-.001.124.124 0 0 0 .107-.063l2.806-4.895a.488.488 0 0 1 .422-.246c.524-.001 1.053 0 1.583-.006L11.704 1c.341-.003.724.032.9.34zm-3.432.403a.06.06 0 0 0-.052.03L6.254 6.788a.157.157 0 0 1-.135.078H3.253c-.056 0-.07.025-.041.074l5.81 10.156c.025.042.013.062-.034.063l-2.795.015a.218.218 0 0 0-.2.116l-1.32 2.31c-.044.078-.021.118.068.118l5.716.008c.046 0 .08.02.104.061l1.403 2.454c.046.081.092.082.139 0l5.006-8.76.783-1.382a.055.055 0 0 1 .096 0l1.424 2.53a.122.122 0 0 0 .107.062l2.763-.02a.04.04 0 0 0 .035-.02.041.041 0 0 0 0-.04l-2.9-5.086a.108.108 0 0 1 0-.113l.293-.507 1.12-1.977c.024-.041.012-.062-.035-.062H9.2c-.059 0-.073-.026-.043-.077l1.434-2.505a.107.107 0 0 0 0-.114L9.225 1.774a.06.06 0 0 0-.053-.031zm6.29 8.02c.046 0 .058.02.034.06l-.832 1.465-2.613 4.585a.056.056 0 0 1-.05.029.058.058 0 0 1-.05-.029L8.498 9.841c-.02-.034-.01-.052.028-.054l.216-.012 6.722-.012z" />
+              <defs>
+                <linearGradient id="qwen-fill" x1="0%" x2="100%" y1="0%" y2="0%">
+                  <stop offset="0%" stop-color="#6336e7" stop-opacity=".84" />
+                  <stop offset="100%" stop-color="#6f69f7" stop-opacity=".84" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <span>Alibaba Qwen</span>
+          </div>
+
+          <!-- Meta -->
+          <div class="logo-item" role="listitem" style="--brand:#0082FB">
+            <svg class="logo-icon meta" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="meta-logo-grad" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#0064E0" />
+                  <stop offset="1" stop-color="#0082FB" />
+                </linearGradient>
+              </defs>
+              <path fill="url(#meta-logo-grad)"
+                d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 2.776-2.897 2.776-.89 0-1.548-.516-1.548-1.667 0-.706.07-1.369.21-1.973.265-1.13.792-2.252 1.385-3.205.863-1.393 1.864-2.35 3.333-2.35z" />
+            </svg>
+            <span>Meta</span>
+            </div>
+
+            <!-- Mistral AI -->
+            <div class="logo-item" role="listitem" style="--brand:#FA500F">
+              <svg class="logo-icon mistral" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="3.429" y="3.429" width="3.429" height="3.429" fill="#FFD800" />
+                <rect x="17.143" y="3.429" width="3.429" height="3.429" fill="#FFD800" />
+                <rect x="3.429" y="6.857" width="6.857" height="3.429" fill="#FFAF00" />
+                <rect x="13.714" y="6.857" width="6.857" height="3.429" fill="#FFAF00" />
+                <rect x="3.429" y="10.286" width="17.143" height="3.429" fill="#FF8205" />
+                <rect x="3.429" y="13.714" width="3.429" height="3.429" fill="#FA500F" />
+                <rect x="10.286" y="13.714" width="3.429" height="3.429" fill="#FA500F" />
+                <rect x="17.143" y="13.714" width="3.429" height="3.429" fill="#FA500F" />
+                <rect x="0.000" y="17.143" width="10.286" height="3.429" fill="#E10500" />
+                <rect x="13.714" y="17.143" width="10.286" height="3.429" fill="#E10500" />
+            </svg>
+            <span>Mistral AI</span>
+          </div>
+
+          <!-- Google -->
+          <div class="logo-item" role="listitem" style="--brand:#4285F4">
+            <svg class="logo-icon google" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path fill="#4285F4"
+                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+              <path fill="#34A853"
+                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+              <path fill="#FBBC05"
+                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+              <path fill="#EA4335"
+                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+            </svg>
+            <span>Google</span>
+          </div>
+
+          <!-- Anthropic -->
+          <div class="logo-item" role="listitem" style="--brand:#CC785C">
+            <svg class="logo-icon anthropic" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path
+                d="M17.304 3.541h-3.672l6.696 16.918H24Zm-10.608 0L0 20.459h3.744l1.37-3.553h7.005l1.369 3.553h3.744L10.536 3.541Zm-.371 10.223L8.616 7.82l2.291 5.945Z" />
+            </svg>
+            <span>Anthropic</span>
+          </div>
+
+          <!-- Microsoft -->
+          <div class="logo-item" role="listitem" style="--brand:#00A4EF">
+            <svg class="logo-icon microsoft" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="2" y="2" width="9.3" height="9.3" fill="#F25022" />
+              <rect x="12.7" y="2" width="9.3" height="9.3" fill="#7FBA00" />
+              <rect x="2" y="12.7" width="9.3" height="9.3" fill="#00A4EF" />
+              <rect x="12.7" y="12.7" width="9.3" height="9.3" fill="#FFB900" />
+            </svg>
+            <span>Microsoft</span>
+          </div>
+<!-- DeepSeek -->
+<div class="logo-item" role="listitem" style="--brand:#4D6BFE">
+  <svg class="logo-icon deepseek" viewBox="0 0 24 24" fill="#4D6BFE" xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true">
+    <path
+      d="M23.748 4.651c-.254-.124-.364.113-.512.233-.051.04-.094.09-.137.137-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.155-.708-.311-.955-.65-.172-.24-.219-.509-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.094.172.187.129.323-.082.28-.18.553-.266.833-.055.179-.137.218-.328.14a5.5 5.5 0 0 1-1.737-1.179c-.857-.828-1.631-1.743-2.597-2.46a12 12 0 0 0-.689-.47c-.985-.957.13-1.743.387-1.836.27-.098.094-.433-.778-.428-.872.003-1.67.295-2.687.685a3 3 0 0 1-.465.136 9.6 9.6 0 0 0-2.883-.101c-1.885.21-3.39 1.1-4.497 2.622C.082 8.776-.231 10.854.152 13.02c.403 2.284 1.568 4.175 3.36 5.653 1.857 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.132-.284 4.994-1.86.47.234.962.328 1.78.398.629.058 1.235-.031 1.705-.129.735-.155.684-.836.418-.961-2.155-1.004-1.682-.595-2.112-.926 1.095-1.295 2.768-3.598 3.284-6.733.05-.346.115-.834.108-1.114-.004-.171.035-.238.23-.257a4.2 4.2 0 0 0 1.545-.475c1.397-.763 1.96-2.016 2.093-3.517.02-.23-.004-.467-.247-.588M11.58 18.168c-2.088-1.642-3.101-2.183-3.52-2.16-.39.024-.32.472-.234.763.09.288.207.487.371.74.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.168-1.361-.801-2.5-1.86-3.301-3.306-.775-1.393-1.225-2.888-1.299-4.482-.02-.385.094-.522.477-.592a4.7 4.7 0 0 1 1.53-.038c2.131.311 3.946 1.264 5.467 2.774.868.86 1.525 1.887 2.202 2.89.72 1.066 1.494 2.082 2.48 2.915.348.291.626.513.892.677-.802.09-2.14.109-3.055-.615zm1.001-6.44a.306.306 0 0 1 .415-.287.3.3 0 0 1 .113.074.3.3 0 0 1 .086.214c0 .17-.136.307-.308.307a.303.303 0 0 1-.306-.307m3.11 1.596c-.2.081-.4.151-.591.16a1.25 1.25 0 0 1-.798-.254c-.274-.23-.47-.358-.551-.758a1.7 1.7 0 0 1 .015-.588c.07-.327-.007-.537-.238-.727-.188-.156-.426-.199-.689-.199a.6.6 0 0 1-.254-.078.253.253 0 0 1-.114-.358 1 1 0 0 1 .192-.21c.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.392.451.462.576.685.915.176.264.336.536.446.848.066.194-.02.353-.25.45" />
+  </svg>
+  <span>DeepSeek</span>
+</div>
+
+<!-- Hugging Face -->
+<div class="logo-item" role="listitem" style="--brand:#ff9d0b">
+  <svg class="logo-icon huggingface" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path fill="#ff9d0b"
+      d="M2.25 11.535c0-3.407 1.847-6.554 4.844-8.258a9.822 9.822 0 0 1 9.687 0c2.997 1.704 4.844 4.851 4.844 8.258 0 5.266-4.337 9.535-9.687 9.535S2.25 16.8 2.25 11.535z" />
+    <path fill="#ffd21e"
+      d="M11.938 20.086c4.797 0 8.687-3.829 8.687-8.551 0-4.722-3.89-8.55-8.687-8.55-4.798 0-8.688 3.828-8.688 8.55 0 4.722 3.89 8.55 8.688 8.55z" />
+    <path fill="#ff323d"
+      d="M11.875 15.113c2.457 0 3.25-2.156 3.25-3.263 0-.576-.393-.394-1.023-.089-.582.283-1.365.675-2.224.675-1.798 0-3.25-1.693-3.25-.586 0 1.107.79 3.263 3.25 3.263h-.003z" />
+    <path fill="#3a3b45"
+      d="M14.76 9.21c.32.108.445.753.767.585.447-.233.707-.708.659-1.204a1.235 1.235 0 0 0-.879-1.059 1.262 1.262 0 0 0-1.33.394c.322.384.377.92.14 1.36-.153.283.638-.177.925-.079l-.002.003zm-5.887 0c-.32.108-.448.753-.768.585a1.226 1.226 0 0 1-.658-1.204c.048-.495.395-.913.878-1.059a1.262 1.262 0 0 1 1.33.394c.322.384.377.92.14 1.36-.152.283-.64-.177-.925-.079l.003.003zm1.12 5.34a2.166 2.166 0 0 1 1.325-1.106c.07-.02.144.06.219.171l.192.306c.069.1.139.175.209.175.074 0 .15-.074.223-.172l.205-.302c.08-.11.157-.188.234-.165.537.168.986.536 1.25 1.026.932-.724 1.275-1.905 1.275-2.633 0-.508-.306-.426-.81-.19l-.616.296c-.52.24-1.148.48-1.824.48-.676 0-1.302-.24-1.823-.48l-.589-.283c-.52-.248-.838-.342-.838.177 0 .703.32 1.831 1.187 2.56l.18.14z" />
+    <path fill="#ff9d0b"
+      d="M17.812 10.366a.806.806 0 0 0 .813-.8c0-.441-.364-.8-.813-.8a.806.806 0 0 0-.812.8c0 .442.364.8.812.8zm-11.624 0a.806.806 0 0 0 .812-.8c0-.441-.364-.8-.812-.8a.806.806 0 0 0-.813.8c0 .442.364.8.813.8zM4.515 13.073c-.405 0-.765.162-1.017.46a1.455 1.455 0 0 0-.333.925 1.801 1.801 0 0 0-.485-.074c-.387 0-.737.146-.985.409a1.41 1.41 0 0 0-.2 1.722 1.302 1.302 0 0 0-.447.694c-.06.222-.12.69.2 1.166a1.267 1.267 0 0 0-.093 1.236c.238.533.81.958 1.89 1.405l.24.096c.768.3 1.473.492 1.478.494.89.243 1.808.375 2.732.394 1.465 0 2.513-.443 3.115-1.314.93-1.342.842-2.575-.274-3.763l-.151-.154c-.692-.684-1.155-1.69-1.25-1.912-.195-.655-.71-1.383-1.562-1.383-.46.007-.889.233-1.15.605-.25-.31-.495-.553-.715-.694a1.87 1.87 0 0 0-.993-.312zm14.97 0c.405 0 .767.162 1.017.46.216.262.333.588.333.925.158-.047.322-.071.487-.074.388 0 .738.146.985.409a1.41 1.41 0 0 1 .2 1.722c.22.178.377.422.445.694.06.222.12.69-.2 1.166.244.37.279.836.093 1.236-.238.533-.81.958-1.889 1.405l-.239.096c-.77.3-1.475.492-1.48.494-.89.243-1.808.375-2.732.394-1.465 0-2.513-.443-3.115-1.314-.93-1.342-.842-2.575.274-3.763l.151-.154c.695-.684 1.157-1.69 1.252-1.912.195-.655.708-1.383 1.56-1.383.46.007.889.233 1.15.605.25-.31.495-.553.718-.694.244-.162.523-.265.814-.3l.176-.012z" />
+    <path fill="#ffd21e"
+      d="M9.785 20.132c.688-.994.638-1.74-.305-2.667-.945-.928-1.495-2.288-1.495-2.288s-.205-.788-.672-.714c-.468.074-.81 1.25.17 1.971.977.721-.195 1.21-.573.534-.375-.677-1.405-2.416-1.94-2.751-.532-.332-.907-.148-.782.541.125.687 2.357 2.35 2.14 2.707-.218.362-.983-.42-.983-.42S2.953 14.9 2.43 15.46c-.52.558.398 1.026 1.7 1.803 1.308.778 1.41.985 1.225 1.28-.187.295-3.07-2.1-3.34-1.083-.27 1.011 2.943 1.304 2.745 2.006-.2.7-2.265-1.324-2.685-.537-.425.79 2.913 1.718 2.94 1.725 1.075.276 3.813.859 4.77-.522zm4.432 0c-.687-.994-.64-1.74.305-2.667.943-.928 1.493-2.288 1.493-2.288s.205-.788.675-.714c.465.074.807 1.25-.17 1.971-.98.721.195 1.21.57.534.377-.677 1.407-2.416 1.94-2.751.532-.332.91-.148.782.541-.125.687-2.355 2.35-2.137 2.707.215.362.98-.42.98-.42S21.05 14.9 21.57 15.46c.52.558-.395 1.026-1.7 1.803-1.308.778-1.408.985-1.225 1.28.187.295 3.07-2.1 3.34-1.083.27 1.011-2.94 1.304-2.743 2.006.2.7 2.263-1.324 2.685-.537.423.79-2.912 1.718-2.94 1.725-1.077.276-3.815.859-4.77-.522z" />
+  </svg>
+  <span>Hugging Face</span>
+</div>
+</div>
+</div>
+<div class="final-promise">
+  <p><strong>Final promise:</strong> Axelr Local runs the best safe model for your device and plan. Spark for everyone,
+    Prime for stronger laptops, Apex for desktops, Master for workstations. Browser first, native companion when needed,
+    server fallback only when local is not possible.</p>
+      </div>
+    </section>
+
+    <!-- ── Device profile ────────────────────────────────────────────── -->
+    <section class="device-strip" aria-label="Device profile">
+      <div class="device-item"><span class="ax-icon" aria-hidden="true" style="width:18px;height:18px"><svg
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M5 19a9 9 0 1 1 14 0" />
+            <path d="m12 13 4-4" />
+            <path d="M12 21h.01" />
+          </svg></span>
+        <div><span class="label">Device grade</span><span class="value" id="dev-grade">…</span></div>
+      </div>
+      <div class="device-item"><span class="ax-icon" aria-hidden="true" style="width:18px;height:18px"><svg
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="m8.4 12.3 2.5 2.5 4.7-5.1" />
+          </svg></span>
+        <div><span class="label">Allowed class</span><span class="value" id="dev-allowed">…</span></div>
+      </div>
+      <div class="device-item"><span class="ax-icon" aria-hidden="true" style="width:18px;height:18px"><svg
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.5 10h-15Z" />
+          </svg></span>
+        <div><span class="label">Plan</span><span class="value" id="dev-plan">…</span></div>
+      </div>
+      <div class="device-item"><span class="ax-icon" aria-hidden="true" style="width:18px;height:18px"><svg
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="5" y="5" width="14" height="14" rx="2" />
+            <rect x="9.5" y="9.5" width="5" height="5" rx="1" />
+            <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" />
+          </svg></span>
+        <div><span class="label">CPU threads</span><span class="value" id="dev-cpu">…</span></div>
+      </div>
+      <div class="device-item"><span class="ax-icon" aria-hidden="true" style="width:18px;height:18px"><svg
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="5" y="5" width="14" height="14" rx="2" />
+            <rect x="9.5" y="9.5" width="5" height="5" rx="1" />
+            <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" />
+          </svg></span>
+        <div><span class="label">GPU</span><span class="value" id="dev-gpu">…</span></div>
+      </div>
+      <div class="device-item"><span class="ax-icon" aria-hidden="true" style="width:18px;height:18px"><svg
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="7" rx="2" />
+            <rect x="3" y="13" width="18" height="7" rx="2" />
+            <path d="M7 7.5h.01M7 16.5h.01" />
+          </svg></span>
+        <div><span class="label">RAM (browser bucket)</span><span class="value" id="dev-ram">…</span></div>
+      </div>
+      <div class="device-item"><span class="ax-icon" aria-hidden="true" style="width:18px;height:18px"><svg
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="5" r="2.5" />
+            <circle cx="5" cy="19" r="2.5" />
+            <circle cx="19" cy="19" r="2.5" />
+            <path d="M12 7.5 6 16.8M12 7.5l6 9.3M7.5 19h9" />
+          </svg></span>
+        <div><span class="label">GPU binding (real)</span><span class="value" id="dev-binding">…</span></div>
+      </div>
+      <div class="device-item"><span class="ax-icon" aria-hidden="true" style="width:18px;height:18px"><svg
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z" />
+            <path d="m9 11.5 2 2 4-4" />
+          </svg></span>
+        <div><span class="label">Safety ceiling</span><span class="value" id="dev-ceiling">…</span></div>
+      </div>
+      <div class="device-item"><span class="ax-icon" aria-hidden="true" style="width:18px;height:18px"><svg
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z" />
+          </svg></span>
+        <div><span class="label">shader-f16</span><span class="value" id="dev-f16">…</span></div>
+      </div>
+      <div class="device-item"><span class="ax-icon" aria-hidden="true" style="width:18px;height:18px"><svg
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M4 13h16l-1.6 6.2A2 2 0 0 1 16.5 20.7h-9A2 2 0 0 1 5.6 19.2Z" />
+            <path d="M4 13 6 5.2A2 2 0 0 1 7.9 3.7h8.2A2 2 0 0 1 18 5.2L20 13" />
+            <path d="M17 17.2h.01" />
+          </svg></span>
+        <div><span class="label">Disk</span><span class="value" id="dev-disk">…</span></div>
+      </div>
+    </section>
+
+    <div id="local-status" class="local-status" hidden role="status" aria-live="polite"></div>
+
+    <!-- ── Catalog tabs ──────────────────────────────────────────────── -->
+    <nav class="local-tabs" role="tablist" aria-label="Local model catalogs">
+      <button type="button" class="local-tab active" data-tab="browser" role="tab" id="tab-browser" aria-selected="true"
+        aria-controls="panel-browser" tabindex="0">
+        <span class="ax-icon" aria-hidden="true" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+          </svg></span>
+        <span>Browser <small>runs on your device</small></span>
+      </button>
+      <button type="button" class="local-tab" data-tab="server" role="tab" id="tab-server" aria-selected="false"
+        aria-controls="panel-server" tabindex="-1">
+        <span class="ax-icon" aria-hidden="true" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 19a4.5 4.5 0 1 1 .42-8.98 6 6 0 0 1 11.58 1.4A3.8 3.8 0 0 1 17.5 19Z" />
+          </svg></span>
+        <span>Server <small>companion / llama.cpp</small></span>
+      </button>
+      <button type="button" class="local-tab" data-tab="aether-stt" role="tab" id="tab-aether-stt" aria-selected="false"
+        aria-controls="panel-aether-stt" tabindex="-1">
+        <span class="ax-icon" aria-hidden="true" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2" width="6" height="12" rx="3" />
+            <path d="M5 10a7 7 0 0 0 14 0M12 19v3" />
+          </svg></span>
+        <span>Aether STT <small>speech-to-text</small></span>
+      </button>
+    </nav>
+
+    <!-- ── Browser panel ─────────────────────────────────────────────── -->
+    <section class="local-tab-panel" data-tab-panel="browser" id="panel-browser" role="tabpanel"
+      aria-labelledby="tab-browser" tabindex="0">
+      <div class="panel-intro">
+        <h2>Browser models</h2>
+        <p>Run in this tab via WebGPU. The first load downloads the weights once; after that they work offline. Also
+          usable from the workspace chat by picking <em>Local</em> in the model selector.</p>
+        <span class="panel-count" id="count-browser">…</span>
+      </div>
+
+      <details class="custom-mlc-box">
+        <summary>
+          <span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg></span>
+          Check a custom MLC model ID
+        </summary>
+        <div class="custom-mlc-form">
+          <p class="field-note">
+            Only model IDs present in this WebLLM build can load in the browser. Browse IDs at
+            <a href="https://huggingface.co/mlc-ai" target="_blank" rel="noopener noreferrer">huggingface.co/mlc-ai</a>
+          </p>
+          <div class="field-row">
+            <label for="custom-mlc-id">Model ID</label>
+            <input type="text" id="custom-mlc-id" placeholder="e.g. Llama-3.2-1B-Instruct-q4f16_1-MLC"
+              autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="field-row">
+            <label for="custom-mlc-name">Display name</label>
+            <input type="text" id="custom-mlc-name" placeholder="e.g. Llama 3.2 1B" autocomplete="off" />
+          </div>
+          <div class="field-row">
+            <label for="custom-mlc-vram">Resident estimate (MB, optional)</label>
+            <input type="number" id="custom-mlc-vram" placeholder="878" min="0" step="1" inputmode="numeric" />
+          </div>
+          <button type="button" class="btn btn-primary" id="add-custom-mlc">Check model</button>
+        </div>
+      </details>
+
+      <div class="filter-bar">
+        <div class="search-box">
+          <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m21 21-4.3-4.3" />
+            </svg></span>
+          <input type="search" id="browser-search" placeholder="Search models…" aria-label="Search browser models"
+            autocomplete="off" />
+        </div>
+        <button type="button" id="help-me-choose" class="btn btn-ghost btn-sm">
+          <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 4.5 12.6 9.4 17.5 11 12.6 12.6 11 17.5 9.4 12.6 4.5 11 9.4 9.4Z" />
+              <path d="M18.5 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9Z" />
+            </svg></span>
+          Help me choose
+        </button>
+        <div class="filter-chips" role="group" aria-label="Filter by class"><button type="button" class="filter-chip active"
+            data-class-filter="all" aria-pressed="true">All</button><button type="button" class="filter-chip"
+            data-class-filter="spark" aria-pressed="false">Spark</button><button type="button" class="filter-chip"
+            data-class-filter="prime" aria-pressed="false">Prime</button><button type="button" class="filter-chip"
+            data-class-filter="apex" aria-pressed="false">Apex</button><button type="button" class="filter-chip"
+            data-class-filter="master" aria-pressed="false">Master</button></div>
+        <div class="filter-chips" role="group" aria-label="Filter by task"><button type="button" class="filter-chip active"
+            data-task-filter="all" aria-pressed="true">All tasks</button><button type="button" class="filter-chip"
+            data-task-filter="versatile" aria-pressed="false">Versatile</button><button type="button" class="filter-chip"
+            data-task-filter="coding" aria-pressed="false">Coding</button><button type="button" class="filter-chip"
+            data-task-filter="reasoning" aria-pressed="false">Reasoning</button><button type="button" class="filter-chip"
+            data-task-filter="math" aria-pressed="false">Math</button><button type="button" class="filter-chip"
+            data-task-filter="vision" aria-pressed="false">Vision</button></div>
+      </div>
+
+      <div id="browser-grid" class="model-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- ── Server panel ──────────────────────────────────────────────── -->
+    <section class="local-tab-panel" data-tab-panel="server" id="panel-server" role="tabpanel"
+      aria-labelledby="tab-server" tabindex="0" hidden>
+      <div class="panel-intro">
+        <h2>Server models</h2>
+        <p>These run in the signed companion app or on the server, never as executables downloaded by this page.</p>
+        <span class="panel-count" id="count-server">…</span>
+        <span class="llama-status" id="llama-status-indicator"
+          style="display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.8125rem; background: rgba(128,128,128,0.1);">
+          <span class="ax-icon" aria-hidden="true" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 19a9 9 0 1 1 14 0" />
+              <path d="m12 13 4-4" />
+              <path d="M12 21h.01" />
+            </svg></span>
+          <span id="llama-status-text">Checking server</span>
+        </span>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-box">
+          <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m21 21-4.3-4.3" />
+            </svg></span>
+          <input type="search" id="server-search" placeholder="Search server models…" aria-label="Search server models"
+            autocomplete="off" />
+        </div>
+        <button type="button" id="help-me-choose-server" class="btn btn-ghost btn-sm">
+          <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 4.5 12.6 9.4 17.5 11 12.6 12.6 11 17.5 9.4 12.6 4.5 11 9.4 9.4Z" />
+              <path d="M18.5 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9Z" />
+            </svg></span>
+          Help me choose
+        </button>
+        <div class="filter-chips" role="group" aria-label="Filter by class"><button type="button" class="filter-chip active"
+            data-class-filter="all" aria-pressed="true">All</button><button type="button" class="filter-chip"
+            data-class-filter="spark" aria-pressed="false">Spark</button><button type="button" class="filter-chip"
+            data-class-filter="prime" aria-pressed="false">Prime</button><button type="button" class="filter-chip"
+            data-class-filter="apex" aria-pressed="false">Apex</button><button type="button" class="filter-chip"
+            data-class-filter="master" aria-pressed="false">Master</button></div>
+        <div class="filter-chips" role="group" aria-label="Filter by task"><button type="button" class="filter-chip active"
+            data-task-filter="all" aria-pressed="true">All tasks</button><button type="button" class="filter-chip"
+            data-task-filter="versatile" aria-pressed="false">Versatile</button><button type="button" class="filter-chip"
+            data-task-filter="coding" aria-pressed="false">Coding</button><button type="button" class="filter-chip"
+            data-task-filter="reasoning" aria-pressed="false">Reasoning</button><button type="button" class="filter-chip"
+            data-task-filter="math" aria-pressed="false">Math</button><button type="button" class="filter-chip"
+            data-task-filter="vision" aria-pressed="false">Vision</button></div>
+      </div>
+
+      <div id="server-grid" class="model-grid" aria-live="polite"></div>
+      <div class="panel-stats" id="server-stats"></div>
+    </section>
+
+    <!-- ── Aether STT panel ──────────────────────────────────────────── -->
+    <section class="local-tab-panel" data-tab-panel="aether-stt" id="panel-aether-stt" role="tabpanel"
+      aria-labelledby="tab-aether-stt" tabindex="0" hidden>
+      <div class="panel-intro">
+        <h2>Aether Speech-to-Text</h2>
+        <p>All speech recognition is exclusively handled by the Aether engine. Twin no longer runs ASR models locally.</p>
+        <span class="panel-count" id="count-aether-stt">1 active endpoint</span>
+      </div>
+
+      <div class="aether-stt-status-card">
+        <div class="status-header">
+          <span class="ax-icon status-icon" aria-hidden="true" style="width:22px;height:22px"><svg viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="5" width="14" height="14" rx="2" />
+              <rect x="9.5" y="9.5" width="5" height="5" rx="1" />
+              <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" />
+            </svg></span>
+          <div>
+            <h3>Aether STT Engine</h3>
+            <p class="status-endpoint">core/axelr_aether.engine/axelr_main.py --mode serve-ipc</p>
+          </div>
+          <span class="status-badge active">Delegated</span>
+        </div>
+        <div class="status-details">
+          <div class="status-row">
+            <span class="label">Owner</span>
+            <span class="value">Aether (exclusive STT authority)</span>
+          </div>
+          <div class="status-row">
+            <span class="label">Twin role</span>
+            <span class="value">Delegation only — no local ASR execution</span>
+          </div>
+          <div class="status-row">
+            <span class="label">Supported models</span>
+            <span class="value">Whisper, Moonshine, Qwen3-ASR, Parakeet, Superwhisper, Cohere, Canary</span>
+          </div>
+          <div class="status-row">
+            <span class="label">Status</span>
+            <span class="value">Pending IPC schema confirmation</span>
+          </div>
+        </div>
+          <div class="status-note">
+            <span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11v5M12 8h.01" />
+              </svg></span>
+            <p>Speech requests route to the Aether engine over IPC. Twin does not run ASR locally.</p>
+          </div>
+          </div>
+    </section>
+
+    <!-- ── Local chat ────────────────────────────────────────────────── -->
+    <section id="chat-panel" class="chat-panel world-class-chat" hidden aria-labelledby="local-chat-title">
+      <div class="local-chat-header">
+        <div class="local-chat-header-left">
+          <div class="local-chat-title-row">
+            <span class="ax-icon local-chat-icon" aria-hidden="true" style="width:18px;height:18px"><svg viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />
+              </svg></span>
+            <h3 id="local-chat-title">Local Chat</h3>
+            <span class="local-chat-badge">On-device</span>
+          </div>
+          <span class="local-chat-model" id="chat-model-name">No model loaded</span>
+        </div>
+        <div class="local-chat-header-actions">
+          <button type="button" class="local-chat-action-btn" data-clear-chat title="Clear chat history"
+            aria-label="Clear chat history">
+            <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6" />
+              </svg></span>
+            <span>Clear</span>
+          </button>
+        </div>
+      </div>
+      <div id="local-chat-container" class="local-chat-container" role="log" aria-live="polite" aria-label="Chat messages">
+        <div class="local-chat-welcome" id="local-chat-welcome">
+          <div class="local-chat-welcome-icon">
+            <span class="ax-icon" aria-hidden="true" style="width:26px;height:26px"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="8" width="16" height="12" rx="3" />
+                <path d="M12 8V4.5M8.5 4.5h7" />
+                <path d="M9.2 13.8h.01M14.8 13.8h.01M9.6 16.8h4.8" />
+              </svg></span>
+          </div>
+          <h4>Ready for local conversation</h4>
+          <p>All conversations run 100% on your device. No data leaves your browser. Ask anything, generate code, or
+            brainstorm ideas.</p>
+          <div class="local-chat-quick-actions">
+            <button type="button" class="local-chat-quick-chip" data-quick-prompt="Explain this concept in simple terms">
+              <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18h6M10 22h4" />
+                  <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2Z" />
+                </svg></span> Explain concept
+            </button>
+            <button type="button" class="local-chat-quick-chip" data-quick-prompt="Write a Python script for this task">
+              <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
+                </svg></span> Write code
+            </button>
+            <button type="button" class="local-chat-quick-chip" data-quick-prompt="Summarize this information">
+              <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01" />
+                </svg></span> Summarize
+            </button>
+            <button type="button" class="local-chat-quick-chip" data-quick-prompt="Brainstorm ideas for this project">
+              <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18h6M10 22h4" />
+                  <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2Z" />
+                </svg></span> Brainstorm
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="local-chat-input-wrapper">
+        <div class="local-chat-input-row">
+          <div class="local-chat-input-container">
+            <textarea id="local-chat-input" placeholder="Message the local model…" rows="1" enterkeyhint="send"
+              aria-label="Message the local model" aria-describedby="local-chat-hint" autocomplete="off"
+              spellcheck="true"></textarea>
+            <div class="local-chat-input-footer">
+              <span class="local-chat-typing-indicator" id="local-chat-typing-indicator" hidden>
+                <span class="ax-spin" aria-hidden="true"></span>
+                <span class="ax-shimmer">Thinking</span>
+              </span>
+              <span class="local-chat-input-hint" id="local-chat-hint"><kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> new
+                line</span>
+            </div>
+            </div>
+            <div class="local-chat-button-group">
+              <button type="button" class="local-chat-send-btn" data-send-chat aria-label="Send message" title="Send message">
+                <span class="ax-icon" aria-hidden="true" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 19V5M5 12l7-7 7 7" />
+                  </svg></span>
+              </button>
+            <button type="button" class="local-chat-stop-btn" data-stop-chat aria-label="Stop generation" title="Stop generation"
+              hidden>
+              <span class="ax-icon" aria-hidden="true" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <rect x="9.2" y="9.2" width="5.6" height="5.6" rx="1.2" fill="currentColor" stroke="none" />
+                </svg></span>
+            </button>
+          </div>
+          </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       FOOTER
+       ══════════════════════════════════════════════════════════════════ -->
+  <footer class="local-footer" role="contentinfo">
+    <div class="local-footer__inner">
+      <p class="local-footer__note">
+        <span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z" />
+            <path d="m9 11.5 2 2 4-4" />
+          </svg></span>
+        All models run locally on your device. Prompts, files, and data never leave your browser.
+      </p>
+      <p class="local-footer__meta">
+        © <span id="local-year">2026</span> AXELR AI ·
+        <a href="https://axelr.in/privacy.html">Privacy</a> ·
+        <a href="https://axelr.in/terms.html">Terms</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       SCRIPTS
+       ══════════════════════════════════════════════════════════════════ -->
+  <script src="js/local-master.js"></script>
+  <script>
+    /* ── Progressive enhancement: keep ARIA in sync with the existing
+       tab / filter logic, without interfering with it. ───────────────── */
+    (function () {
+      'use strict';
+
+      var supportsObserver = typeof MutationObserver !== 'undefined';
+
+      /* Tabs: sync aria-selected + roving tabindex from .active class */
+      var tablist = document.querySelector('.local-tabs');
+      if (tablist) {
+        var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+
+        var syncTabs = function () {
+          tabs.forEach(function (tab) {
+            var active = tab.classList.contains('active');
+            tab.setAttribute('aria-selected', active ? 'true' : 'false');
+            tab.tabIndex = active ? 0 : -1;
+          });
+        };
+
+        if (supportsObserver) {
+          new MutationObserver(syncTabs).observe(tablist, {
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['class']
+          });
+        }
+        syncTabs();
+
+        /* Arrow-key navigation (WAI-ARIA tabs pattern) */
+        tablist.addEventListener('keydown', function (e) {
+          var i = tabs.indexOf(document.activeElement);
+          if (i < 0) return;
+
+          var next;
+          switch (e.key) {
+            case 'ArrowRight': next = (i + 1) % tabs.length; break;
+            case 'ArrowLeft': next = (i - 1 + tabs.length) % tabs.length; break;
+            case 'Home': next = 0; break;
+            case 'End': next = tabs.length - 1; break;
+            default: return;
+          }
+          e.preventDefault();
+          tabs[next].focus();
+          tabs[next].click();
+        });
+      }
+
+      /* Filter chips: sync aria-pressed from .active class */
+      document.querySelectorAll('.filter-chips').forEach(function (group) {
+        var chips = Array.prototype.slice.call(group.querySelectorAll('.filter-chip'));
+
+        var syncChips = function () {
+          chips.forEach(function (chip) {
+            chip.setAttribute('aria-pressed', chip.classList.contains('active') ? 'true' : 'false');
+          });
+        };
+
+        if (supportsObserver) {
+          new MutationObserver(syncChips).observe(group, {
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['class']
+          });
+        }
+        syncChips();
+      });
+
+
+      /* ── Local chat controller ────────────────────────────────────
+         Owns the chat UI (send / Enter / stop / clear / quick chips)
+         because the data-* hooks had no working handler. For the
+         reply it bridges, in order, to: a WebLLM-style engine
+         (chat.completions.create) exposed by local-master.js, a
+         named generate function, then a llama.cpp OpenAI endpoint.
+         If none exists it says so in the chat instead of failing
+         silently. */
+      var chatPanel = document.getElementById('chat-panel');
+      var chatInput = document.getElementById('local-chat-input');
+      var chatBox = document.getElementById('local-chat-container');
+      var chatWelcome = document.getElementById('local-chat-welcome');
+      var chatModel = document.getElementById('chat-model-name');
+      var chatTyping = document.getElementById('local-chat-typing-indicator');
+      if (chatPanel && chatInput && chatBox) {
+        var history = [], busy = false, aborter = null, activeEngine = null;
+        var sendBtn = chatPanel.querySelector('[data-send-chat]');
+        var stopBtn = chatPanel.querySelector('[data-stop-chat]');
+        var fitInput = function () {
+          chatInput.style.height = 'auto';
+          chatInput.style.height = Math.min(chatInput.scrollHeight, 160) + 'px';
+        };
+        var scrollChat = function () { chatBox.scrollTop = chatBox.scrollHeight; };
+        var addMsg = function (role, text) {
+          if (chatWelcome) chatWelcome.hidden = true;
+          var el = document.createElement('div');
+          el.className = 'chat-msg ' + role;
+          el.setAttribute('data-role', role);
+          el.textContent = text;
+          chatBox.appendChild(el); scrollChat();
+          return el;
+        };
+        var setBusy = function (on) {
+          busy = on;
+          if (chatTyping) chatTyping.hidden = !on;
+          if (stopBtn) stopBtn.hidden = !on;
+          if (sendBtn) sendBtn.disabled = on;
+          chatPanel.setAttribute('aria-busy', on ? 'true' : 'false');
+        };
+        var findEngine = function () {
+          var named = ['engine', 'mlcEngine', 'webllmEngine', 'localEngine',
+            'currentEngine', 'axelrEngine', 'AxelrEngine', 'localChatEngine'];
+          var i, v;
+          for (i = 0; i < named.length; i++) {
+            v = window[named[i]];
+            if (v && v.chat && v.chat.completions && v.chat.completions.create) return v;
+          }
+          var keys = Object.keys(window);
+          for (i = 0; i < keys.length; i++) {
+            if (!/engine|mlc|webllm/i.test(keys[i])) continue;
+            try {
+              v = window[keys[i]];
+              if (v && v.chat && v.chat.completions && v.chat.completions.create) return v;
+            } catch (e) { /* cross-origin getter */ }
+          }
+          return null;
+        };
+        var readResult = async function (result, onToken) {
+          var text = '';
+          if (result == null) return text;
+          if (typeof result === 'string') { onToken(result); return result; }
+          if (result[Symbol.asyncIterator]) {
+            for await (var chunk of result) {
+              if (!busy) break;
+              var delta = chunk && chunk.choices && chunk.choices[0] &&
+                ((chunk.choices[0].delta && chunk.choices[0].delta.content) ||
+                  (chunk.choices[0].message && chunk.choices[0].message.content));
+              var piece = delta || (typeof chunk === 'string' ? chunk : '');
+              if (piece) { text += piece; onToken(text); }
+            }
+            return text;
+          }
+          text = (result.choices && result.choices[0] && result.choices[0].message &&
+            result.choices[0].message.content) || result.content || result.text || '';
+          if (text) onToken(text);
+          return text;
+        };
+        var callServer = async function (messages, onToken) {
+          var endpoints = ['/api/local-library/proxy/chat/completions', '/v1/chat/completions'];
+          var lastError = null;
+          for (var i = 0; i < endpoints.length; i++) {
+            try {
+              var res = await fetch(endpoints[i], {
+                method: 'POST', signal: aborter.signal,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ messages: messages, stream: true, temperature: 0.7 })
+              });
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              if (!res.body || !/event-stream/.test(res.headers.get('content-type') || '')) {
+                return readResult(await res.json(), onToken);
+              }
+              var reader = res.body.getReader(), decoder = new TextDecoder();
+              var buffer = '', text = '';
+              for (; ;) {
+                var part = await reader.read();
+                if (part.done || !busy) break;
+                buffer += decoder.decode(part.value, { stream: true });
+                var lines = buffer.split('\n'); buffer = lines.pop();
+                lines.forEach(function (line) {
+                  if (line.indexOf('data:') !== 0) return;
+                  var data = line.slice(5).trim();
+                  if (!data || data === '[DONE]') return;
+                  try {
+                    var json = JSON.parse(data);
+                    var piece = json.choices && json.choices[0] && json.choices[0].delta &&
+                      json.choices[0].delta.content;
+                    if (piece) { text += piece; onToken(text); }
+                  } catch (e) { /* partial SSE line */ }
+                });
+              }
+              return text;
+            } catch (e) {
+              if (e && e.name === 'AbortError') throw e;
+              lastError = e;
+            }
+          }
+          throw lastError || new Error('server unreachable');
+        };
+        var startLlamaServer = async function (modelId) {
+          try {
+            var statusRes = await fetch('/api/local-library/llama/status');
+            var status = await statusRes.json();
+            if (!status.running || status.current_model !== modelId) {
+              console.log('[llama.cpp] Starting server for model:', modelId);
+              var startRes = await fetch('/api/local-library/llama/start/' + encodeURIComponent(modelId), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+              });
+              var startResult = await startRes.json();
+              console.log('[llama.cpp] Server start result:', startResult);
+              if (startResult.status === 'started' || startResult.status === 'running') {
+                await new Promise(function (resolve) { setTimeout(resolve, 1500); });
+              }
+              return startResult;
+            }
+            return status;
+          } catch (e) {
+            console.warn('[llama.cpp] Auto-start failed:', e);
+            return null;
+          }
+        };
+
+        var generate = async function (messages, onToken) {
+          activeEngine = findEngine();
+          if (activeEngine) {
+            return readResult(await activeEngine.chat.completions.create(
+              { messages: messages, stream: true, temperature: 0.7 }), onToken);
+          }
+          if (chatModel && chatModel.textContent) {
+            var modelText = chatModel.textContent;
+            var modelMatch = modelText.match(/([a-zA-Z0-9_-]+)/);
+            if (modelMatch) {
+              startLlamaServer(modelMatch[1]).catch(function () { });
+            }
+          }
+          var fns = ['axelrLocalChat', 'sendLocalChatMessage', 'localChatSend',
+            'chatWithLocalModel', 'generateLocalResponse', 'localGenerate'];
+          for (var i = 0; i < fns.length; i++) {
+            if (typeof window[fns[i]] === 'function') {
+              return readResult(await window[fns[i]](
+                messages[messages.length - 1].content, messages), onToken);
+            }
+          }
+          var modelLoaded = chatModel && !/no model/i.test(chatModel.textContent || '');
+          if (modelLoaded) return callServer(messages, onToken);
+          throw new Error('NO_MODEL');
+        };
+        var send = async function () {
+          var prompt = chatInput.value.trim();
+          if (!prompt || busy) return;
+          addMsg('user', prompt);
+          history.push({ role: 'user', content: prompt });
+          chatInput.value = ''; fitInput();
+          var reply = addMsg('assistant', '');
+          reply.innerHTML = '<span class="ax-thinking"><span class="ax-spin"></span><span class="ax-shimmer">Thinking</span></span>';
+          reply.classList.add('streaming');
+          aborter = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          setBusy(true);
+          try {
+            var text = await generate(history.slice(), function (partial) {
+              reply.textContent = partial; scrollChat();
+            });
+            reply.textContent = text || '(The model returned an empty response.)';
+            if (text) history.push({ role: 'assistant', content: text });
+          } catch (e) {
+            if (history.length && history[history.length - 1].role === 'user') history.pop();
+            reply.classList.add('error');
+            reply.textContent = e && e.message === 'NO_MODEL'
+              ? 'No model is loaded yet, so there is nothing to reply. Load a browser or server model above, wait until its name appears in the chat header, then send again.'
+              : (e && e.name === 'AbortError')
+                ? 'Generation stopped.'
+                : 'The model did not respond (' + ((e && e.message) || e) + '). ' +
+                'Check that the model finished loading, or that the llama.cpp server is running for server models.';
+          } finally {
+            reply.classList.remove('streaming');
+            setBusy(false); aborter = null; activeEngine = null;
+            scrollChat(); chatInput.focus({ preventScroll: true });
+          }
+        };
+        var clear = function () {
+          history = [];
+          chatBox.querySelectorAll('.chat-msg').forEach(function (el) { el.remove(); });
+          if (chatWelcome) chatWelcome.hidden = false;
+          chatInput.focus({ preventScroll: true });
+        };
+        /* Capture phase + stopPropagation: this controller is the one
+           handler, so a stale handler in local-master.js cannot
+           double-send or swallow the prompt. */
+        chatPanel.addEventListener('click', function (e) {
+          var chip = e.target.closest('[data-quick-prompt]');
+          if (chip) {
+            e.preventDefault(); e.stopPropagation();
+            chatInput.value = chip.getAttribute('data-quick-prompt');
+            chatInput.dispatchEvent(new Event('input', { bubbles: true }));
+            fitInput(); chatInput.focus();
+            return;
+          }
+          if (e.target.closest('[data-send-chat]')) {
+            e.preventDefault(); e.stopPropagation(); send();
+          } else if (e.target.closest('[data-stop-chat]')) {
+            e.preventDefault(); e.stopPropagation();
+            if (aborter) aborter.abort();
+            if (activeEngine && activeEngine.interruptGenerate) activeEngine.interruptGenerate();
+            setBusy(false);
+          } else if (e.target.closest('[data-clear-chat]')) {
+            e.preventDefault(); e.stopPropagation(); clear();
+          }
+        }, true);
+        chatInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+            e.preventDefault(); e.stopPropagation(); send();
+          }
+        }, true);
+        chatInput.addEventListener('input', fitInput);
+        document.addEventListener('keydown', function (e) {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && !chatPanel.hidden) {
+            e.preventDefault(); chatInput.focus();
+          }
+        });
+        /* Reveal the panel when a model loads, whichever way
+           local-master.js signals it: model-name text or a class. */
+        var reveal = function () {
+          var loaded = chatModel && !/no model/i.test(chatModel.textContent || '');
+          var classed = /\b(open|visible|active|show)\b/.test(chatPanel.className);
+          if ((loaded || classed) && chatPanel.hidden) {
+            chatPanel.hidden = false;
+            if (document.hasFocus() &&
+              (!document.activeElement || document.activeElement === document.body)) {
+              chatInput.focus({ preventScroll: true });
+            }
+          }
+        };
+        if (supportsObserver) {
+          if (chatModel) new MutationObserver(reveal).observe(chatModel,
+            { childList: true, characterData: true, subtree: true });
+          new MutationObserver(reveal).observe(chatPanel,
+            { attributes: true, attributeFilter: ['class'] });
+        }
+        reveal();
+        window.AxelrLocalChatUI = { send: send, clear: clear };
+      }
+
+      var updateLlamaStatus = async function () {
+        var indicator = document.getElementById('llama-status-indicator');
+        var textEl = document.getElementById('llama-status-text');
+        if (!indicator || !textEl) return;
+        try {
+          var res = await fetch('/api/local-library/llama/status');
+          var status = await res.json();
+          if (status.running) {
+            indicator.style.background = 'rgba(0, 200, 100, 0.15)';
+            indicator.style.border = '1px solid rgba(0, 200, 100, 0.3)';
+            textEl.textContent = 'Running · ' + (status.current_model || 'unknown model');
+          } else {
+            indicator.style.background = 'rgba(128, 128, 128, 0.1)';
+            indicator.style.border = 'none';
+            textEl.textContent = 'Server idle';
+          }
+        } catch (e) {
+          textEl.textContent = 'Server status unavailable';
+        }
+      };
+      setInterval(updateLlamaStatus, 5000);
+      updateLlamaStatus();
+
+      /* Footer year */
+      var yearEl = document.getElementById('local-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+
+</html>

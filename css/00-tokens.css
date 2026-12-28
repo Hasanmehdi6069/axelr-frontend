@@ -1,0 +1,525 @@
+/* ============================================================
+   CSS LAYER ORGANIZATION (Elite Cascade Control)
+
+   The @layer declaration below establishes the entire cascade
+   contract for Axelr. Every other stylesheet wraps its content
+   in the corresponding @layer block.
+
+   Cascade priority (low → high):
+     tokens → base → shell → workspace → chat → command
+     → modals → auth → light → responsive
+
+   Load order no longer matters. Script order no longer matters.
+   Only layer order matters. This is the whole point.
+   ============================================================ */
+@layer tokens, base, shell, workspace, chat, command, modals, auth, light, responsive, elite;
+
+@layer tokens {
+  /* ============================================================
+   GLOBAL RESETS
+   ============================================================ */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .glass {
+    background: var(--bg-card);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-muted);
+    box-shadow: var(--shadow-cosmic);
+  }
+
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+  }
+
+  /* ============================================================
+   ROOT DESIGN TOKENS — CONSOLIDATED
+   ============================================================ */
+  :root {
+    color-scheme: dark;
+    /* Spacing Scale (strict 4px baseline) */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-7: 32px;
+    --space-8: 48px;
+    --space-9: 64px;
+    --space-10: 80px;
+
+    /* Z-Index Dictionary — single source of truth for stacking context */
+    --z-toast: 10001;
+    --z-floating: 10000;
+    --z-auth-wall: 1000;
+    --z-modal: 900;
+    --z-sidebar: 800;
+    --z-command-bar: 700;
+    --z-dropdown: 600;
+    --z-tooltip: 500;
+    --z-sidebar-trigger: 200;
+    --z-header: 150;
+    --z-backdrop: 150;
+    --z-sidebar-footer: 10;
+
+    /* AXELR THEME LOCK: Cyan Core / Indigo Depth.
+       Original logo cyan is the core. Current indigo/violet atmosphere
+       is the depth around it. Workspace colors are bridges, not rivals. */
+    --brand-cyan: #00f2fe;
+    --brand-cyan-soft: #7df9ff;
+    --brand-cyan-deep: #0891b2;
+    --brand-sky: #38bdf8;
+    --brand-indigo: #6366f1;
+    --brand-violet: #8b5cf6;
+    --brand-orchid: #c084fc;
+    --brand-teal: #2dd4bf;
+    --gradient-primary: linear-gradient(135deg, #00f2fe 0%, #38bdf8 46%, #6366f1 100%);
+    --gradient-primary-hover: linear-gradient(135deg, #7df9ff 0%, #38bdf8 48%, #818cf8 100%);
+    --text-on-primary: #031018;
+
+    /* Base environment: indigo-black, never pure black */
+    --bg-deep: #05070f;
+    --bg-sidebar: #080b15;
+    --bg-primary: #070a13;
+    --bg-elevated: #101527;
+    --bg-card: #0b0f1d;
+    --bg-input: #0e1324;
+    --bg-glass: rgba(11, 15, 29, 0.78);
+
+    /* Text */
+    --text-main: #f4f8ff;
+    --text-muted: #a9bad1;
+    --text-tertiary: #7488a5;
+    --text-dim: #8498b4;
+    --text-on-accent: #000000;
+
+    /* Accent palette */
+    --accent-primary: #ffffff;
+    --accent-primary-glow: rgba(255, 255, 255, 0.15);
+    --accent-pro: #8b5cf6;
+    --accent-pro-glow: rgba(139, 92, 246, 0.35);
+    --accent-designer: #c084fc;
+    --accent-success: #10b981;
+    --accent-glow: var(--brand-cyan);
+    --accent-secondary: var(--brand-sky);
+
+    /* Semantic color tokens */
+    --color-danger: #ef4444;
+    --color-danger-soft: rgba(239, 68, 68, 0.15);
+    --color-danger-ring: rgba(239, 68, 68, 0.35);
+    --color-success: #10b981;
+    --color-success-soft: rgba(16, 185, 129, 0.15);
+    --color-success-ring: rgba(16, 185, 129, 0.35);
+    --color-warning: #eab308;
+    --color-warning-soft: rgba(234, 179, 8, 0.15);
+    --color-warning-ring: rgba(234, 179, 8, 0.35);
+    --color-info: #38bdf8;
+    --color-info-soft: rgba(56, 189, 248, 0.14);
+    --color-info-ring: rgba(56, 189, 248, 0.34);
+
+    /* Border infrastructure */
+    --border-glass: rgba(165, 180, 252, 0.1);
+    --border-primary: rgba(165, 180, 252, 0.14);
+    --border-muted: rgba(165, 180, 252, 0.1);
+    --border-hover: rgba(165, 180, 252, 0.2);
+    --border-active: rgba(0, 242, 254, 0.34);
+    --border-strong: rgba(165, 180, 252, 0.24);
+
+    /* Component radius scale */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
+    --radius-2xl: 24px;
+    --radius-full: 999px;
+
+    /* Layout */
+    --sidebar-width: 320px;
+
+    /* Shadows & glow */
+    --shadow-color: rgba(0, 0, 0, 0.7);
+    --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
+    --shadow-elevated: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+    --shadow-glow: 0 0 30px var(--accent-primary-glow);
+    --shadow-cosmic: 0 25px 70px -18px rgba(0, 242, 254, 0.09), 0 25px 70px -18px rgba(99, 102, 241, 0.14), 0 25px 70px -12px rgba(0, 0, 0, 0.82);
+    --glow-dispersion: blur(40px);
+
+    /* Typography */
+    --font-base: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --text-xs: 12px;
+    --text-sm: 14px;
+    --text-base: 16px;
+    --text-lg: 18px;
+    --text-xl: 24px;
+    --text-2xl: 32px;
+    --text-3xl: 40px;
+    --line-height-tight: 1.25;
+    --line-height-base: 1.5;
+    --line-height-relaxed: 1.75;
+
+    /* Glassmorphism + transitions */
+    --glass-blur: blur(28px) saturate(180%);
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Motion curves */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* Focus ring tokens */
+    --focus-ring: 2px;
+    --focus-ring-offset: 2px;
+    --focus-ring-color: var(--accent-glow);
+
+    /* Logo */
+    --logo-stroke-primary: #f4f8ff;
+    --logo-fill-primary: rgba(244, 248, 255, 0.05);
+    --logo-stroke-secondary: #a9bad1;
+    --logo-text-color: #f4f8ff;
+
+    /* Ambient surface glow */
+    --theme-surface-glow: radial-gradient(circle at 50% 0%, rgba(0, 242, 254, 0.05), transparent 70%);
+
+    /* Workspace palette — CANONICAL. Distinct at a glance:
+       Chat cyan-blue/indigo, Data emerald/lime, Design violet/orchid.
+       Original logo cyan remains the constant core in every workspace. */
+    --ws-core: #22d3ee;
+    --ws-core-deep: #0284c7;
+    --ws-chat: #22d3ee;
+    --ws-chat-deep: #0284c7;
+    --ws-chat-bright: #67e8f9;
+    --ws-chat-secondary: #6366f1;
+    --ws-chat-ambient-a: rgba(34, 211, 238, 0.055);
+    --ws-chat-ambient-b: rgba(99, 102, 241, 0.045);
+    --ws-data: #2ee6a8;
+    --ws-data-deep: #059669;
+    --ws-data-bright: #6ee7b7;
+    --ws-data-secondary: #84cc16;
+    --ws-data-ambient-a: rgba(46, 230, 168, 0.05);
+    --ws-data-ambient-b: rgba(132, 204, 22, 0.035);
+    --ws-design: #c084fc;
+    --ws-design-deep: #7c3aed;
+    --ws-design-bright: #e879f9;
+    --ws-design-secondary: #db2777;
+    --ws-design-ambient-a: rgba(192, 132, 252, 0.06);
+    --ws-design-ambient-b: rgba(219, 39, 119, 0.04);
+    --workspace-core: var(--ws-core);
+    --workspace-chat: var(--ws-chat);
+    --workspace-data: var(--ws-data);
+    --workspace-design: var(--ws-design);
+    --ws-accent: var(--ws-chat);
+    --ws-accent-deep: var(--ws-chat-deep);
+    --ws-bright: var(--ws-chat-bright);
+    --ws-secondary: var(--ws-chat-secondary);
+    --ws-ambient-a: var(--ws-chat-ambient-a);
+    --ws-ambient-b: var(--ws-chat-ambient-b);
+    --ws-gradient: linear-gradient(135deg, var(--ws-accent-deep), var(--ws-secondary));
+    --ws-gradient-bright: linear-gradient(135deg, var(--ws-bright), var(--ws-accent) 48%, var(--ws-secondary));
+    --legal-border: var(--border-muted);
+    --legal-accent: var(--accent-glow);
+    /* Legacy aliases: older files still ask for these names. */
+    --border: var(--border-muted);
+    --border-subtle: var(--border-muted);
+    --text: var(--text-main);
+  }
+
+  /* ============================================================
+   BODY — CONSOLIDATED
+   ============================================================ */
+  body {
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    font-family:
+      'Inter',
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+    background-image:
+      radial-gradient(ellipse 70% 52% at 10% -8%, var(--ws-ambient-a) 0%, transparent 58%),
+      radial-gradient(ellipse 64% 50% at 94% 4%, var(--ws-ambient-b) 0%, transparent 60%),
+      radial-gradient(ellipse 72% 48% at 50% 112%, color-mix(in srgb, var(--ws-secondary) 3%, transparent) 0%, transparent 62%);
+    position: relative;
+  }
+
+  /* ELITE: Respect data-saver — strip non-essential paint layers. */
+  @media (prefers-reduced-data: reduce) {
+    body {
+      background-image: none;
+    }
+    body::before {
+      display: none;
+    }
+  }
+
+  /* ============================================================
+   LIGHT THEME TOKENS
+   ============================================================ */
+  html.light-theme body,
+  body.light-theme {
+    color-scheme: light;
+    --brand-cyan: #0891b2;
+    --brand-cyan-soft: #06b6d4;
+    --brand-sky: #0284c7;
+    --brand-indigo: #4f46e5;
+    --brand-violet: #7c3aed;
+    --brand-orchid: #9333ea;
+    --brand-teal: #0f766e;
+    --gradient-primary: linear-gradient(135deg, #0891b2 0%, #0284c7 46%, #4f46e5 100%);
+    --gradient-primary-hover: linear-gradient(135deg, #06b6d4 0%, #0284c7 48%, #6366f1 100%);
+    --text-on-primary: #ffffff;
+    --bg-deep: #f5f7fc;
+    --bg-sidebar: #edf1f8;
+    --bg-primary: #f8fafc;
+    --bg-elevated: #ffffff;
+    --bg-card: #ffffff;
+    --bg-input: #ffffff;
+    --bg-glass: rgba(255, 255, 255, 0.84);
+    --text-main: #0b1220;
+    --text-muted: #475569;
+    --text-tertiary: #64748b;
+    --text-dim: #64748b;
+    --text-on-accent: #ffffff;
+    --accent-glow: #0891b2;
+    --accent-secondary: #0284c7;
+    --accent-designer: #9333ea;
+    --ws-core: #0891b2;
+    --ws-core-deep: #0369a1;
+    --ws-chat: #0891b2;
+    --ws-chat-deep: #0369a1;
+    --ws-chat-bright: #06b6d4;
+    --ws-chat-secondary: #4f46e5;
+    --ws-chat-ambient-a: rgba(8, 145, 178, 0.075);
+    --ws-chat-ambient-b: rgba(79, 70, 229, 0.06);
+    --ws-data: #059669;
+    --ws-data-deep: #047857;
+    --ws-data-bright: #10b981;
+    --ws-data-secondary: #65a30d;
+    --ws-data-ambient-a: rgba(5, 150, 105, 0.07);
+    --ws-data-ambient-b: rgba(101, 163, 13, 0.055);
+    --ws-design: #9333ea;
+    --ws-design-deep: #7e22ce;
+    --ws-design-bright: #c026d3;
+    --ws-design-secondary: #db2777;
+    --ws-design-ambient-a: rgba(147, 51, 234, 0.075);
+    --ws-design-ambient-b: rgba(219, 39, 119, 0.055);
+    --border-glass: rgba(49, 65, 110, 0.1);
+    --border-primary: rgba(49, 65, 110, 0.14);
+    --border-muted: rgba(49, 65, 110, 0.11);
+    --border-hover: rgba(49, 65, 110, 0.2);
+    --border-active: rgba(8, 145, 178, 0.38);
+    --border-strong: rgba(49, 65, 110, 0.24);
+    --shadow-color: rgba(30, 41, 82, 0.14);
+    --shadow-cosmic: 0 20px 44px -18px rgba(49, 65, 110, 0.18), 0 12px 32px -18px rgba(8, 145, 178, 0.16);
+    --theme-surface-glow: radial-gradient(circle at 50% 0%, rgba(8, 145, 178, 0.055), transparent 70%);
+    --logo-stroke-primary: #0b1220;
+    --logo-fill-primary: rgba(11, 18, 32, 0.06);
+    --logo-stroke-secondary: #475569;
+    --logo-text-color: #0b1220;
+  }
+
+  /* System choice is resolved by JS into body.light-theme.
+     CSS media alone must never override an explicit dark choice.
+     This only paints the page canvas before JS runs. */
+  @media (prefers-color-scheme: light) {
+    html { background-color: #f5f7fc; }
+  }
+} /* end @layer tokens */
+/* ============================================================
+   ELITE LAYER — brand gradients, elevational shadows, motion physics
+   Declared last in the cascade. Wins by order, not by force.
+   ============================================================ */
+@layer elite {
+  /* Animatable custom properties — enables rotating gradient borders.
+   Chrome 85+, Safari 16.4+, Firefox 128+. Silently ignored elsewhere. */
+  @property --gradient-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
+  @property --shimmer-x {
+    syntax: '<percentage>';
+    initial-value: -100%;
+    inherits: false;
+  }
+
+  :root {
+    /* Brand gradients */
+    --gradient-brand: linear-gradient(135deg, #00f2fe 0%, #38bdf8 34%, #6366f1 68%, #8b5cf6 100%);
+    --gradient-cyan-violet: linear-gradient(135deg, #00f2fe, #38bdf8 42%, #6366f1 74%, #8b5cf6);
+    --gradient-violet-crimson: linear-gradient(135deg, #6366f1, #8b5cf6, #c084fc);
+    --gradient-surface-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 60%);
+    --gradient-surface-floor: linear-gradient(0deg, rgba(0, 0, 0, 0.3) 0%, transparent 70%);
+
+    /* Elevated surface shadows — the Linear/Vercel tier.
+       Each level has inner highlight + outer depth + optional ring. */
+    --shadow-surface-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    --shadow-surface-2: 0 4px 12px -2px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+    --shadow-surface-3: 0 12px 32px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+    --shadow-surface-4: 0 24px 60px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+    --shadow-floating: 0 32px 80px -20px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+
+    /* Accent glows — three tiers, escalating intensity */
+    --glow-ambient: 0 0 40px -10px color-mix(in srgb, var(--accent-glow) 25%, transparent);
+    --glow-active:
+      0 0 0 1px color-mix(in srgb, var(--accent-glow) 30%, transparent),
+      0 0 30px -5px color-mix(in srgb, var(--accent-glow) 40%, transparent);
+    --glow-bloom:
+      0 0 0 1px color-mix(in srgb, var(--accent-glow) 20%, transparent),
+      0 12px 40px -12px color-mix(in srgb, var(--accent-glow) 35%, transparent),
+      0 0 80px -20px color-mix(in srgb, var(--accent-glow) 30%, transparent);
+
+    /* Semantic state glows */
+    --glow-danger: 0 0 0 1px rgba(239, 68, 68, 0.3), 0 0 30px -5px rgba(239, 68, 68, 0.45);
+    --glow-success: 0 0 0 1px rgba(16, 185, 129, 0.3), 0 0 30px -5px rgba(16, 185, 129, 0.45);
+
+    /* Motion physics — five curves, each with a purpose */
+    --ease-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55); /* playful overshoot */
+    --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1); /* spring settle */
+    --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1); /* iOS-style ease */
+    --ease-instant: cubic-bezier(0.4, 0, 0.6, 1); /* press feedback */
+    --duration-instant: 80ms;
+    --duration-quick: 160ms;
+    --duration-swift: 240ms;
+    --duration-flow: 400ms;
+    --duration-glacial: 800ms;
+
+    /* Fluid typography — scales between 320px and 1440px without breakpoints */
+    --text-fluid-xs: clamp(11px, 0.7vw + 9px, 13px);
+    --text-fluid-sm: clamp(12.5px, 0.8vw + 10px, 15px);
+    --text-fluid-base: clamp(14px, 0.9vw + 11px, 17px);
+    --text-fluid-lg: clamp(16px, 1.1vw + 12px, 20px);
+    --text-fluid-xl: clamp(20px, 1.6vw + 14px, 28px);
+    --text-fluid-2xl: clamp(26px, 2.4vw + 18px, 38px);
+    --text-fluid-3xl: clamp(32px, 3.6vw + 22px, 52px);
+
+    /* Brand noise — adds materiality to glass surfaces (~600 bytes inline) */
+    --noise-overlay: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  }
+
+  /* Brand text selection — the accent bleeds into the OS selection model */
+  ::selection {
+    background: color-mix(in srgb, var(--accent-glow) 40%, transparent);
+    color: var(--text-main);
+    text-shadow: none;
+  }
+  ::-moz-selection {
+    background: color-mix(in srgb, var(--accent-glow) 40%, transparent);
+    color: var(--text-main);
+  }
+} /* end @layer elite */
+/* ── WORKSPACE STATE TOKENS ────────────────────────────────────── */
+body.workspace-chat {
+  --ws-accent: var(--ws-chat);
+  --ws-accent-deep: var(--ws-chat-deep);
+  --ws-bright: var(--ws-chat-bright);
+  --ws-secondary: var(--ws-chat-secondary);
+  --ws-ambient-a: var(--ws-chat-ambient-a);
+  --ws-ambient-b: var(--ws-chat-ambient-b);
+  --accent-glow: var(--ws-chat);
+  --accent-secondary: var(--ws-chat-secondary);
+}
+body.workspace-data {
+  --ws-accent: var(--ws-data);
+  --ws-accent-deep: var(--ws-data-deep);
+  --ws-bright: var(--ws-data-bright);
+  --ws-secondary: var(--ws-data-secondary);
+  --ws-ambient-a: var(--ws-data-ambient-a);
+  --ws-ambient-b: var(--ws-data-ambient-b);
+  --accent-glow: var(--ws-data);
+  --accent-secondary: var(--ws-data-secondary);
+}
+body.workspace-design {
+  --ws-accent: var(--ws-design);
+  --ws-accent-deep: var(--ws-design-deep);
+  --ws-bright: var(--ws-design-bright);
+  --ws-secondary: var(--ws-design-secondary);
+  --ws-ambient-a: var(--ws-design-ambient-a);
+  --ws-ambient-b: var(--ws-design-ambient-b);
+  --accent-glow: var(--ws-design);
+  --accent-secondary: var(--ws-design-secondary);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PATCH 5 — Explorer / Guest banner
+   ═══════════════════════════════════════════════════════════════════ */
+.explorer-banner {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  background: #fef3c7;
+  border-bottom: 1px solid #f59e0b;
+  color: #92400e;
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 9px 14px;
+  flex-wrap: wrap;
+}
+body[data-mode='guest'] .explorer-banner,
+body.is-guest .explorer-banner {
+  display: flex !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PATCH 10 — Composer + button alignment
+   ═══════════════════════════════════════════════════════════════════ */
+.command-bar,
+.chat-composer {
+  align-items: center !important;
+}
+.command-bar .plus-btn {
+  align-self: center !important;
+}
+.command-bar textarea {
+  min-height: 24px;
+  max-height: 140px;
+  align-self: center;
+}
+.msg-actions {
+  padding-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PATCH 12 — Broken avatar
+   ═══════════════════════════════════════════════════════════════════ */
+.avatar {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 999px;
+  background: #eef1f5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.avatar img[src=''],
+.avatar img:not([src]) {
+  display: none;
+}
