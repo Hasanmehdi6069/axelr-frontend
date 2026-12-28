@@ -1,0 +1,27 @@
+# robots.txt for Axelr.in
+# https://axelr.in/robots.txt
+
+User-agent: *
+Allow: /
+
+# Block ephemeral app states and authenticated views that shouldn't be indexed
+Disallow: /*?*
+Disallow: /admin*
+Disallow: /settings*
+Disallow: /checkout*
+Disallow: /workspace*
+Disallow: /session*
+Disallow: /explorer*
+Disallow: /demo*
+
+# Allow public pages
+Allow: /
+Allow: /index.html
+Allow: /docs.html
+Allow: /terms.html
+Allow: /privacy.html
+Allow: /pricing.html
+Allow: /offline.html
+
+# Sitemap location
+Sitemap: https://axelr.in/sitemap.xml

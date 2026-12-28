@@ -1,247 +1,544 @@
-/* ============================================================
-   HERO — the empty-state stage + chat handoff
-   Single source of truth for `#viewport` (empty) and hero text.
-   ============================================================ */
-
-#viewport {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    min-height: 100dvh !important;
-    max-width: 880px !important;
-    margin: 0 auto !important;
-    padding: 96px 24px 200px 24px !important;
-    box-sizing: border-box !important;
-    overflow-y: auto !important;
-    overscroll-behavior: contain !important;
-    scroll-behavior: smooth !important;
-    scrollbar-gutter: stable !important;
-    transition: padding 0.4s cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-/* Empty conversation → hero stands alone, centered */
-#viewport:not(:has(.user-bubble, .nexus-bubble, .chat-bubble)) {
-    justify-content: center !important;
-}
-
-/* Any message exists → hero leaves the stage completely */
-#viewport:has(.user-bubble, .nexus-bubble, .chat-bubble) #hero-display {
-    display: none !important;
-}
-
-/* ── Hero text ─────────────────────────────────────────────── */
-.hero-text {
-    margin: 0 !important;
-    padding: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-    width: 100% !important;
-    max-width: 560px !important;
-}
-
-.hero-text .auth-logo svg {
-    width: clamp(38px, 5vw, 46px) !important;
-    height: clamp(38px, 5vw, 46px) !important;
-}
-
-.hero-text h1 {
-    font-size: clamp(24px, 2.6vw, 32px) !important;
-    font-weight: 700 !important;
-    letter-spacing: -0.028em !important;
-    line-height: 1.15 !important;
-    margin: 0 0 12px 0 !important;
-    text-wrap: balance;
-    text-rendering: optimizeLegibility;
-
-    /* ⭐ ELITE: subtle vertical gradient wordmark */
-    background: linear-gradient(180deg,
-        var(--text-main) 0%,
-        color-mix(in srgb, var(--text-main) 82%, var(--text-muted)) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-}
-
-.hero-text p {
-    font-size: clamp(13.5px, 1.15vw, 15.5px) !important;
-    max-width: 46ch !important;      /* ⭐ ELITE: typographic measure */
-    margin: 0 auto !important;
-    line-height: 1.6 !important;
-    color: var(--text-muted) !important;
-    text-wrap: pretty;
-    letter-spacing: -0.005em;
-}
-
-/* ⭐ ELITE: staggered entrance choreography */
-@media (prefers-reduced-motion: no-preference) {
-    .hero-text .auth-logo svg {
-        animation:
-            heroLogoIdle 5s ease-in-out infinite,
-            heroEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .hero-text h1 {
-        animation: heroEnter 0.6s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .hero-text p {
-        animation: heroEnter 0.6s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    @keyframes heroEnter {
-        from { opacity: 0; transform: translateY(8px); }
-        to   { opacity: 1; transform: translateY(0);   }
-    }
-    @keyframes heroLogoIdle {
-        0%, 100% { transform: scale(1);    opacity: 0.9; }
-        50%      { transform: scale(1.04); opacity: 1;   }
-    }
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    #viewport        { padding: 84px 18px 170px 18px !important; }
-    .hero-text h1    { font-size: clamp(22px, 4.5vw, 30px) !important; }
-    .hero-text p     { font-size: 14px !important; }
-}
-@media (max-width: 480px) {
-    #viewport        { padding: 76px 14px 160px 14px !important; }
-    .hero-text h1    { font-size: clamp(20px, 4.5vw, 26px) !important; }
-    .hero-text p     { font-size: 13.5px !important; }
-}
-@media (max-width: 340px) {
-    .hero-text h1 { font-size: 18px !important; }
-    .hero-text p  { font-size: 11px !important; }
-}
-@media (max-height: 500px) and (orientation: landscape) {
-    .hero-text { margin-top: 0 !important; }
-    .hero-text .auth-logo svg { width: 32px !important; height: 32px !important; }
-    #viewport { padding: 60px 24px 120px 24px !important; }
-}
-
-/* Light theme */
-body.light-theme .hero-text h1 {
-    background: linear-gradient(180deg, #0b1220 0%, #334155 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-}
-body.light-theme .hero-text p { color: #64748b; }
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-    #viewport,
-    .hero-text .auth-logo svg,
-    .hero-text h1,
-    .hero-text p { animation: none !important; transition-duration: 0.01ms !important; }
-}
 /* ════════════════════════════════════════════════════════════════════
-   HERO ELITE UPGRADE v1.0
-   Ambient glow drift, CTA suggestion row, subtle grain. All additive.
+   AXELR — 15-hero.css (HERO MASTER v5.0)
+   Enhanced entrance choreography, original cyan mark, complete
+   light theme parity. Single source of truth for the empty state.
    ════════════════════════════════════════════════════════════════════ */
 
-/* ── Hero ambient glow — drifting radial wash behind logo ────────── */
+/* ═══════════════════════════════════════════════════════════════════
+   AMBIENT BACKGROUND GLOW
+   ═══════════════════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: no-preference) {
-    #hero-display::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background:
-            radial-gradient(circle at 30% 40%, rgba(0, 242, 254, 0.06), transparent 50%),
-            radial-gradient(circle at 70% 60%, rgba(139, 92, 246, 0.05), transparent 50%);
-        pointer-events: none;
-        animation: heroAmbient 18s ease-in-out infinite;
-        z-index: -1;
+  #hero-display::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(400px, 58vw, 680px);
+    height: clamp(290px, 42vw, 470px);
+    background:
+      radial-gradient(ellipse 56% 70% at 38% 46%, var(--ws-ambient-a) 0%, transparent 70%),
+      radial-gradient(ellipse 56% 70% at 64% 44%, var(--ws-ambient-b) 0%, transparent 70%);
+    filter: blur(72px);
+    animation: ambientGlow 12s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+  }
+  @keyframes ambientGlow {
+    0%,
+    100% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0.55;
     }
-    @keyframes heroAmbient {
-        0%, 100% { transform: translate(0, 0) scale(1);       opacity: 0.7; }
-        33%      { transform: translate(-2%, 3%) scale(1.05); opacity: 1;   }
-        66%      { transform: translate(2%, -2%) scale(1.03); opacity: 0.85;}
+    50% {
+      transform: translate(-50%, -50%) scale(1.1);
+      opacity: 0.72;
     }
+  }
 }
-#hero-display {
-    position: relative;
-    isolation: isolate;
-}
-
-/* ── Hero suggestion chips — quick start prompts ─────────────────── */
-.hero-suggestions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 28px;
-    max-width: 520px;
-}
-.hero-suggestions .suggestion {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 16px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid var(--border-muted);
-    border-radius: 100px;
-    color: var(--text-muted);
-    font-size: 12.5px;
-    font-weight: 500;
-    cursor: pointer;
-    transition:
-        background 0.22s ease,
-        border-color 0.22s ease,
-        color 0.22s ease,
-        transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.hero-suggestions .suggestion:hover {
-    background: rgba(0, 242, 254, 0.08);
-    border-color: rgba(0, 242, 254, 0.30);
-    color: var(--text-main);
-    transform: translateY(-2px);
-}
-.hero-suggestions .suggestion .material-symbols-rounded {
-    font-size: 15px;
-    color: var(--accent-glow);
-}
-
-/* ── Staggered entrance for suggestions ──────────────────────────── */
-@media (prefers-reduced-motion: no-preference) {
-    .hero-suggestions .suggestion {
-        animation: heroEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .hero-suggestions .suggestion:nth-child(1) { animation-delay: 0.24s; }
-    .hero-suggestions .suggestion:nth-child(2) { animation-delay: 0.32s; }
-    .hero-suggestions .suggestion:nth-child(3) { animation-delay: 0.40s; }
-    .hero-suggestions .suggestion:nth-child(4) { animation-delay: 0.48s; }
-}
-
-/* ── Light theme ─────────────────────────────────────────────────── */
-body.light-theme .hero-suggestions .suggestion:hover {
-    background: rgba(14, 165, 233, 0.08);
-    border-color: rgba(14, 165, 233, 0.30);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    #hero-display::before,
-    .hero-suggestions .suggestion {
-        animation: none !important;
-        transition-duration: 0.01ms !important;
-    }
-}
-/* ── Chat container + viewport fill (from 95 §1) ─────────────── */
-#viewport {
-    flex: 1;
-    width: 100% !important;
-}
-#chat-container {
-    width: 100% !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 28px !important;
-    align-items: stretch !important;
-}
-#chat-container:empty { display: none !important; }
 @media (max-width: 768px) {
-    #chat-container { gap: 22px !important; }
+  /* Disable heavy ambient glow on mobile for battery + clarity */
+  #hero-display::before {
+    display: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   HERO CONTAINER
+   ═══════════════════════════════════════════════════════════════════ */
+.hero-text {
+  margin: 0 auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100% !important;
+  max-width: 680px;
+  transform: translateZ(0);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   STAGGERED ENTRANCE CHOREOGRAPHY
+   ═══════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-text .auth-logo {
+    animation: heroLogoIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: 0.05s;
+  }
+  .hero-text h1 {
+    animation: heroHeadlineIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.2s;
+  }
+  .hero-text p {
+    animation: heroSubIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.35s;
+  }
+  .hero-quick-actions {
+    animation: heroChipsIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: 0.5s;
+  }
+  @keyframes heroLogoIn {
+    from {
+      opacity: 0;
+      transform: scale(0.6) translateY(-12px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+  @keyframes heroHeadlineIn {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+  @keyframes heroSubIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes heroChipsIn {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   HERO LOGO
+   ═══════════════════════════════════════════════════════════════════ */
+/* Clean mark only. No medallion, plate, border, or glass box. */
+.hero-text .auth-logo {
+  width: auto;
+  height: auto;
+  margin-bottom: clamp(16px, 2.5vh, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.hero-text .auth-logo::after { content: none; }
+.hero-text .auth-logo.axelr-lockup {
+  --axelr-mark-size: 52px;
+  --axelr-brand-gap: 0px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   HERO HEADLINE
+   ═══════════════════════════════════════════════════════════════════ */
+.hero-text h1 {
+  font-size: clamp(28px, 4.5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  margin: 0 0 clamp(16px, 2.5vh, 24px) 0;
+  background: linear-gradient(180deg, #ffffff 0%, #edf1f7 58%, #b8c1cf 100%);
+  background-size: 100% 250%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  text-wrap: balance;
+  transform: translateZ(0);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   HERO SUBHEAD
+   ═══════════════════════════════════════════════════════════════════ */
+.hero-text p {
+  font-size: clamp(15px, 2vw, 19px) !important;
+  color: var(--text-muted) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.015em !important;
+  max-width: 520px;
+  margin: 0 auto !important;
+  line-height: 1.7 !important;
+  text-wrap: pretty;
+  transform: translateZ(0);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   QUICK ACTION CHIPS
+   ═══════════════════════════════════════════════════════════════════ */
+.hero-quick-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: clamp(28px, 4.5vh, 40px);
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  position: relative;
+  z-index: 10;
+}
+.quick-action-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: color-mix(in srgb, var(--bg-card) 88%, transparent);
+  border: 1px solid var(--border-muted);
+  border-radius: 100px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.25);
+  transition:
+    background 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.quick-action-chip .material-symbols-rounded {
+  font-size: 16px;
+  color: var(--ws-bright);
+  opacity: 0.85;
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease;
+}
+.quick-action-chip:hover {
+  background: color-mix(in srgb, var(--bg-card) 97%, transparent);
+  border-color: color-mix(in srgb, var(--ws-accent) 34%, transparent);
+  color: var(--text-main);
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 26px -12px rgba(0, 0, 0, 0.48),
+    0 2px 8px -2px rgba(0, 0, 0, 0.35);
+}
+.quick-action-chip:hover .material-symbols-rounded {
+  opacity: 1;
+  transform: scale(1.08);
+}
+.quick-action-chip:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   LIGHT THEME — full hero parity
+   ═══════════════════════════════════════════════════════════════════ */
+body.light-theme .hero-text h1 {
+  background: linear-gradient(180deg, #0b1220 0%, #1e293b 62%, #475569 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+body.light-theme .hero-text p {
+  color: #475569 !important;
+}
+body.light-theme .hero-text .auth-logo .axelr-lockup__mark {
+  color: var(--axelr-logo-cyan-light, #0891b2) !important;
+  filter: drop-shadow(0 3px 10px rgba(8, 145, 178, 0.2)) !important;
+}
+body.light-theme .hero-text .auth-logo .axelr-lockup__word {
+  color: #0b1220 !important;
+  fill: #0b1220 !important;
+  filter: none !important;
+}
+body.light-theme #hero-display::before {
+  background:
+    radial-gradient(ellipse 58% 72% at 34% 46%, var(--ws-ambient-a) 0%, transparent 68%),
+    radial-gradient(ellipse 58% 72% at 68% 42%, var(--ws-ambient-b) 0%, transparent 68%) !important;
+}
+body.light-theme .hero-text .auth-logo {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body.light-theme .quick-action-chip {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  color: #334155 !important;
+  box-shadow:
+    0 2px 8px -2px rgba(15, 23, 42, 0.08),
+    0 1px 0 rgba(255, 255, 255, 1) inset !important;
+}
+body.light-theme .quick-action-chip .material-symbols-rounded,
+body.light-theme .quick-action-chip .ax-icon {
+  color: var(--ws-accent) !important;
+  opacity: 1 !important;
+}
+body.light-theme .quick-action-chip:hover {
+  background: #ffffff !important;
+  border-color: color-mix(in srgb, var(--ws-accent) 38%, transparent) !important;
+  color: #0b1220 !important;
+  box-shadow:
+    0 10px 26px -14px rgba(15, 23, 42, 0.22),
+    0 2px 6px -2px rgba(15, 23, 42, 0.1) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   MOBILE
+   ═══════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .hero-text {
+    max-width: 100%;
+  }
+  .hero-text h1 {
+    font-size: clamp(24px, 7vw, 34px) !important;
+  }
+  .hero-text p {
+    font-size: clamp(13px, 3.4vw, 15px) !important;
+    max-width: 340px !important;
+  }
+  .hero-text .auth-logo svg {
+    width: clamp(40px, 6vw, 48px) !important;
+    height: clamp(40px, 6vw, 48px) !important;
+  }
+  .hero-quick-actions {
+    gap: 8px !important;
+    margin-top: 22px !important;
+  }
+  .quick-action-chip {
+    padding: 8px 14px !important;
+    font-size: 12.5px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-text h1 {
+    font-size: 20px !important;
+    letter-spacing: -0.04em !important;
+  }
+  .hero-text p {
+    font-size: 12px !important;
+    max-width: 260px !important;
+  }
+  .hero-text .auth-logo svg {
+    width: 32px !important;
+    height: 32px !important;
+  }
+  .hero-quick-actions {
+    gap: 6px !important;
+    margin-top: 18px !important;
+  }
+  .quick-action-chip {
+    padding: 7px 12px !important;
+    font-size: 11.5px !important;
+    gap: 6px !important;
+  }
+  .quick-action-chip .material-symbols-rounded {
+    font-size: 14px !important;
+  }
+}
+
+@media (max-width: 320px) {
+  .hero-text h1 {
+    font-size: 18px !important;
+  }
+  .hero-text p {
+    font-size: 11px !important;
+    max-width: 220px !important;
+  }
+  .hero-text .auth-logo.axelr-lockup {
+    --axelr-mark-size: 32px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   DYNAMIC QUICK ACTIONS — WORKSPACE-SPECIFIC ANIMATIONS
+   ═══════════════════════════════════════════════════════════════════ */
+.quick-action-chip {
+  animation: quickActionChipIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.quick-action-chip:nth-child(1) {
+  animation-delay: 0s;
+}
+.quick-action-chip:nth-child(2) {
+  animation-delay: 0.06s;
+}
+.quick-action-chip:nth-child(3) {
+  animation-delay: 0.12s;
+}
+.quick-action-chip:nth-child(4) {
+  animation-delay: 0.18s;
+}
+
+@keyframes quickActionChipIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Workspace-specific quick action accent borders */
+body.workspace-chat .quick-action-chip {
+  border-left: 2px solid var(--ws-chat-bright, #67e8f9);
+}
+body.workspace-data .quick-action-chip {
+  border-left: 2px solid var(--ws-data-bright, #6ee7b7);
+}
+body.workspace-design .quick-action-chip {
+  border-left: 2px solid var(--ws-design-bright, #e879f9);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   REDUCED MOTION
+   ═══════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  #hero-display::before,
+  .hero-text,
+  .hero-text .auth-logo,
+  .hero-text .auth-logo svg,
+  .hero-text h1,
+  .hero-text p,
+  .quick-action-chip {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hero-text,
+  .hero-text h1,
+  .hero-text p {
+    transform: none !important;
+  }
+}
+/* ════════════════════════════════════════════════════════════════════
+   15-hero.css — APPEND (SIZE FIX v5.1)
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ─── Tighten hero headline to premium tier (48px max) ──────── */
+.hero-text h1 {
+  font-size: clamp(28px, 4.5vw, 48px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.045em !important;
+  margin-bottom: clamp(12px, 2vh, 18px) !important;
+}
+
+/* Tighter subhead */
+.hero-text p {
+  font-size: clamp(14px, 1.6vw, 17px) !important;
+  line-height: 1.65 !important;
+  max-width: 480px !important;
+}
+
+/* Tighter logo → headline rhythm */
+.hero-text .auth-logo {
+  margin-bottom: clamp(16px, 2.5vh, 24px) !important;
+}
+.hero-text .auth-logo .axelr-lockup__mark {
+  width: auto !important;
+  height: clamp(44px, 5vw, 52px) !important;
+  color: var(--axelr-logo-cyan, #00f2fe) !important;
+  filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.22)) !important;
+  animation: none;
+}
+
+/* Tighter chips below */
+.hero-quick-actions {
+  margin-top: clamp(22px, 3.5vh, 32px) !important;
+  gap: 8px !important;
+}
+
+/* ─── Mobile (768 and below) ────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero-text h1 {
+    font-size: clamp(24px, 6.5vw, 32px) !important;
+    letter-spacing: -0.03em !important;
+  }
+  .hero-text p {
+    font-size: clamp(13px, 3.2vw, 15px) !important;
+    max-width: 340px !important;
+  }
+  .hero-text .auth-logo svg {
+    width: clamp(36px, 5vw, 44px) !important;
+    height: clamp(36px, 5vw, 44px) !important;
+  }
+  .hero-quick-actions {
+    gap: 6px !important;
+    margin-top: 20px !important;
+  }
+  .quick-action-chip {
+    padding: 8px 13px !important;
+    font-size: 12px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-text h1 {
+    font-size: 22px !important;
+    letter-spacing: -0.025em !important;
+  }
+  .hero-text p {
+    font-size: 12.5px !important;
+    max-width: 260px !important;
+  }
+  .hero-text .auth-logo svg {
+    width: 32px !important;
+    height: 32px !important;
+  }
+  .hero-quick-actions {
+    margin-top: 16px !important;
+  }
+  .quick-action-chip {
+    padding: 7px 11px !important;
+    font-size: 11px !important;
+  }
+}
+@media (max-width: 320px) {
+  .hero-text h1 {
+    font-size: 20px !important;
+  }
+  .hero-text p {
+    font-size: 11.5px !important;
+  }
+}
+
+/* Quick-action chips follow the active workspace accent. */
+.quick-action-chip { --chip-accent: var(--ws-bright, #67e8f9); }
+body.workspace-chat .quick-action-chip { --chip-accent: var(--ws-chat-bright, #67e8f9); }
+body.workspace-data .quick-action-chip { --chip-accent: var(--ws-data-bright, #6ee7b7); }
+body.workspace-design .quick-action-chip { --chip-accent: var(--ws-design-bright, #e879f9); }
+.quick-action-chip .ax-icon { width: 15px; height: 15px; color: var(--chip-accent); transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.quick-action-chip:hover .ax-icon { transform: translateY(-1px) scale(1.1); }
+.quick-action-chip:focus-visible { outline: 2px solid var(--chip-accent); outline-offset: 2px; }
+.quick-action-chip:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) {
+  .quick-action-chip .ax-icon { transition: none; }
+  .quick-action-chip:hover .ax-icon, .quick-action-chip:active { transform: none; }
+}
+
+/* Design quick actions: each icon animates as itself, never shared.
+   Core tags the glyph: pattern / component / animation. */
+.quick-action-chip .ax-icon[data-ax-icon-key="pattern"] { transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+.quick-action-chip:hover .ax-icon[data-ax-icon-key="pattern"] { transform: rotate(90deg) scale(1.08); }
+.quick-action-chip:hover .ax-icon[data-ax-icon-key="component"] { transform: translateY(-1px) scale(1.12); }
+.quick-action-chip:hover .ax-icon[data-ax-icon-key="animation"] { transform: translateX(1.5px) scale(1.08); }
+.ws-btn[data-ax-icon-key="dataSwitch"] .ax-icon { transform-origin: 50% 100%; }
+.ws-btn[data-ax-icon-key="penTool"] .ax-icon { transform-origin: 20% 80%; }
+@media (prefers-reduced-motion: reduce) {
+  .quick-action-chip:hover .ax-icon[data-ax-icon-key] { transform: none; }
 }

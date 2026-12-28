@@ -1,684 +1,1047 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Pricing & Workspaces — AXELR AI</title>
-<meta name="description" content="Choose your Axelr workspace. Unified Access, Data Ops Heavy, or Design Studio. Transparent tiers, zero hidden infrastructure." />
-<meta name="theme-color" content="#0D0F12" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Pricing & Workspaces — AXELR AI</title>
+    <meta
+      name="description"
+      content="Choose your Axelr workspace. Unified Access, Data Ops Heavy, or Design Studio. Transparent tiers, zero hidden infrastructure."
+    />
+    <meta name="theme-color" content="#0D0F12" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+<link rel="stylesheet" href="css/05-brand.css" />
+<link rel="stylesheet" href="css/pages/pricing.css" />
+    <style>
+    .ax-icon{display:inline-flex;flex:none;align-items:center;justify-content:center;vertical-align:-3px}
+    .ax-icon svg{width:100%;height:100%;display:block}
+    .ax-spin{display:inline-block;flex:none;width:14px;height:14px;border-radius:50%;
+      border:2px solid currentColor;border-top-color:transparent;opacity:.75;
+      animation:ax-spin .7s linear infinite;vertical-align:-2px}
+    @keyframes ax-spin{to{transform:rotate(360deg)}}
+    .kpi-icon .ax-icon,.quota-icon .ax-icon,.modal-icon .ax-icon,.activity-icon .ax-icon{vertical-align:0}
+    @media (prefers-reduced-motion:reduce){.ax-spin{animation:none}}
+  </style>
 </head>
 
-<body>
-<a class="skip" href="#main">Skip to pricing</a>
-
-<!-- ═══════════════════ TOPBAR ═══════════════════ -->
-<header class="topbar">
-  <a class="brand" href="/">
-    <svg viewBox="0 0 100 100" width="22" height="22" fill="none" aria-hidden="true">
-      <path d="M50 15 L20 32.5 L20 67.5 L50 85" stroke="#ffffff" stroke-width="6" stroke-linejoin="bevel" fill="rgba(16,185,129,.08)"/>
-      <path d="M50 15 L80 32.5 L50 50 L80 67.5 L50 85" stroke="var(--emerald-bright, #34d399)" stroke-width="6" stroke-linejoin="bevel" fill="none"/>
-      <path d="M20 32.5 L50 50 L20 67.5" stroke="#ffffff" stroke-width="3" stroke-linejoin="bevel" opacity="0.5" />
-    </svg>
-    <span>AXELR</span>
-    <span class="brand-chip">PRICING</span>
-  </a>
-  <nav class="topnav" aria-label="Primary">
-    <a href="https://axelr.in/docs.html" class="docs-pill" style="border-radius: 9999px; background: rgba(0,242,254,0.05); border: 1px solid rgba(0,242,254,0.3); color: #00f2fe; padding: 7px 16px; box-shadow: 0 0 15px rgba(0,242,254,0.25), inset 0 0 10px rgba(0,242,254,0.05); transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 5px; font-weight: 500; letter-spacing: 0.2px; white-space: nowrap; height: fit-content;">
-        <span class="material-symbols-rounded" style="font-size: 15px;">menu_book</span>
-        Docs
-    </a>
-    <a href="#tier-grid" class="primary">
-  <span class="material-symbols-rounded" style="font-size:15px;vertical-align:-3px;margin-right:4px">bolt</span>
-  Choose plan
-</a>
-  </nav>
-</header>
-
-<main class="shell" id="main">
-
-  <!-- ═══════════════════ HERO ═══════════════════ -->
-  <section class="hero">
-    <span class="hero-pill">
-      <span class="material-symbols-rounded" aria-hidden="true">verified</span>
-      Transparent · Zero hidden infrastructure
-    </span>
-    <h1>
-      Choose your <span class="grad">workspace engine</span>.
-    </h1>
-    <p>
-      Pick a workspace specialisation, scale your throughput, and pay only for what you
-      actually execute. No plumbing fees. No provider markups. No surprises.
-    </p>
-  </section>
-
-  <!-- ═══════════════════ CONTROLS ═══════════════════ -->
-  <div class="controls">
-
-    <!-- Billing cycle -->
-    <div class="cycle-toggle" role="group" aria-label="Billing period">
-      <button class="cycle-btn" type="button" data-cycle="monthly" aria-pressed="true">
-        Monthly
-      </button>
-      <button class="cycle-btn" type="button" data-cycle="annual" aria-pressed="false">
-        Annual <span class="save-pill">Save ~20%</span>
-      </button>
-    </div>
-
-    <!-- Workspace segmented control -->
-    <div class="segmented" role="tablist" aria-label="Workspace focus" id="workspace-tabs">
-      <div class="seg-indicator" id="seg-indicator" aria-hidden="true"></div>
-
-      <button class="seg-btn" type="button" role="tab"
-              data-ws="unified" aria-pressed="true" aria-selected="true">
-        Unified Access
-        <small>Full Suite</small>
-      </button>
-
-      <button class="seg-btn" type="button" role="tab"
-              data-ws="data" aria-pressed="false" aria-selected="false">
-        Data Ops Heavy
-        <small>Analytics Focus</small>
-      </button>
-
-      <button class="seg-btn" type="button" role="tab"
-              data-ws="design" aria-pressed="false" aria-selected="false">
-        Design Studio
-        <small>UI/UX Focus</small>
-      </button>
-    </div>
-
-  </div>
-
-  <!-- ═══════════════════ TIER GRID ═══════════════════ -->
-  <section class="tier-grid" aria-label="Available plans">
-
-    <!-- ── CARD 1 · EXPLORER ── -->
-    <article class="tier-card" data-tier="explorer">
-      <span class="tier-badge">
-        <span class="material-symbols-rounded" aria-hidden="true">science</span>
-        <span id="x-badge">Baseline Intelligence</span>
-      </span>
-
-      <h2 class="tier-name">Explorer</h2>
-      <p class="tier-tagline" id="x-tagline">
-        Standard processing velocity for testing and simple tasks.
-      </p>
-
-      <div class="tier-price">
-        <span class="tier-amount">$0</span>
-        <span class="tier-term">/mo</span>
+  <body>
+    <a class="skip" href="#main">Skip to pricing</a>
+    <!-- ═══════════════════ TOPBAR ═══════════════════ -->
+    <header class="topbar">
+      <div class="brand-container">
+        <a class="brand axelr-lockup" href="https://axelr.in/" aria-label="AXELR — home">
+          <!-- ✦ viewBox tightened to real path bounds: x 20→80, y 15→85 (+2px pad) -->
+          <svg
+            class="axelr-lockup__mark"
+            viewBox="18 13 64 74"
+            fill="none"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M50 15 L20 32.5 L20 67.5 L50 85"
+              stroke="var(--logo-stroke-primary)"
+              stroke-width="6"
+              stroke-linejoin="bevel"
+              fill="var(--logo-fill-primary)"
+            />
+            <path
+              d="M50 15 L80 32.5 L50 50 L80 67.5 L50 85"
+              stroke="currentColor"
+              stroke-width="6"
+              stroke-linejoin="bevel"
+              fill="none"
+            />
+            <path
+              d="M20 32.5 L50 50 L20 67.5"
+              stroke="var(--logo-stroke-secondary)"
+              stroke-width="3"
+              stroke-linejoin="bevel"
+              opacity="0.5"
+            />
+          </svg>
+          <!-- ✦ viewBox tightened: x 87.3→679.7, y 12.2→213.3 (+2px pad). Removes the phantom gap. -->
+          <svg
+            class="axelr-lockup__word"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="85 10 597 206"
+            role="img"
+            aria-label="AXELR"
+          >
+            <g fill="currentColor" fill-rule="evenodd">
+              <path
+                d="M369.1,126.7 L370.4,141.1 L510.3,139.3 L507.4,109.7 L495.8,86.3 L477.3,70.1 L449.7,61.1 L415.7,64.1 L393.7,76.1 L375.8,100.0 Z M514.7,12.7 L518.7,27.0 L518.9,211.6 L559.6,212.5 L560.5,13.7 Z M166.6,34.9 L96.6,200.7 L87.3,212.5 L134.3,212.6 L188.7,89.0 Z M166.6,12.2 L223.6,138.9 L273.0,139.6 L214.3,12.8 Z M568.2,62.7 L573.3,79.7 L573.3,199.0 L567.9,212.3 L611.6,212.5 L612.5,63.4 Z M370.0,153.0 L376.8,175.3 L393.3,197.2 L415.3,209.4 L439.3,213.3 L464.7,209.5 L485.0,198.3 L500.8,178.7 L508.4,156.4 L471.0,155.1 L459.7,174.3 L439.3,179.7 L421.1,172.2 L410.6,151.6 Z M296.1,139.4 L339.8,212.1 L392.5,212.3 L381.3,200.3 L344.2,139.6 Z M159.7,188.4 L246.3,188.7 L272.2,150.3 L175.7,149.9 Z M247.5,61.9 L259.6,75.7 L290.8,127.1 L339.9,127.3 L299.9,62.2 Z M679.7,62.4 L635.3,70.2 L622.4,75.7 L620.9,79.6 L624.3,81.0 L624.3,124.5 L635.0,110.9 L679.7,100.8 Z M287.5,148.3 L253.4,200.7 L242.1,212.3 L290.7,212.3 L294.8,210.0 L310.3,185.3 Z M393.4,61.9 L343.7,61.7 L340.7,63.3 L327.7,85.7 L350.0,122.0 L380.9,75.3 Z M410.6,123.7 L412.9,112.3 L417.8,102.7 L427.0,95.2 L436.7,92.7 L451.3,94.2 L459.7,99.4 L465.9,108.3 L469.0,123.0 L468.4,125.4 L413.0,126.0 Z"
+              />
+            </g>
+          </svg>
+        </a>
+        <!-- ✦ brand chip REMOVED — page title + URL already establish context -->
       </div>
-      <div class="tier-price-meta">Free forever. No card required.</div>
+      <nav class="topnav" aria-label="Primary">
+        <a
+          href="https://axelr.in/docs.html"
+          class="docs-pill"
+          style="
+            border-radius: 9999px;
+            background: rgba(0, 242, 254, 0.05);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            color: #00f2fe;
+            padding: 7px 16px;
+            box-shadow:
+              0 0 15px rgba(0, 242, 254, 0.25),
+              inset 0 0 10px rgba(0, 242, 254, 0.05);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+            height: fit-content;
+          "
+        >
+          <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+          Docs
+        </a>
+      </nav>
+    </header>
 
-      <div class="tier-quota" tabindex="0"
-           data-tooltip="An individual workflow covers single-prompt generations across text, data manipulation, or UI drafting.">
-        <span class="quota-icon"><span class="material-symbols-rounded" aria-hidden="true">bolt</span></span>
-        <span class="quota-body">
-          <span class="quota-value">7 Unified Workflows</span>
-          <span class="quota-unit">PER DAY</span>
+    <main class="shell" id="main">
+      <!-- ═══════════════════ HERO ═══════════════════ -->
+      <section class="hero">
+        <span class="hero-pill">
+          <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4"/></svg></span>
+          Transparent · Zero hidden infrastructure
         </span>
-        <span class="quota-hint material-symbols-rounded" aria-hidden="true">info</span>
+        <h1>Choose your <span class="grad">workspace engine</span>.</h1>
+        <p>
+          Pick a workspace specialisation, scale your throughput, and pay only for what you actually execute. No
+          plumbing fees. No provider markups. No surprises.
+        </p>
+      </section>
+
+      <!-- ═══════════════════ VALUE PROPOSITION BANNER ═══════════════════ -->
+      <div class="value-banner">
+        <span class="ax-icon banner-icon" aria-hidden="true" style="width:20px;height:20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.5 12.6 9.4 17.5 11 12.6 12.6 11 17.5 9.4 12.6 4.5 11 9.4 9.4Z"/><path d="M18.5 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9Z"/></svg></span>
+        <strong>From $9/month per workspace.</strong>
+        <span class="banner-sub"
+          >Pick one workspace, scale throughput, pay only for what you execute. No plumbing fees. No provider
+          markups.</span
+        >
       </div>
 
-      <div class="tier-engine">
-        <div class="engine-eyebrow">
-          <span class="material-symbols-rounded" aria-hidden="true">memory</span>
-          Cluster Engine
+      <!-- ═══════════════════ CONTROLS ═══════════════════ -->
+      <div class="controls">
+        <!-- Billing cycle -->
+        <div class="cycle-toggle" role="group" aria-label="Billing period">
+          <button class="cycle-btn" type="button" data-cycle="monthly" aria-pressed="true">Monthly</button>
+          <button class="cycle-btn" type="button" data-cycle="annual" aria-pressed="false">
+            Annual <span class="save-pill">Save ~20%</span>
+          </button>
         </div>
-        <div class="engine-text">Powered by Axelr Light-Velocity Core (Dual-Provider Layer)</div>
+
+        <!-- Plan filter only. Not the app workspace switcher. unified = full suite, not chat. -->
+        <div class="segmented" role="tablist" aria-label="Workspace focus" id="workspace-tabs">
+          <div class="seg-indicator" id="seg-indicator" aria-hidden="true"></div>
+
+          <button class="seg-btn" type="button" role="tab" data-ws="unified" aria-pressed="true" aria-selected="true">
+            Unified Access
+            <small>Full Suite</small>
+          </button>
+
+          <button class="seg-btn" type="button" role="tab" data-ws="data" aria-pressed="false" aria-selected="false">
+            Data Ops Heavy
+            <small>Analytics Focus</small>
+          </button>
+
+          <button class="seg-btn" type="button" role="tab" data-ws="design" aria-pressed="false" aria-selected="false">
+            Design Studio
+            <small>UI/UX Focus</small>
+          </button>
+        </div>
       </div>
 
-      <ul class="tier-features">
-        <li class="feature on">
-          <span class="ico"><span class="material-symbols-rounded" aria-hidden="true">check</span></span>
-          <span class="feature-text">Simultaneous access to Core, Data &amp; Design environments</span>
-        </li>
-        <li class="feature on">
-          <span class="ico"><span class="material-symbols-rounded" aria-hidden="true">check</span></span>
-          <span class="feature-text">Micro-file processing &amp; extraction
-            <span class="feature-meta">CSV, PDF up to 5MB</span>
+      <!-- ═══════════════════ TIER GRID ═══════════════════ -->
+      <section class="tier-grid" aria-label="Available plans">
+        <!-- ── CARD 1 · EXPLORER ── -->
+        <article class="tier-card" data-tier="explorer">
+          <span class="tier-badge">
+            <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4M10 3v6L4.6 18.8A2 2 0 0 0 6.4 21.7h11.2a2 2 0 0 0 1.8-2.9L14 9V3"/><path d="M7.6 15h8.8"/></svg></span>
+            <span id="x-badge">Baseline Intelligence</span>
           </span>
-        </li>
-        <li class="feature on">
-          <span class="ico"><span class="material-symbols-rounded" aria-hidden="true">check</span></span>
-          <span class="feature-text">3 Automated Prompt Enhancements
-            <span class="feature-meta">PER MONTH</span>
+
+          <h2 class="tier-name">Explorer</h2>
+          <p class="tier-tagline" id="x-tagline">Standard processing velocity for testing and simple tasks.</p>
+
+          <div class="tier-price">
+            <span class="tier-amount">$0</span>
+            <span class="tier-term">/mo</span>
+          </div>
+          <div class="tier-price-meta">Free forever. No card required.</div>
+
+          <div
+            class="tier-quota"
+            tabindex="0"
+            data-tooltip="An individual workflow covers single-prompt generations across text, data manipulation, or UI drafting."
+          >
+            <span class="quota-icon"><span class="ax-icon" aria-hidden="true" style="width:19px;height:19px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg></span></span>
+            <span class="quota-body">
+              <span class="quota-value">Baseline Access</span>
+              <span class="quota-unit">ELITE LEVEL</span>
+            </span>
+            <span class="ax-icon quota-hint" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
+          </div>
+
+          <div class="tier-engine">
+            <div class="engine-eyebrow">
+              <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
+              Cluster Engine
+            </div>
+            <div class="engine-text">Spark Precision Cluster</div>
+          </div>
+
+          <ul class="tier-features">
+            <li class="feature on">
+              <span class="ico"><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>
+              <span class="feature-text">Simultaneous access to Core, Data &amp; Design environments</span>
+            </li>
+            <li class="feature on">
+              <span class="ico"><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>
+              <span class="feature-text"
+                >Aether Flow - Apex Workflow Automation
+                <span class="feature-meta">BASIS INCLUDED</span>
+              </span>
+            </li>
+            <li class="feature on">
+              <span class="ico"><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>
+              <span class="feature-text"
+                >Micro-file processing &amp; extraction
+                <span class="feature-meta">CSV, PDF baseline</span>
+              </span>
+            </li>
+            <li class="feature on">
+              <span class="ico"><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>
+              <span class="feature-text"
+                >Baseline Automated Prompt Enhancements
+                <span class="feature-meta">STANDARD ACCESS</span>
+              </span>
+            </li>
+            <li class="feature off">
+              <span class="ico"><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span></span>
+              <span class="feature-text">Surgical code differential patching &amp; visual debugging</span>
+            </li>
+            <li class="feature off">
+              <span class="ico"><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span></span>
+              <span class="feature-text">Long-term workspace contextual memory vault</span>
+            </li>
+          </ul>
+
+          <button class="tier-cta current" type="button" disabled>
+            <span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>
+            Current Tier
+          </button>
+        </article>
+
+        <!-- ── CARD 2 · PRO ── -->
+        <article class="tier-card recommended" data-tier="pro" id="card-pro">
+          <span class="tier-badge">
+            <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1Z"/></svg></span>
+            <span id="p-badge">Recommended</span>
           </span>
-        </li>
-        <li class="feature off">
-          <span class="ico"><span class="material-symbols-rounded" aria-hidden="true">close</span></span>
-          <span class="feature-text">Surgical code differential patching &amp; visual debugging</span>
-        </li>
-        <li class="feature off">
-          <span class="ico"><span class="material-symbols-rounded" aria-hidden="true">close</span></span>
-          <span class="feature-text">Long-term workspace contextual memory vault</span>
-        </li>
-      </ul>
 
-      <button class="tier-cta current" type="button" disabled>
-        <span class="material-symbols-rounded" aria-hidden="true">check_circle</span>
-        Current Tier
-      </button>
-    </article>
+          <h2 class="tier-name" id="p-name">Pro Architect</h2>
+          <p class="tier-tagline" id="p-tagline">High-velocity execution with zero throttling during peak hours.</p>
 
-    <!-- ── CARD 2 · PRO ── -->
-    <article class="tier-card recommended" data-tier="pro" id="card-pro">
-      <span class="tier-badge">
-        <span class="material-symbols-rounded" aria-hidden="true">star</span>
-        <span id="p-badge">Recommended</span>
-      </span>
+          <div class="tier-price">
+            <span class="tier-amount" id="p-amount">$15</span>
+            <span class="tier-term" id="p-term">/mo</span>
+          </div>
+          <div class="tier-price-meta" id="p-meta">Billed monthly. Cancel anytime.</div>
 
-      <h2 class="tier-name" id="p-name">Pro Architect</h2>
-      <p class="tier-tagline" id="p-tagline">
-        High-velocity execution with zero throttling during peak hours.
-      </p>
+          <div class="tier-quota" tabindex="0" id="p-quota-pill" data-tooltip="">
+            <span class="quota-icon"
+              ><span class="ax-icon" id="p-quota-icon" aria-hidden="true" style="width:19px;height:19px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19a9 9 0 1 1 14 0"/><path d="m12 13 4-4"/><path d="M12 21h.01"/></svg></span></span
+            >
+            <span class="quota-body">
+              <span class="quota-value" id="p-quota-value">Priority Access</span>
+              <span class="quota-unit" id="p-quota-unit">PRIORITY LEVEL</span>
+            </span>
+            <span class="ax-icon quota-hint" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
+          </div>
 
-      <div class="tier-price">
-        <span class="tier-amount" id="p-amount">$15</span>
-        <span class="tier-term" id="p-term">/mo</span>
-      </div>
-      <div class="tier-price-meta" id="p-meta">Billed monthly. Cancel anytime.</div>
+          <div class="tier-engine">
+            <div class="engine-eyebrow">
+              <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
+              Cluster Engine
+            </div>
+            <div class="engine-text" id="p-engine">Spark + Prime Cluster Suite</div>
+          </div>
 
-      <div class="tier-quota" tabindex="0" id="p-quota-pill" data-tooltip="">
-        <span class="quota-icon"><span class="material-symbols-rounded" aria-hidden="true" id="p-quota-icon">speed</span></span>
-        <span class="quota-body">
-          <span class="quota-value" id="p-quota-value">50 Priority Compute Cycles</span>
-          <span class="quota-unit" id="p-quota-unit">PER DAY</span>
+          <ul class="tier-features" id="p-features">
+            <!-- populated by JS -->
+          </ul>
+
+          <a
+            class="tier-cta pro-cta"
+            id="p-cta"
+            href="https://axelr.in/checkout.html?plan=pro&subtier=full&cycle=monthly"
+          >
+            <span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>
+            <span id="p-cta-label">Upgrade to Pro Architect</span>
+          </a>
+        </article>
+
+        <!-- ── CARD 3 · BUSINESS ── -->
+        <article class="tier-card max-throughput" data-tier="business" id="card-business">
+          <span class="tier-badge">
+            <span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>
+            <span id="b-badge">Max Throughput</span>
+          </span>
+
+          <h2 class="tier-name" id="b-name">Business System</h2>
+          <p class="tier-tagline" id="b-tagline">
+            Full-throttle concurrent multi-agent automation with server failover protection.
+          </p>
+
+          <div class="tier-price">
+            <span class="tier-amount" id="b-amount">$35</span>
+            <span class="tier-term" id="b-term">/mo</span>
+          </div>
+          <div class="tier-price-meta" id="b-meta">Billed monthly. Cancel anytime.</div>
+
+          <div class="tier-quota" tabindex="0" id="b-quota-pill" data-tooltip="">
+            <span class="quota-icon"
+              ><span class="ax-icon" id="b-quota-icon" aria-hidden="true" style="width:19px;height:19px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span></span
+            >
+            <span class="quota-body">
+              <span class="quota-value" id="b-quota-value">Max Throughput</span>
+              <span class="quota-unit" id="b-quota-unit">ELITE LEVEL</span>
+            </span>
+            <span class="ax-icon quota-hint" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
+          </div>
+
+          <div class="tier-engine">
+            <div class="engine-eyebrow">
+              <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
+              Cluster Engine
+            </div>
+            <div class="engine-text" id="b-engine">Spark + Prime + Apex Sovereign Suite</div>
+          </div>
+
+          <ul class="tier-features" id="b-features">
+            <!-- populated by JS -->
+          </ul>
+
+          <a
+            class="tier-cta biz-cta"
+            id="b-cta"
+            href="https://axelr.in/checkout.html?plan=business&subtier=full&cycle=monthly"
+          >
+            <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.5 10h-15Z"/></svg></span>
+            <span id="b-cta-label">Upgrade to Business</span>
+          </a>
+        </article>
+      </section>
+
+      <noscript>
+        <section class="tier-grid">
+          <article class="tier-card" data-tier="explorer">
+            <span class="tier-badge"><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4M10 3v6L4.6 18.8A2 2 0 0 0 6.4 21.7h11.2a2 2 0 0 0 1.8-2.9L14 9V3"/><path d="M7.6 15h8.8"/></svg></span>Baseline Intelligence</span>
+            <h2 class="tier-name">Explorer</h2>
+            <p class="tier-tagline">Standard processing velocity for testing and simple tasks.</p>
+            <div class="tier-price"><span class="tier-amount">$0</span><span class="tier-term">/mo</span></div>
+            <div class="tier-quota">
+              <span class="quota-icon"><span class="ax-icon" aria-hidden="true" style="width:19px;height:19px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg></span></span
+              ><span class="quota-body"
+                ><span class="quota-value">Baseline Access</span><span class="quota-unit">ELITE LEVEL</span></span
+              >
+            </div>
+            <div class="tier-engine">
+              <div class="engine-eyebrow"><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>Cluster Engine</div>
+              <div class="engine-text">Standard execution matrix</div>
+            </div>
+            <ul class="tier-features">
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>All core models</li>
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>Text, data, and UI drafting</li>
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>Community support</li>
+            </ul>
+          </article>
+          <article class="tier-card" data-tier="pro">
+            <span class="tier-badge"><span class="ax-icon" aria-hidden="true" style="width:19px;height:19px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19a9 9 0 1 1 14 0"/><path d="m12 13 4-4"/><path d="M12 21h.01"/></svg></span>Priority Compute</span>
+            <h2 class="tier-name">Pro Architect</h2>
+            <p class="tier-tagline">High-velocity execution with zero throttling during peak hours.</p>
+            <div class="tier-price"><span class="tier-amount">$15</span><span class="tier-term">/mo</span></div>
+            <div class="tier-quota">
+              <span class="quota-icon"><span class="ax-icon" aria-hidden="true" style="width:19px;height:19px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19a9 9 0 1 1 14 0"/><path d="m12 13 4-4"/><path d="M12 21h.01"/></svg></span></span
+              ><span class="quota-body"
+                ><span class="quota-value">Priority Access</span
+                ><span class="quota-unit">PRIORITY LEVEL</span></span
+              >
+            </div>
+            <div class="tier-engine">
+              <div class="engine-eyebrow"><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>Cluster Engine</div>
+              <div class="engine-text">Spark + Prime Cluster Suite</div>
+            </div>
+            <ul class="tier-features">
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>Everything in Explorer</li>
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>Priority routing</li>
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>Persistent memory</li>
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>Email support</li>
+            </ul>
+          </article>
+          <article class="tier-card max-throughput" data-tier="business">
+            <span class="tier-badge"><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>Max Throughput</span>
+            <h2 class="tier-name">Business System</h2>
+            <p class="tier-tagline">Full-throttle concurrent multi-agent automation with server failover protection.</p>
+            <div class="tier-price"><span class="tier-amount">$35</span><span class="tier-term">/mo</span></div>
+            <div class="tier-quota">
+              <span class="quota-icon"><span class="ax-icon" aria-hidden="true" style="width:19px;height:19px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span></span
+              ><span class="quota-body"
+                ><span class="quota-value">Max Throughput</span><span class="quota-unit">ELITE LEVEL</span></span
+              >
+            </div>
+            <div class="tier-engine">
+              <div class="engine-eyebrow"><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>Cluster Engine</div>
+              <div class="engine-text">Spark + Prime + Apex Sovereign Suite</div>
+            </div>
+            <ul class="tier-features">
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>Everything in Pro</li>
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>Dedicated routing</li>
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>Concurrent pipelines</li>
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>Priority support</li>
+            </ul>
+          </article>
+        </section>
+      </noscript></section>
+
+      <noscript>
+        <section class="tier-grid">
+          <article class="tier-card" data-tier="explorer">
+            <span class="tier-badge"><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4M10 3v6L4.6 18.8A2 2 0 0 0 6.4 21.7h11.2a2 2 0 0 0 1.8-2.9L14 9V3"/><path d="M7.6 15h8.8"/></svg></span>Baseline Intelligence</span>
+            <h2 class="tier-name">Explorer</h2>
+            <p class="tier-tagline">Standard processing velocity for testing and simple tasks.</p>
+            <div class="tier-price"><span class="tier-amount">$0</span><span class="tier-term">/mo</span></div>
+            <div class="tier-quota">
+              <span class="quota-icon"><span class="ax-icon" aria-hidden="true" style="width:19px;height:19px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg></span></span
+              ><span class="quota-body"
+                ><span class="quota-value">Baseline Access</span><span class="quota-unit">ELITE LEVEL</span></span>
+              >
+            </div>
+            <div class="tier-engine">
+              <div class="engine-eyebrow"><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>Cluster Engine</div>
+              <div class="engine-text">Standard execution matrix</div>
+            </div>
+            <ul class="tier-features">
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>All core models</li>
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>Text, data, and UI drafting</li>
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>Community support</li>
+            </ul>
+          </article>
+          <article class="tier-card" data-tier="pro">
+            <span class="tier-badge"><span class="ax-icon" aria-hidden="true" style="width:19px;height:19px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19a9 9 0 1 1 14 0"/><path d="m12 13 4-4"/><path d="M12 21h.01"/></svg></span>Priority Compute</span>
+            <h2 class="tier-name">Pro Architect</h2>
+            <p class="tier-tagline">High-velocity execution with zero throttling during peak hours.</p>
+            <div class="tier-price"><span class="tier-amount">$15</span><span class="tier-term">/mo</span></div>
+            <div class="tier-quota">
+              <span class="quota-icon"><span class="ax-icon" aria-hidden="true" style="width:19px;height:19px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19a9 9 0 1 1 14 0"/><path d="m12 13 4-4"/><path d="M12 21h.01"/></svg></span></span
+              ><span class="quota-body"
+                ><span class="quota-value">Priority Access</span
+              ><span class="quota-unit">PRIORITY LEVEL</span></span
+            >
+            </div>
+            <div class="tier-engine">
+              <div class="engine-eyebrow"><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>Cluster Engine</div>
+              <div class="engine-text">Spark + Prime Cluster Suite</div>
+            </div>
+            <ul class="tier-features">
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>Everything in Explorer</li>
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>Priority routing</li>
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>Persistent memory</li>
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>Email support</li>
+            </ul>
+          </article>
+          <article class="tier-card max-throughput" data-tier="business">
+            <span class="tier-badge"><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>Max Throughput</span>
+            <h2 class="tier-name">Business System</h2>
+            <p class="tier-tagline">Full-throttle concurrent multi-agent automation with server failover protection.</p>
+            <div class="tier-price"><span class="tier-amount">$35</span><span class="tier-term">/mo</span></div>
+            <div class="tier-quota">
+              <span class="quota-icon"><span class="ax-icon" aria-hidden="true" style="width:19px;height:19px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span></span
+              ><span class="quota-body"
+                ><span class="quota-value">Max Throughput</span><span class="quota-unit">ELITE LEVEL</span></span
+              >
+            </div>
+            <div class="tier-engine">
+              <div class="engine-eyebrow"><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>Cluster Engine</div>
+              <div class="engine-text">Spark + Prime + Apex Sovereign Suite</div>
+            </div>
+            <ul class="tier-features">
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>Everything in Pro</li>
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>Dedicated routing</li>
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>Concurrent pipelines</li>
+              <li><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.5 2.5 4.7-5.1"/></svg></span>Priority support</li>
+            </ul>
+          </article>
+        </section>
+      </noscript>
+
+      <!-- ═══════════════════ ENTERPRISE SOVEREIGN SUITE ═══════════════════ -->
+      <article class="tier-card enterprise-tier" data-tier="enterprise" id="card-enterprise"
+        style="grid-column: 1 / -1; max-width: 700px; margin: 80px auto 0;">
+        <span class="tier-badge">
+          <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></svg></span>
+          Enterprise Sovereign
         </span>
-        <span class="quota-hint material-symbols-rounded" aria-hidden="true">info</span>
-      </div>
 
-      <div class="tier-engine">
-        <div class="engine-eyebrow">
-          <span class="material-symbols-rounded" aria-hidden="true">memory</span>
-          Cluster Engine
+        <h2 class="tier-name">Enterprise Sovereign Suite</h2>
+        <p class="tier-tagline">Custom dedicated clusters, unlimited throughput, SLA guarantees, and dedicated account
+          engineering support.</p>
+
+        <div class="tier-price">
+          <span class="tier-amount">Custom</span>
+          <span class="tier-term">Pricing</span>
         </div>
-        <div class="engine-text" id="p-engine">
-          Unlocks Hyper-Flash 3.5 + Cortex Pro Processing Matrix
+        <div class="tier-price-meta">Tailored for organizational requirements. Contact sales for details.</div>
+
+        <div class="tier-quota" tabindex="0">
+          <span class="quota-icon">
+            <span class="ax-icon" aria-hidden="true" style="width:19px;height:19px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4"/></svg></span>
+          </span>
+          <span class="quota-body">
+            <span class="quota-value">Unlimited Sovereign</span>
+            <span class="quota-unit">SOVEREIGN LEVEL</span>
+          </span>
+          <span class="ax-icon quota-hint" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
         </div>
-      </div>
 
-      <ul class="tier-features" id="p-features">
-        <!-- populated by JS -->
-      </ul>
+        <div class="tier-engine">
+          <div class="engine-eyebrow">
+            <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
+            Cluster Engine
+          </div>
+          <div class="engine-text">Custom Dedicated Sovereign Cluster Suite</div>
+        </div>
 
-      <a class="tier-cta pro-cta" id="p-cta" href="https://axelr.in/checkout.html?plan=pro&subtier=full&cycle=monthly">
-        <span class="material-symbols-rounded" aria-hidden="true">rocket_launch</span>
-        <span id="p-cta-label">Upgrade to Pro Architect</span>
-      </a>
-    </article>
+        <ul class="tier-features">
+          <li class="feature on">
+            <span class="ico"><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>
+            <span class="feature-text">Dedicated isolated cluster infrastructure
+              <span class="feature-meta">SOVEREIGN DEPLOYMENT</span>
+            </span>
+          </li>
+          <li class="feature on">
+            <span class="ico"><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>
+            <span class="feature-text">Unlimited concurrent pipeline orchestration
+              <span class="feature-meta">MAXIMUM THROUGHPUT</span>
+            </span>
+          </li>
+          <li class="feature on">
+            <span class="ico"><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>
+            <span class="feature-text">SLA-backed uptime guarantees
+              <span class="feature-meta">ENTERPRISE ASSURANCE</span>
+            </span>
+          </li>
+          <li class="feature on">
+            <span class="ico"><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>
+            <span class="feature-text">Dedicated account engineering support
+              <span class="feature-meta">PERSONALIZED ASSISTANCE</span>
+            </span>
+          </li>
+          <li class="feature on">
+            <span class="ico"><span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>
+            <span class="feature-text">Custom model fine-tuning &amp; integration
+              <span class="feature-meta">FULLY CUSTOMIZABLE</span>
+            </span>
+          </li>
+        </ul>
 
-    <!-- ── CARD 3 · BUSINESS ── -->
-    <article class="tier-card max-throughput" data-tier="business" id="card-business">
-      <span class="tier-badge">
-        <span class="material-symbols-rounded" aria-hidden="true">rocket_launch</span>
-        <span id="b-badge">Max Throughput</span>
-      </span>
+        <a class="tier-cta enterprise-cta" href="mailto:shanh1346@gmail.com"
+          style="background: linear-gradient(90deg, #00f2fe, #a855f7);">
+          <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+          Contact Enterprise Sales
+        </a>
+      </article>
 
-      <h2 class="tier-name" id="b-name">Business System</h2>
-      <p class="tier-tagline" id="b-tagline">
-        Full-throttle concurrent multi-agent automation with server failover protection.
-      </p>
-
-      <div class="tier-price">
-        <span class="tier-amount" id="b-amount">$35</span>
-        <span class="tier-term" id="b-term">/mo</span>
-      </div>
-      <div class="tier-price-meta" id="b-meta">Billed monthly. Cancel anytime.</div>
-
-      <div class="tier-quota" tabindex="0" id="b-quota-pill" data-tooltip="">
-        <span class="quota-icon"><span class="material-symbols-rounded" aria-hidden="true" id="b-quota-icon">rocket</span></span>
-        <span class="quota-body">
-          <span class="quota-value" id="b-quota-value">150 Autonomous Pipelines</span>
-          <span class="quota-unit" id="b-quota-unit">PER DAY</span>
+      <!-- ═══════════════════ TRUST FOOTER ═══════════════════ -->
+      <div class="trust" role="note">
+        <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+        <span class="trust-text">
+          <strong>Paid by UPI.</strong>
+          Submit your UTR after paying and access activates after verification, within the hour.
         </span>
-        <span class="quota-hint material-symbols-rounded" aria-hidden="true">info</span>
       </div>
+    </main>
 
-      <div class="tier-engine">
-        <div class="engine-eyebrow">
-          <span class="material-symbols-rounded" aria-hidden="true">memory</span>
-          Cluster Engine
-        </div>
-        <div class="engine-text" id="b-engine">
-          Dedicated Enterprise Routing across Omni 5.0 + DeepV3 + LPU Clusters
-        </div>
-      </div>
+    <footer class="footer">
+      <span>© 2026 Axelr AI</span>
+      <a href="https://axelr.in/terms.html">Terms</a>
+      <a href="https://axelr.in/privacy.html">Privacy</a>
+      <a href="mailto:shanh1346@gmail.com">Support</a>
+    </footer>
 
-      <ul class="tier-features" id="b-features">
-        <!-- populated by JS -->
-      </ul>
+    <!-- ═══════════════════ TOOLTIP PORTAL ═══════════════════ -->
+    <div id="tooltip" role="tooltip" aria-hidden="true"></div>
 
-      <a class="tier-cta biz-cta" id="b-cta" href="https://axelr.in/checkout.html?plan=business&subtier=full&cycle=monthly">
-        <span class="material-symbols-rounded" aria-hidden="true">workspace_premium</span>
-        <span id="b-cta-label">Upgrade to Business</span>
-      </a>
-    </article>
-
-  </section>
-
-  <!-- ═══════════════════ TRUST FOOTER ═══════════════════ -->
-  <div class="trust" role="note">
-    <span class="material-symbols-rounded" aria-hidden="true">lock</span>
-    <span class="trust-text">
-      <strong>🔒 Instant Access via Encrypted UPI Routing.</strong>
-      Verification settles automatically upon UTR payload submission.
-    </span>
-  </div>
-
-</main>
-
-<footer class="footer">
-  <span>© 2026 Axelr AI</span>
-  <a href="/terms.html">Terms</a>
-  <a href="/privacy.html">Privacy</a>
-  <a href="mailto:axelrsupport@gmail.com">Support</a>
-</footer>
-
-<!-- ═══════════════════ TOOLTIP PORTAL ═══════════════════ -->
-<div id="tooltip" role="tooltip" aria-hidden="true"></div>
-
-<!-- ═══════════════════ APPLICATION SCRIPT ═══════════════════ -->
+    <!-- ═══════════════════ APPLICATION SCRIPT ═══════════════════ -->
     <script>
-(function () {
-  'use strict';
+      (function () {
+        'use strict';
+        // Icons: same inline SVG system as 00-core.js. No icon font.
+        const AX_ICON_PATHS = {
+          check: '<path d="M20 6 9 17l-5-5"/>',
+          database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+          gauge: '<path d="M5 19a9 9 0 1 1 14 0"/><path d="m12 13 4-4"/><path d="M12 21h.01"/>',
+          network: '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5 6 16.8M12 7.5l6 9.3M7.5 19h9"/>',
+          palette: '<circle cx="12" cy="12" r="9"/><path d="M8.2 10h.01M12 7.8h.01M15.8 10h.01"/><path d="M12 21c-1 0-1.6-.8-1.6-1.7 0-1.2 1-1.8 2.3-1.8h3.8a4.5 4.5 0 0 0 4.5-4.5"/>',
+          rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+          sparkles: '<path d="M11 4.5 12.6 9.4 17.5 11 12.6 12.6 11 17.5 9.4 12.6 4.5 11 9.4 9.4Z"/><path d="M18.5 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9Z"/>',
+          x: '<path d="M18 6 6 18M6 6l12 12"/>'
+        };
+        const AX_ICON_NAMES = { close: 'x', speed: 'gauge', hub: 'network', auto_awesome: 'sparkles' };
+        const axSvgInner = (name) => {
+          const p = AX_ICON_PATHS[AX_ICON_NAMES[name] || name];
+          return p ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>' : '';
+        };
+        const axIcon = (name, size) =>
+          '<span class="ax-icon" aria-hidden="true" style="width:' + (size || 16) + 'px;height:' + (size || 16) + 'px">' + axSvgInner(name) + '</span>';
 
-  /* ═══════════════════════════════════════════════════════════
+
+        /* ═══════════════════════════════════════════════════════════
      SINGLE SOURCE OF TRUTH — workspace × tier variant matrix
      ═══════════════════════════════════════════════════════════ */
-  const VARIANTS = {
-    unified: {
-      pro: {
-        badge:       'Recommended',
-        name:        'Pro Architect',
-        tagline:     'High-velocity execution with zero throttling during peak hours.',
-        quotaValue:  '50 Priority Compute Cycles',
-        quotaUnit:   'PER DAY',
-        quotaIcon:   'speed',
-        quotaTooltip:'Unlocks prioritized queues on specialized models. An action includes complex tasks such as compiling massive database schemas or live code refactoring.',
-        engine:      'Unlocks Hyper-Flash 3.5 + Cortex Pro Processing Matrix',
-        ctaLabel:    'Upgrade to Pro Architect',
-        monthly:     15,
-        annualMo:    12,
-        annualTotal: 144,
-        features: [
-          { on: true, text: 'Expanded multi-file engineering engine',         meta: 'UP TO 50MB PER BATCH' },
-          { on: true, text: 'Surgical Code Diffs with single-click interactive healing' },
-          { on: true, text: 'Production-Ready Deployment Hooks',              meta: 'DIRECT NETLIFY INTEGRATION' },
-          { on: true, text: 'Persistent Knowledge Vault',                      meta: 'RETAINS UP TO 100 DEEP-CONTEXT ITEMS' },
-          { on: true, text: '7 Production-Grade Agentic Enhancements',         meta: 'PER MONTH' }
-        ]
-      },
-      business: {
-        badge:       'Max Throughput',
-        name:        'Business System',
-        tagline:     'Full-throttle concurrent multi-agent automation with server failover protection.',
-        quotaValue:  '150 Autonomous Pipelines',
-        quotaUnit:   'PER DAY',
-        quotaIcon:   'rocket',
-        quotaTooltip:'Each pipeline executes an orchestrated multi-step agentic task in the background. Independent of your interactive quota — pipelines keep running while you sleep.',
-        engine:      'Dedicated Enterprise Routing across Omni 5.0 + DeepV3 + LPU Clusters',
-        ctaLabel:    'Upgrade to Business',
-        monthly:     35,
-        annualMo:    28,
-        annualTotal: 336,
-        features: [
-          { on: true, text: 'Asynchronous Background Orchestrator',             meta: 'RUN CONTINUOUS AUTONOMOUS JOBS' },
-          { on: true, text: 'Visual Live-Mockup Auditor & Real-Time Code Debugger' },
-          { on: true, text: 'Latency-Aware Smart Failover',                     meta: 'ACROSS 40+ POOLED AI MODELS' },
-          { on: true, text: 'Full Zero-Truncation codebase context retention' },
-          { on: true, text: '25 Full-Execution Pipeline Enhancements',          meta: 'PER MONTH' }
-        ]
-      }
-    },
-    data: {
-      pro: {
-        badge:       'Data Specialist',
-        name:        'Data Specialist',
-        tagline:     'Extended data parsing, automated cleaning matrices, and data engine priority.',
-        quotaValue:  '60 Priority Data Cycles',
-        quotaUnit:   'PER DAY',
-        quotaIcon:   'database',
-        quotaTooltip:'Each cycle covers an end-to-end data operation — ingestion, parsing, cleaning, normalisation and structured output. Priority queuing applies to all Data workspace actions.',
-        engine:      'Hyper-Flash Data Matrix + Cortex Pro Analytics Cluster',
-        ctaLabel:    'Upgrade to Data Specialist',
-        monthly:     9,
-        annualMo:    7,
-        annualTotal: 84,
-        features: [
-          { on: true, text: 'Extended parsing matrices',                meta: 'CSV · XLSX · PDF · JSON UP TO 50MB' },
-          { on: true, text: 'Automated data cleaning & normalisation pipelines' },
-          { on: true, text: 'Priority data engine queue',               meta: 'ZERO THROTTLING ON ANALYTICS' },
-          { on: true, text: 'Persistent analytics memory vault',        meta: '100 DEEP-CONTEXT ITEMS' },
-          { on: true, text: '7 Production-Grade Data Automations',      meta: 'PER MONTH' }
-        ]
-      },
-      business: {
-        badge:       'Data Synthesis Engine',
-        name:        'Data Ops Heavy',
-        tagline:     'Massive background pipeline data synthesis with enterprise-grade failover.',
-        quotaValue:  '200 Autonomous Data Pipelines',
-        quotaUnit:   'PER DAY',
-        quotaIcon:   'hub',
-        quotaTooltip:'Each pipeline is a fully-orchestrated data synthesis task that runs continuously in the background. Independent of your interactive quota.',
-        engine:      'Enterprise Omni 5.0 + DeepV3 Analytics Cluster',
-        ctaLabel:    'Upgrade to Data Ops Heavy',
-        monthly:     22,
-        annualMo:    18,
-        annualTotal: 216,
-        features: [
-          { on: true, text: 'Massive background data synthesis orchestrator' },
-          { on: true, text: 'Multi-source ingestion',                          meta: 'ACROSS 40+ POOLED CONNECTORS' },
-          { on: true, text: 'Enterprise-grade failover for continuous pipelines' },
-          { on: true, text: 'Full-retention analytical warehouse',             meta: 'ZERO TRUNCATION' },
-          { on: true, text: '25 Full-Execution Data Pipelines',                meta: 'PER MONTH' }
-        ]
-      }
-    },
-    design: {
-      pro: {
-        badge:       'Design Specialist',
-        name:        'Design Specialist',
-        tagline:     'Full component library access and premium asset rendering at every scale.',
-        quotaValue:  '50 Priority Design Cycles',
-        quotaUnit:   'PER DAY',
-        quotaIcon:   'palette',
-        quotaTooltip:'Each cycle covers a full UI generation pass — component composition, asset rendering, responsive preview, and export. Priority queuing applies to all Design workspace actions.',
-        engine:      'Hyper-Flash UI Matrix + Cortex Pro Design Cluster',
-        ctaLabel:    'Upgrade to Design Specialist',
-        monthly:     10,
-        annualMo:    8,
-        annualTotal: 96,
-        features: [
-          { on: true, text: 'Full component library access',                    meta: 'SHADCN · TAILWIND · RADIX' },
-          { on: true, text: 'Premium asset rendering & live preview pipeline' },
-          { on: true, text: 'Multi-viewport responsive generation engine' },
-          { on: true, text: 'Design system memory vault',                       meta: '100 TOKENS & PATTERNS' },
-          { on: true, text: '7 Production-Grade Design Automations',            meta: 'PER MONTH' }
-        ]
-      },
-      business: {
-        badge:       'Multi-Page Engine',
-        name:        'Design Studio',
-        tagline:     'Multi-page system generation with custom Tailwind theme audits.',
-        quotaValue:  '180 Autonomous Design Pipelines',
-        quotaUnit:   'PER DAY',
-        quotaIcon:   'auto_awesome',
-        quotaTooltip:'Each pipeline generates, audits, and iterates on complete multi-page UI systems. Runs continuously in the background — independent of your interactive quota.',
-        engine:      'Enterprise Omni 5.0 + Design Cluster Routing',
-        ctaLabel:    'Upgrade to Design Studio',
-        monthly:     29,
-        annualMo:    24,
-        annualTotal: 288,
-        features: [
-          { on: true, text: 'Multi-page system generation',                   meta: 'FULL APP SHELLS' },
-          { on: true, text: 'Custom Tailwind theme audits & auto-remediation' },
-          { on: true, text: 'Asynchronous design review orchestrator' },
-          { on: true, text: 'Complete design system memory',                  meta: 'ZERO TRUNCATION' },
-          { on: true, text: '25 Full-Execution Design Pipelines',             meta: 'PER MONTH' }
-        ]
-      }
-    }
-  };
+        const VARIANTS = {
+          unified: {
+            pro: {
+              badge: 'Recommended',
+              name: 'Pro Architect',
+              tagline:
+                'High-velocity execution with zero throttling during peak hours + Aether Flow workflow automation.',
+              quotaValue: 'Priority Access',
+              quotaUnit: 'PRIORITY LEVEL',
+              quotaIcon: 'speed',
+              quotaTooltip:
+                'Unlocks prioritized queues on specialized models. An action includes complex tasks such as compiling massive database schemas or live code refactoring. Includes 10 Aether Flow workflows per day to automate your repetitive tasks.',
+              engine: 'Spark + Prime Cluster Suite',
+              ctaLabel: 'Upgrade to Pro Architect',
+              monthly: 15,
+              annualMo: 12,
+              annualTotal: 144,
+              features: [
+                { on: true, text: 'Aether Flow workflow orchestration' },
+                { on: true, text: 'Unlimited Aether Flow Workflows', meta: 'AUTOMATE ALL YOUR REPETITIVE TASKS' },
+                { on: true, text: 'Expanded multi-file engineering engine', meta: 'EXTENDED BATCH PROCESSING' },
+                { on: true, text: 'Surgical Code Diffs with single-click interactive healing' },
+                {
+                  on: true,
+                  text: 'Production-Ready Deployment Hooks',
+                  meta: 'DIRECT NETLIFY, VERCEL, AWS INTEGRATION',
+                },
+                { on: true, text: 'Persistent Knowledge Vault', meta: 'DEEP-CONTEXT RETENTION' },
+                { on: true, text: 'Unlimited Agentic Enhancements', meta: 'ALWAYS AVAILABLE' },
+              ],
+            },
+            business: {
+              badge: 'Elite Intelligence',
+              name: 'Business System',
+              tagline: 'Full-throttle concurrent multi-agent automation with Aether Flow elite orchestration.',
+              quotaValue: 'Max Throughput',
+              quotaUnit: 'ELITE LEVEL',
+              quotaIcon: 'rocket',
+              quotaTooltip:
+                'Each pipeline executes an orchestrated multi-step agentic task in the background. Independent of your interactive quota — pipelines keep running while you sleep. Includes UNLIMITED Aether Flow access, our flagship workflow automation engine.',
+              engine: 'Spark + Prime + Apex Sovereign Suite',
+              ctaLabel: 'Upgrade to Business',
+              monthly: 35,
+              annualMo: 28,
+              annualTotal: 336,
+              features: [
+                { on: true, text: 'Aether Flow workflow orchestration' },
+                { on: true, text: 'Unlimited Aether Flow workflows', meta: 'RUN HUNDREDS OF AUTOMATED PIPELINES' },
+                { on: true, text: 'Asynchronous Background Orchestrator', meta: 'RUN CONTINUOUS AUTONOMOUS JOBS' },
+                { on: true, text: 'Visual Live-Mockup Auditor & Real-Time Code Debugger' },
+                {
+                  on: true,
+                  text: 'Latency-Aware Smart Failover',
+                  meta: 'ACROSS 80+ POOLED AI MODELS (GPT-4o, Claude 3.5, Gemini)',
+                },
+                { on: true, text: 'Full Zero-Truncation codebase context retention', meta: 'UNLIMITED STORAGE' },
+                { on: true, text: 'Unlimited Full-Execution Pipeline Enhancements', meta: 'ALWAYS AVAILABLE' },
+              ],
+            },
+          },
+          data: {
+            pro: {
+              badge: 'Data Specialist',
+              name: 'Data Specialist',
+              tagline: 'Extended data parsing, automated cleaning matrices, and data engine priority.',
+              quotaValue: 'Priority Data Access',
+              quotaUnit: 'PRIORITY LEVEL',
+              quotaIcon: 'database',
+              quotaTooltip:
+                'Each cycle covers an end-to-end data operation — ingestion, parsing, cleaning, normalisation and structured output. Priority queuing applies to all Data workspace actions.',
+              engine: 'Spark Data + Prime Research Cluster Suite',
+              ctaLabel: 'Upgrade to Data Specialist',
+              monthly: 9,
+              annualMo: 7,
+              annualTotal: 84,
+              features: [
+                { on: true, text: 'Extended parsing matrices', meta: 'CSV · XLSX · PDF · JSON · PARQUET' },
+                { on: true, text: 'Automated data cleaning & normalisation pipelines' },
+                { on: true, text: 'Priority data engine queue', meta: 'ZERO THROTTLING ON ANALYTICS' },
+                { on: true, text: 'Persistent analytics memory vault', meta: 'DEEP-CONTEXT RETENTION' },
+                { on: true, text: 'Unlimited Data Automations', meta: 'ALWAYS AVAILABLE' },
+              ],
+            },
+            business: {
+              badge: 'Elite Data Engine',
+              name: 'Data Ops Heavy',
+              tagline: 'Massive background pipeline data synthesis with Aether Flow elite orchestration.',
+              quotaValue: 'Max Data Throughput',
+              quotaUnit: 'ELITE LEVEL',
+              quotaIcon: 'hub',
+              quotaTooltip:
+                'Each pipeline is a fully-orchestrated data synthesis task that runs continuously in the background. Independent of your interactive quota. Includes UNLIMITED Aether Flow access, our flagship workflow automation engine.',
+              engine: 'Spark Data + Prime + Apex Sovereign Research Suite',
+              ctaLabel: 'Upgrade to Data Ops Heavy',
+              monthly: 22,
+              annualMo: 18,
+              annualTotal: 216,
+              features: [
+                { on: true, text: 'Aether Flow workflow orchestration' },
+                { on: true, text: 'Unlimited Aether Flow workflows', meta: 'AUTOMATE ALL YOUR DATA PIPELINES' },
+                { on: true, text: 'Massive background data synthesis orchestrator' },
+                {
+                  on: true,
+                  text: 'Multi-source ingestion',
+                  meta: 'ACROSS 60+ POOLED CONNECTORS (Snowflake, BigQuery, S3)',
+                },
+                { on: true, text: 'Enterprise-grade failover for continuous pipelines' },
+                { on: true, text: 'Full-retention analytical warehouse', meta: 'ZERO TRUNCATION, UNLIMITED STORAGE' },
+                { on: true, text: 'Unlimited Full-Execution Data Pipelines', meta: 'ALWAYS AVAILABLE' },
+              ],
+            },
+          },
+          design: {
+            pro: {
+              badge: 'Design Specialist',
+              name: 'Design Specialist',
+              tagline:
+                'Full component library access and premium asset rendering at every scale + Aether Flow workflow automation.',
+              quotaValue: 'Priority Design Access',
+              quotaUnit: 'PRIORITY LEVEL',
+              quotaIcon: 'palette',
+              quotaTooltip:
+                'Each cycle covers a full UI generation pass — component composition, asset rendering, responsive preview, and export. Priority queuing applies to all Design workspace actions. Includes 10 Aether Flow workflows per day to automate your UI/UX tasks.',
+              engine: 'Spark Design + Prime Visual Cluster Suite',
+              ctaLabel: 'Upgrade to Design Specialist',
+              monthly: 10,
+              annualMo: 8,
+              annualTotal: 96,
+              features: [
+                { on: true, text: 'Aether Flow workflow orchestration' },
+                { on: true, text: 'Unlimited Aether Flow Workflows', meta: 'AUTOMATE ALL YOUR UI/UX TASKS' },
+                { on: true, text: 'Full component library access', meta: 'SHADCN · TAILWIND · RADIX · MUI' },
+                { on: true, text: 'Premium asset rendering & live preview pipeline' },
+                { on: true, text: 'Multi-viewport responsive generation engine' },
+                { on: true, text: 'Design system memory vault', meta: '500+ TOKENS & PATTERNS' },
+                { on: true, text: 'Unlimited Design Automations', meta: 'ALWAYS AVAILABLE' },
+              ],
+            },
+            business: {
+              badge: 'Elite Design Engine',
+              name: 'Design Studio Elite',
+              tagline:
+                'Multi-page system generation with custom Tailwind theme audits + Aether Flow elite workflow orchestration.',
+              quotaValue: 'Max Design Throughput',
+              quotaUnit: 'ELITE LEVEL',
+              quotaIcon: 'auto_awesome',
+              quotaTooltip:
+                'Exclusive UNLIMITED access to Aether Flow to automate UI/UX workflows. Each pipeline generates, audits, and iterates on complete multi-page UI systems, running continuously in the background.',
+              engine: 'Spark Design + Prime + Apex Sovereign Visual Suite',
+              ctaLabel: 'Upgrade to Design Studio Elite',
+              monthly: 24,
+              annualMo: 19,
+              annualTotal: 228,
+              features: [
+                { on: true, text: 'Aether Flow workflow orchestration' },
+                { on: true, text: 'Unlimited Aether Flow workflows', meta: 'AUTOMATE YOUR ENTIRE DESIGN PIPELINE' },
+                { on: true, text: 'Multi-page system generation', meta: 'FULL APP SHELLS' },
+                { on: true, text: 'Custom Tailwind theme audits & auto-remediation' },
+                { on: true, text: 'Asynchronous design review orchestrator' },
+                { on: true, text: 'Complete design system memory', meta: 'ZERO TRUNCATION, UNLIMITED STORAGE' },
+                { on: true, text: 'Unlimited Full-Execution Design Pipelines', meta: 'ALWAYS AVAILABLE' },
+              ],
+            },
+          },
+        };
 
-  /* ═══════════════════════════════════════════════════════════
+        /* ═══════════════════════════════════════════════════════════
      STATE
      ═══════════════════════════════════════════════════════════ */
-  const state = {
-    workspace: 'unified',
-    cycle: 'monthly'
-  };
+        const state = {
+          workspace: 'unified',
+          cycle: 'monthly',
+        };
 
-  /* ═══════════════════════════════════════════════════════════
+        /* ═══════════════════════════════════════════════════════════
      DOM SHORTHAND
      ═══════════════════════════════════════════════════════════ */
-  const $  = (s, r) => (r || document).querySelector(s);
-  const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+        const $ = (s, r) => (r || document).querySelector(s);
+        const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
 
-  /* ═══════════════════════════════════════════════════════════
+        /* ═══════════════════════════════════════════════════════════
      HELPERS
      ═══════════════════════════════════════════════════════════ */
-  function moneyFmt(n) { return '$' + n; }
+        function moneyFmt(n) {
+          return '$' + n;
+        }
 
-  function makeFeature(f) {
-    const li = document.createElement('li');
-    li.className = 'feature ' + (f.on ? 'on' : 'off');
+        function makeFeature(f) {
+          const li = document.createElement('li');
+          li.className = 'feature ' + (f.on ? 'on' : 'off');
 
-    const ico = document.createElement('span');
-    ico.className = 'ico';
-    ico.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true">' +
-                    (f.on ? 'check' : 'close') + '</span>';
+          const ico = document.createElement('span');
+          ico.className = 'ico';
+          ico.innerHTML = axIcon(f.on ? 'check' : 'close', 15);
 
-    const textWrap = document.createElement('span');
-    textWrap.className = 'feature-text';
-    textWrap.appendChild(document.createTextNode(f.text));
-    if (f.meta) {
-      const meta = document.createElement('span');
-      meta.className = 'feature-meta';
-      meta.textContent = f.meta;
-      textWrap.appendChild(meta);
-    }
+          const textWrap = document.createElement('span');
+          textWrap.className = 'feature-text';
+          textWrap.appendChild(document.createTextNode(f.text));
+          if (f.meta) {
+            const meta = document.createElement('span');
+            meta.className = 'feature-meta';
+            meta.textContent = f.meta;
+            textWrap.appendChild(meta);
+          }
 
-    li.appendChild(ico);
-    li.appendChild(textWrap);
-    return li;
-  }
+          li.appendChild(ico);
+          li.appendChild(textWrap);
+          return li;
+        }
 
-  /* ═══════════════════════════════════════════════════════════
+        /* ═══════════════════════════════════════════════════════════
      RENDER — PRO CARD
      ═══════════════════════════════════════════════════════════ */
-  function renderPro(v) {
-    $('#p-badge').textContent   = v.badge;
-    $('#p-name').textContent    = v.name;
-    $('#p-tagline').textContent = v.tagline;
+        function renderPro(v) {
+          $('#p-badge').textContent = v.badge;
+          $('#p-name').textContent = v.name;
+          $('#p-tagline').textContent = v.tagline;
 
-    $('#p-quota-value').textContent = v.quotaValue;
-    $('#p-quota-unit').textContent  = v.quotaUnit;
-    $('#p-quota-icon').textContent  = v.quotaIcon;
+          $('#p-quota-value').textContent = v.quotaValue;
+          $('#p-quota-unit').textContent = v.quotaUnit;
+          $('#p-quota-icon').innerHTML = axSvgInner(v.quotaIcon);
 
-    $('#p-quota-pill').setAttribute('data-tooltip', v.quotaTooltip);
-    $('#p-engine').textContent = v.engine;
+          $('#p-quota-pill').setAttribute('data-tooltip', v.quotaTooltip);
+          $('#p-engine').textContent = v.engine;
 
-    /* Features */
-    const ul = $('#p-features');
-    ul.textContent = '';
-    v.features.forEach(f => ul.appendChild(makeFeature(f)));
+          /* Features */
+          const ul = $('#p-features');
+          ul.textContent = '';
+          v.features.forEach((f) => ul.appendChild(makeFeature(f)));
 
-    /* Price */
-    const isAnnual = state.cycle === 'annual';
-    const displayAmount = isAnnual ? v.annualMo : v.monthly;
-    $('#p-amount').textContent = moneyFmt(displayAmount);
-    $('#p-term').textContent   = '/mo';
+          /* Price */
+          const isAnnual = state.cycle === 'annual';
+          const displayAmount = isAnnual ? v.annualMo : v.monthly;
+          $('#p-amount').textContent = moneyFmt(displayAmount);
+          $('#p-term').textContent = '/mo';
 
-    if (isAnnual) {
-      const savePct = Math.round((1 - v.annualMo / v.monthly) * 100);
-      $('#p-meta').innerHTML =
-        '<span class="strike">$' + v.monthly + '/mo</span>' +
-        'Billed $' + v.annualTotal + ' / yr · Save ' + savePct + '%';
-    } else {
-      $('#p-meta').textContent = 'Billed monthly. Cancel anytime.';
-    }
+          if (isAnnual) {
+            const savePct = Math.round((1 - v.annualMo / v.monthly) * 100);
+            $('#p-meta').innerHTML =
+              '<span class="strike">$' +
+              v.monthly +
+              '/mo</span>' +
+              'Billed $' +
+              v.annualTotal +
+              ' / yr · Save ' +
+              savePct +
+              '%';
+          } else {
+            $('#p-meta').textContent = 'Billed monthly. Cancel anytime.';
+          }
 
-    /* CTA */
-    const subtier = state.workspace === 'unified' ? 'full'
-                  : state.workspace === 'data'    ? 'data'
-                  : 'design';
-    $('#p-cta').href = 'https://axelr.in/checkout.html?plan=pro&subtier=' +
-                       subtier + '&cycle=' + state.cycle;
-    $('#p-cta-label').textContent = v.ctaLabel;
-  }
+          /* CTA */
+          const subtier = state.workspace === 'unified' ? 'full' : state.workspace === 'data' ? 'data' : 'design';
+          $('#p-cta').href = 'https://axelr.in/checkout.html?plan=pro&subtier=' + subtier + '&cycle=' + state.cycle;
+          $('#p-cta-label').textContent = v.ctaLabel;
+        }
 
-  /* ═══════════════════════════════════════════════════════════
+        /* ═══════════════════════════════════════════════════════════
      RENDER — BUSINESS CARD
      ═══════════════════════════════════════════════════════════ */
-  function renderBusiness(v) {
-    $('#b-badge').textContent   = v.badge;
-    $('#b-name').textContent    = v.name;
-    $('#b-tagline').textContent = v.tagline;
+        function renderBusiness(v) {
+          $('#b-badge').textContent = v.badge;
+          $('#b-name').textContent = v.name;
+          $('#b-tagline').textContent = v.tagline;
 
-    $('#b-quota-value').textContent = v.quotaValue;
-    $('#b-quota-unit').textContent  = v.quotaUnit;
-    $('#b-quota-icon').textContent  = v.quotaIcon;
+          $('#b-quota-value').textContent = v.quotaValue;
+          $('#b-quota-unit').textContent = v.quotaUnit;
+          $('#b-quota-icon').innerHTML = axSvgInner(v.quotaIcon);
 
-    $('#b-quota-pill').setAttribute('data-tooltip', v.quotaTooltip);
-    $('#b-engine').textContent = v.engine;
+          $('#b-quota-pill').setAttribute('data-tooltip', v.quotaTooltip);
+          $('#b-engine').textContent = v.engine;
 
-    const ul = $('#b-features');
-    ul.textContent = '';
-    v.features.forEach(f => ul.appendChild(makeFeature(f)));
+          const ul = $('#b-features');
+          ul.textContent = '';
+          v.features.forEach((f) => ul.appendChild(makeFeature(f)));
 
-    const isAnnual = state.cycle === 'annual';
-    const displayAmount = isAnnual ? v.annualMo : v.monthly;
-    $('#b-amount').textContent = moneyFmt(displayAmount);
-    $('#b-term').textContent   = '/mo';
+          const isAnnual = state.cycle === 'annual';
+          const displayAmount = isAnnual ? v.annualMo : v.monthly;
+          $('#b-amount').textContent = moneyFmt(displayAmount);
+          $('#b-term').textContent = '/mo';
 
-    if (isAnnual) {
-      const savePct = Math.round((1 - v.annualMo / v.monthly) * 100);
-      $('#b-meta').innerHTML =
-        '<span class="strike">$' + v.monthly + '/mo</span>' +
-        'Billed $' + v.annualTotal + ' / yr · Save ' + savePct + '%';
-    } else {
-      $('#b-meta').textContent = 'Billed monthly. Cancel anytime.';
-    }
+          if (isAnnual) {
+            const savePct = Math.round((1 - v.annualMo / v.monthly) * 100);
+            $('#b-meta').innerHTML =
+              '<span class="strike">$' +
+              v.monthly +
+              '/mo</span>' +
+              'Billed $' +
+              v.annualTotal +
+              ' / yr · Save ' +
+              savePct +
+              '%';
+          } else {
+            $('#b-meta').textContent = 'Billed monthly. Cancel anytime.';
+          }
 
-    const subtier = state.workspace === 'unified' ? 'full'
-                  : state.workspace === 'data'    ? 'data'
-                  : 'design';
-    $('#b-cta').href = 'https://axelr.in/checkout.html?plan=business&subtier=' +
-                       subtier + '&cycle=' + state.cycle;
-    $('#b-cta-label').textContent = v.ctaLabel;
-  }
+          const subtier = state.workspace === 'unified' ? 'full' : state.workspace === 'data' ? 'data' : 'design';
+          $('#b-cta').href =
+            'https://axelr.in/checkout.html?plan=business&subtier=' + subtier + '&cycle=' + state.cycle;
+          $('#b-cta-label').textContent = v.ctaLabel;
+        }
 
-  /* ═══════════════════════════════════════════════════════════
+        /* ═══════════════════════════════════════════════════════════
      RENDER — ALL
      ═══════════════════════════════════════════════════════════ */
-  function render() {
-    const v = VARIANTS[state.workspace];
-    renderPro(v.pro);
-    renderBusiness(v.business);
-    syncTooltips();
-  }
+        function render() {
+          const v = VARIANTS[state.workspace];
+          renderPro(v.pro);
+          renderBusiness(v.business);
+          syncTooltips();
+        }
 
-  /* ═══════════════════════════════════════════════════════════
+        /* ═══════════════════════════════════════════════════════════
      SEGMENTED CONTROL
      ═══════════════════════════════════════════════════════════ */
-  function wireSegmented() {
-    const tabs = $$('.seg-btn', $('#workspace-tabs'));
-    const indicator = $('#seg-indicator');
+        function wireSegmented() {
+          const tabs = $$('.seg-btn', $('#workspace-tabs'));
+          const indicator = $('#seg-indicator');
 
-    function setActive(idx) {
-      indicator.style.setProperty('--idx', idx);
-      tabs.forEach((btn, i) => {
-        const active = i === idx;
-        btn.setAttribute('aria-pressed', String(active));
-        btn.setAttribute('aria-selected', String(active));
-      });
-    }
+          function setActive(idx) {
+            indicator.style.setProperty('--idx', idx);
+            tabs.forEach((btn, i) => {
+              const active = i === idx;
+              btn.setAttribute('aria-pressed', String(active));
+              btn.setAttribute('aria-selected', String(active));
+            });
+          }
 
-    tabs.forEach((btn, idx) => {
-      btn.addEventListener('click', () => {
-        const ws = btn.dataset.ws;
-        if (!VARIANTS[ws] || ws === state.workspace) return;
-        state.workspace = ws;
-        setActive(idx);
-        render();
-      });
-    });
+          tabs.forEach((btn, idx) => {
+            btn.addEventListener('click', () => {
+              const ws = btn.dataset.ws;
+              if (!VARIANTS[ws] || ws === state.workspace) return;
+              state.workspace = ws;
+              setActive(idx);
+              render();
+            });
+          });
 
-    const initialIdx = tabs.findIndex(b => b.dataset.ws === state.workspace);
-    setActive(initialIdx < 0 ? 0 : initialIdx);
-  }
+          const initialIdx = tabs.findIndex((b) => b.dataset.ws === state.workspace);
+          setActive(initialIdx < 0 ? 0 : initialIdx);
+        }
 
-  /* ═══════════════════════════════════════════════════════════
+        /* ═══════════════════════════════════════════════════════════
      CYCLE TOGGLE
      ═══════════════════════════════════════════════════════════ */
-  function wireCycle() {
-    const btns = $$('.cycle-btn');
-    btns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const next = btn.dataset.cycle;
-        if (!next || next === state.cycle) return;
-        state.cycle = next;
-        btns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-        render();
-      });
-    });
-  }
+        function wireCycle() {
+          const btns = $$('.cycle-btn');
+          btns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const next = btn.dataset.cycle;
+              if (!next || next === state.cycle) return;
+              state.cycle = next;
+              btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+              render();
+            });
+          });
+        }
 
-  /* ═══════════════════════════════════════════════════════════
+        /* ═══════════════════════════════════════════════════════════
      TOOLTIP SYSTEM
      ═══════════════════════════════════════════════════════════ */
-  const tooltipEl = $('#tooltip');
-  let currentAnchor = null;
+        const tooltipEl = $('#tooltip');
+        let currentAnchor = null;
 
-  function showTooltip(anchor) {
-    const text = anchor.getAttribute('data-tooltip');
-    if (!text) return;
-    currentAnchor = anchor;
-    tooltipEl.textContent = text;
-    tooltipEl.setAttribute('aria-hidden', 'false');
+        function showTooltip(anchor) {
+          const text = anchor.getAttribute('data-tooltip');
+          if (!text) return;
+          currentAnchor = anchor;
+          tooltipEl.textContent = text;
+          tooltipEl.setAttribute('aria-hidden', 'false');
 
-    tooltipEl.style.left = '0px';
-    tooltipEl.style.top = '0px';
-    tooltipEl.classList.add('visible');
+          tooltipEl.style.left = '0px';
+          tooltipEl.style.top = '0px';
+          tooltipEl.classList.add('visible');
 
-    const rect = anchor.getBoundingClientRect();
-    const tipRect = tooltipEl.getBoundingClientRect();
+          const rect = anchor.getBoundingClientRect();
+          const tipRect = tooltipEl.getBoundingClientRect();
 
-    let left = rect.left + rect.width / 2 - tipRect.width / 2;
-    let top  = rect.top - tipRect.height - 12;
+          let left = rect.left + rect.width / 2 - tipRect.width / 2;
+          let top = rect.top - tipRect.height - 12;
 
-    const pad = 12;
-    left = Math.max(pad, Math.min(left, window.innerWidth - tipRect.width - pad));
-    if (top < pad) top = rect.bottom + 12;
+          const pad = 12;
+          left = Math.max(pad, Math.min(left, window.innerWidth - tipRect.width - pad));
+          if (top < pad) top = rect.bottom + 12;
 
-    tooltipEl.style.left = left + 'px';
-    tooltipEl.style.top  = top  + 'px';
-  }
+          tooltipEl.style.left = left + 'px';
+          tooltipEl.style.top = top + 'px';
+        }
 
-  function hideTooltip() {
-    currentAnchor = null;
-    tooltipEl.classList.remove('visible');
-    tooltipEl.setAttribute('aria-hidden', 'true');
-  }
+        function hideTooltip() {
+          currentAnchor = null;
+          tooltipEl.classList.remove('visible');
+          tooltipEl.setAttribute('aria-hidden', 'true');
+        }
 
-  function syncTooltips() {
-    $$('[data-tooltip]').forEach(el => {
-      if (el.dataset.tooltipBound === '1') return;
-      el.dataset.tooltipBound = '1';
-      el.addEventListener('mouseenter', () => showTooltip(el));
-      el.addEventListener('mouseleave', hideTooltip);
-      el.addEventListener('focus', () => showTooltip(el));
-      el.addEventListener('blur', hideTooltip);
-    });
-  }
+        function syncTooltips() {
+          $$('[data-tooltip]').forEach((el) => {
+            if (el.dataset.tooltipBound === '1') return;
+            el.dataset.tooltipBound = '1';
+            el.addEventListener('mouseenter', () => showTooltip(el));
+            el.addEventListener('mouseleave', hideTooltip);
+            el.addEventListener('focus', () => showTooltip(el));
+            el.addEventListener('blur', hideTooltip);
+          });
+        }
 
-  window.addEventListener('scroll', hideTooltip, { passive: true });
-  window.addEventListener('resize', hideTooltip);
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && currentAnchor) hideTooltip();
-  });
+        window.addEventListener('scroll', hideTooltip, { passive: true });
+        window.addEventListener('resize', hideTooltip);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && currentAnchor) hideTooltip();
+        });
 
-  /* ═══════════════════════════════════════════════════════════
+        /* ═══════════════════════════════════════════════════════════
      INIT
      ═══════════════════════════════════════════════════════════ */
-  function init() {
-    wireCycle();
-    wireSegmented();
-    render();
-    syncTooltips();
-  }
+        function init() {
+          wireCycle();
+          wireSegmented();
+          render();
+          syncTooltips();
+        }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-})();
-</script>
-</body>
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', init);
+        } else {
+          init();
+        }
+      })();
+    </script>
+  </body>
 </html>

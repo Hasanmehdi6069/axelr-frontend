@@ -1,460 +1,1181 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Documentation — AXELR AI</title>
-<meta name="description" content="How AXELR AI actually works — the request pipeline, the three workspaces, the anti-hallucination engine, semantic cache, Touch-Fix, Deep-Think, Search, and the full tier matrix." />
-<meta name="theme-color" content="#050508" />
-<link rel="canonical" href="https://axelr.in/docs.html" />
-<meta property="og:title" content="AXELR AI Documentation" />
-<meta property="og:description" content="The pipeline, the workspaces, and the provider cascade — documented without marketing haze." />
-<meta property="og:url" content="https://axelr.in/docs.html" />
-<meta property="og:type" content="website" />
-<link rel="icon" type="image/png" href="/Axelr-Frontend/favicon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation · AXELR AI</title>
+<meta name="description"
+  content="Technical documentation for the AXELR Intelligence Execution Platform — architecture, workspaces, Aether Engine, Aether Flow Elite, and API reference.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/05-brand.css">
+<link rel="stylesheet" href="css/pages/docs.css">
+<meta name="theme-color" content="#050508">
+<style>
+  /* CRITICAL: Force sidebar visibility on desktop */
+  @media (min-width: 901px) {
+    #docs-sidebar {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      transform: none !important;
+      position: sticky !important;
+      top: 60px !important;
+      left: auto !important;
+      width: 266px !important;
+      height: calc(100dvh - 60px) !important;
+      padding: 36px 20px 60px 0 !important;
+      background: transparent !important;
+      border-right: 1px solid rgba(255, 255, 255, .08) !important;
+      box-shadow: none !important;
+    }
+
+    .docs-shell {
+      grid-template-columns: 266px minmax(0, 1fr) 220px !important;
+    }
+
+    #docs-backdrop {
+      display: none !important;
+    }
+  }
+
+  .ax-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    vertical-align: -3px
+  }
+
+  .ax-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block
+  }
+
+  .ax-spin {
+    display: inline-block;
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    opacity: .75;
+    animation: ax-spin .7s linear infinite;
+    vertical-align: -2px
+  }
+
+  @keyframes ax-spin {
+    to {
+      transform: rotate(360deg)
+    }
+  }
+
+  .ax-thinking {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem
+  }
+
+  .ax-shimmer {
+    background: linear-gradient(90deg, currentColor 40%, transparent 50%, currentColor 60%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: ax-shimmer 1.6s linear infinite
+  }
+
+  @keyframes ax-shimmer {
+    to {
+      background-position: -200% 0
+    }
+  }
+
+  @media (prefers-reduced-motion:reduce) {
+
+    .ax-spin,
+    .ax-shimmer {
+      animation: none
+    }
+
+    .ax-shimmer {
+      -webkit-text-fill-color: currentColor
+    }
+  }
+
+  .feature-icon,
+  .workspace-icon,
+  .system-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center
+  }
+
+  .callout h4 {
+    display: flex;
+    align-items: center;
+    gap: .5rem
+  }
+
+  .pricing-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem
+  }
+
+  .pricing-feature .ax-icon {
+    margin-top: 2px
+  }
+
+  .pricing-card-cta .ax-icon,
+  .legal-cta .ax-icon {
+    vertical-align: -2px
+  }
+
+  .pipeline-arrow {
+    display: inline-flex;
+    align-items: center;
+    opacity: .55
+  }
+
+  .code-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center
+  }
+</style>
 </head>
-
 <body>
-<a class="skip" href="#main">Skip to documentation content</a>
-<div class="docs-progress" id="progress" role="presentation"></div>
 
-<header class="docs-topbar">
-  <div class="docs-topbar-left">
-    <button class="icon-btn docs-menu-toggle" id="menu-toggle"
-            aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
-      <span class="material-symbols-rounded">menu</span>
-    </button>
-    <a class="docs-brand" href="/Axelr-Frontend/index.html">
-      <svg viewBox="0 0 100 100" width="22" height="22" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-        <path d="M50 15 L20 32.5 L20 67.5 L50 85" stroke="#ffffff" stroke-width="6" stroke-linejoin="bevel" fill="rgba(0,242,254,.08)"/>
-        <path d="M50 15 L80 32.5 L50 50 L80 67.5 L50 85" stroke="var(--brand-accent, #00f2fe)" stroke-width="6" stroke-linejoin="bevel" fill="none"/>
-        <path d="M20 32.5 L50 50 L20 67.5" stroke="#ffffff" stroke-width="3" stroke-linejoin="bevel" opacity="0.5" />
-      </svg>
-      <span>AXELR</span>
-      <span class="docs-brand-chip">DOCS</span>
-    </a>
-  </div>
-
-  <nav class="docs-nav-links" aria-label="Section shortcuts">
-    <a href="#how-it-works" data-nav="how-it-works">
-      <span class="material-symbols-rounded" aria-hidden="true">account_tree</span><span>Pipeline</span>
-    </a>
-    <a href="#workspaces" data-nav="workspaces">
-      <span class="material-symbols-rounded" aria-hidden="true">grid_view</span><span>Workspaces</span>
-    </a>
-    <a href="#pricing" data-nav="pricing">
-      <span class="material-symbols-rounded" aria-hidden="true">payments</span><span>Pricing</span>
-    </a>
-  </nav>
-
-  <div class="docs-topbar-actions">
-    <button class="icon-btn" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false">
-      <span class="material-symbols-rounded" aria-hidden="true">light_mode</span>
-    </button>
-    <a class="docs-topbar-cta" href="/Axelr-Frontend/index.html">
-      <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>
-      <span>Back to Platform</span>
-    </a>
-  </div>
-</header>
-
-<div class="backdrop" id="backdrop" hidden></div>
+  <div class="docs-topbar">
+    <div class="docs-topbar-inner">
+      <a href="https://axelr.in/index.html" class="docs-brand axelr-lockup">
+        <svg class="axelr-lockup__mark" viewBox="18 13 64 74" fill="none" aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 15 L20 32.5 L20 67.5 L50 85" stroke="var(--logo-stroke-primary)" stroke-width="6"
+            stroke-linejoin="bevel" fill="var(--logo-fill-primary)" />
+          <path d="M50 15 L80 32.5 L50 50 L80 67.5 L50 85" stroke="currentColor" stroke-width="6"
+            stroke-linejoin="bevel" fill="none" />
+          <path d="M20 32.5 L50 50 L20 67.5" stroke="var(--logo-stroke-secondary)" stroke-width="3"
+            stroke-linejoin="bevel" opacity="0.5" />
+        </svg>
+        <svg class="axelr-lockup__word" viewBox="85 10 597 206" role="img" aria-label="AXELR"
+          xmlns="http://www.w3.org/2000/svg">
+          <g fill="currentColor" fill-rule="evenodd">
+            <path
+              d="M369.1,126.7 L370.4,141.1 L510.3,139.3 L507.4,109.7 L495.8,86.3 L477.3,70.1 L449.7,61.1 L415.7,64.1 L393.7,76.1 L375.8,100.0 Z M514.7,12.7 L518.7,27.0 L518.9,211.6 L559.6,212.5 L560.5,13.7 Z M166.6,34.9 L96.6,200.7 L87.3,212.5 L134.3,212.6 L188.7,89.0 Z M166.6,12.2 L223.6,138.9 L273.0,139.6 L214.3,12.8 Z M568.2,62.7 L573.3,79.7 L573.3,199.0 L567.9,212.3 L611.6,212.5 L612.5,63.4 Z M370.0,153.0 L376.8,175.3 L393.3,197.2 L415.3,209.4 L439.3,213.3 L464.7,209.5 L485.0,198.3 L500.8,178.7 L508.4,156.4 L471.0,155.1 L459.7,174.3 L439.3,179.7 L421.1,172.2 L410.6,151.6 Z M296.1,139.4 L339.8,212.1 L392.5,212.3 L381.3,200.3 L344.2,139.6 Z M159.7,188.4 L246.3,188.7 L272.2,150.3 L175.7,149.9 Z M247.5,61.9 L259.6,75.7 L290.8,127.1 L339.9,127.3 L299.9,62.2 Z M679.7,62.4 L635.3,70.2 L622.4,75.7 L620.9,79.6 L624.3,81.0 L624.3,124.5 L635.0,110.9 L679.7,100.8 Z M287.5,148.3 L253.4,200.7 L242.1,212.3 L290.7,212.3 L294.8,210.0 L310.3,185.3 Z M393.4,61.9 L343.7,61.7 L340.7,63.3 L327.7,85.7 L350.0,122.0 L380.9,75.3 Z M410.6,123.7 L412.9,112.3 L417.8,102.7 L427.0,95.2 L436.7,92.7 L451.3,94.2 L459.7,99.4 L465.9,108.3 L469.0,123.0 L468.4,125.4 L413.0,126.0 Z" />
+            </g>
+            </svg>
+        <span class="brand-label">Documentation</span>
+      </a>
+      <nav class="docs-nav-links" aria-label="Main">
+        <a href="#how-it-works" data-nav="how-it-works">Architecture</a>
+        <a href="#features" data-nav="features">Features</a>
+        <a href="#workspaces" data-nav="workspaces">Workspaces</a>
+        <a href="#aether-systems" data-nav="aether-systems">Aether Systems</a>
+        <a href="#pricing" data-nav="pricing">Pricing</a>
+        <a href="#faq" data-nav="faq">FAQ</a>
+      </nav>
+      <div class="docs-topbar-actions">
+        <button id="docs-menu-toggle" type="button" class="icon-btn docs-menu-toggle" aria-label="Open navigation"
+          aria-expanded="false" aria-controls="docs-sidebar">
+          <span class="ax-icon" aria-hidden="true" style="width:20px;height:20px"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg></span>
+        </button>
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Switch theme">
+          <span class="ax-icon" aria-hidden="true" style="width:20px;height:20px"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            </svg></span>
+        </button>
+        </div>
+    </div>
+    <div class="docs-progress" id="progress"></div>
+    </div>
 
 <div class="docs-shell">
-  <!-- ── SIDEBAR ──────────────────────────────────────────────── -->
-  <nav class="docs-sidebar" id="sidebar" aria-label="Documentation sections">
-    <div class="docs-nav-group">
-      <div class="docs-nav-group-header" id="grp-overview">Overview</div>
-      <button class="docs-nav-item" data-section="how-it-works" aria-current="true">
-        <span class="material-symbols-rounded" aria-hidden="true">account_tree</span>How Axelr works
-      </button>
-      <button class="docs-nav-item" data-section="workspaces">
-        <span class="material-symbols-rounded" aria-hidden="true">grid_view</span>The three workspaces
-      </button>
-    </div>
-
-    <div class="docs-nav-group">
-      <div class="docs-nav-group-header">Details</div>
-      <button class="docs-nav-item" data-section="differentiators">
-        <span class="material-symbols-rounded" aria-hidden="true">bolt</span>What's different
-      </button>
-      <button class="docs-nav-item" data-section="pricing">
-        <span class="material-symbols-rounded" aria-hidden="true">payments</span>Pricing &amp; tiers
-      </button>
-      <button class="docs-nav-item" data-section="vs-chatgpt">
-        <span class="material-symbols-rounded" aria-hidden="true">compare_arrows</span>Axelr vs ChatGPT
-      </button>
-    </div>
-
-    <div class="docs-nav-group">
-      <div class="docs-nav-group-header">More</div>
-      <button class="docs-nav-item" data-section="faq">
-        <span class="material-symbols-rounded" aria-hidden="true">help</span>FAQ
-      </button>
-      <button class="docs-nav-item" data-section="legal">
-        <span class="material-symbols-rounded" aria-hidden="true">gavel</span>Terms &amp; Privacy
-      </button>
-      <a class="docs-nav-item" href="/Axelr-Frontend/pricing.html">
-        <span class="material-symbols-rounded" aria-hidden="true">rocket_launch</span>Upgrade plan
-      </a>
+  <nav class="docs-sidebar" id="docs-sidebar" aria-label="Section navigation">
+    <div class="docs-sidebar-inner">
+      <div class="docs-sidebar-group">
+        <div class="docs-sidebar-group-title">Introduction</div>
+        <button type="button" class="docs-nav-item" data-section="how-it-works">How Axelr works</button>
+        <button type="button" class="docs-nav-item" data-section="features">Platform Features</button>
+        <button type="button" class="docs-nav-item" data-section="workspaces">Three Workspaces</button>
+      </div>
+      <div class="docs-sidebar-group">
+        <div class="docs-sidebar-group-title">Core Systems</div>
+        <button type="button" class="docs-nav-item" data-section="ahe">Anti-Hallucination Engine</button>
+        <button type="button" class="docs-nav-item" data-section="twin">Twin Engine & Resilience</button>
+        <button type="button" class="docs-nav-item" data-section="aether-systems">Two Aether Systems</button>
+      </div>
+      <div class="docs-sidebar-group">
+        <div class="docs-sidebar-group-title">Reference</div>
+        <button type="button" class="docs-nav-item" data-section="pricing">Pricing & Tiers</button>
+        <button type="button" class="docs-nav-item" data-section="vs-chatgpt">Axelr vs ChatGPT</button>
+        <button type="button" class="docs-nav-item" data-section="faq">FAQ</button>
+        <button type="button" class="docs-nav-item" data-section="legal">Terms & Privacy</button>
+      </div>
     </div>
   </nav>
 
-  <!-- ── MAIN ─────────────────────────────────────────────────── -->
-  <main class="docs-main" id="main" tabindex="-1">
+  <main class="docs-main">
 
-    <div class="docs-hero">
-      <div class="docs-hero-pill">
-        <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>
-        Documentation · v24.3
-      </div>
-      <h1>How <span class="gradient">AXELR AI</span> actually works</h1>
-      <p>
-        No marketing haze, no fabricated endpoints. This page describes the pipeline that runs on
-        every request, the three workspaces, the five differentiators that aren't rebranded
-        ChatGPT, and the honest limits of each tier.
+    <header class="docs-header reveal">
+      <div class="docs-header-eyebrow">AXELR AI Platform · v2.7</div>
+      <h1>Technical Documentation</h1>
+      <p class="docs-header-lead">
+        The complete technical reference for the AXELR Intelligence Execution Platform —
+        covering core architecture, workspace contracts, pipeline behaviour, and system design.
       </p>
-      <div class="docs-hero-meta">
-        <span class="docs-hero-meta-item"><span class="material-symbols-rounded" aria-hidden="true">route</span>9+ provider cascade</span>
-        <span class="docs-hero-meta-item"><span class="material-symbols-rounded" aria-hidden="true">memory</span>Context-aware semantic cache</span>
-        <span class="docs-hero-meta-item"><span class="material-symbols-rounded" aria-hidden="true">offline_bolt</span>Local Twin fallback</span>
-      </div>
-    </div>
+    </header>
 
     <!-- ══ 01 ══════════════════════════════════════════════════ -->
     <section class="docs-section reveal" id="how-it-works">
-      <div class="docs-section-eyebrow">01 — Under the hood</div>
+      <div class="docs-section-eyebrow">01 — Architecture</div>
       <h2>How Axelr works <a class="anchor" href="#how-it-works" aria-label="Link to this section">#</a></h2>
       <p>
-        Every request flows through the same six-stage pipeline. The order is load-bearing —
-        semantic caching runs <em>before</em> memory recall, and memory recall runs before any
-        provider is contacted. That is why a repeat prompt returns in roughly 14&nbsp;ms without
-        ever touching a language model.
+        Axelr is built as a modular dependency-inverted core architecture, organized into discrete
+        runtime systems including core modules, API layer, Anti-Hallucination Engine, Aether local
+        inference engine, and adapter integrations. Every request flows through a structured pipeline
+        that ensures consistency, resilience, and optimal performance.
       </p>
 
-      <figure class="code">
-        <figcaption class="code-bar">
-          <span class="code-bar-left">
-            <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="code-lang">text · request lifecycle</span>
-          </span>
-          <button class="code-copy" type="button" data-copy>
-            <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
-            <span class="code-copy-label">Copy</span>
-          </button>
-        </figcaption>
-<pre tabindex="0"><code><span class="tk-com"># every inbound request — order is load-bearing</span>
-request
-  │
-  ├─▶ <span class="tk-num">1</span>  ingress         <span class="tk-fn">sanitize_input</span>() · <span class="tk-fn">detect_manipulation</span>() · <span class="tk-fn">contains_explicit</span>()
-  │                   └─ rejected ─▶ { <span class="tk-prop">"success"</span>: <span class="tk-kw">false</span>, <span class="tk-prop">"provider"</span>: <span class="tk-str">"security"</span> }
-  │
-  ├─▶ <span class="tk-num">2</span>  semantic cache  key = workspace : task_type : prompt : last2 : context_hash
-  │                   └─ HIT ─▶ ~<span class="tk-num">14</span> ms   <span class="tk-prop">provider</span>=<span class="tk-str">"semantic_cache"</span>
-  │
-  ├─▶ <span class="tk-num">3</span>  context         memory recall · workspace addenda · schema discovery
-  │                   (CSV / XLSX headers injected as structured context)
-  │
-  ├─▶ <span class="tk-num">4</span>  provider cascade rank = circuit_breaker_state + tier_allow_list
-  │                   ├─ primary    TTFT budget <span class="tk-num">400</span> ms
-  │                   └─ fallbacks  <span class="tk-num">0.5</span> s → <span class="tk-num">1.0</span> s → <span class="tk-num">2.0</span> s (jittered)
-  │                        └─ success ─▶ <span class="tk-fn">sanitize_ai_output</span>() ─▶ cache write ─▶ return
-  │
-  ├─▶ <span class="tk-num">5</span>  local Twin      offline inference · hot-swap weights
-  │                   └─ success ─▶ return   <span class="tk-prop">provider</span>=<span class="tk-str">"local_hot_swap"</span>
-  │
-  └─▶ <span class="tk-num">6</span>  stub            marked <span class="tk-str">"[stub]"</span> — never a fabricated answer
-                      └─ return   <span class="tk-prop">provider</span>=<span class="tk-str">"local_stub"</span></code></pre>
-      </figure>
-
       <div class="callout">
-        <span class="material-symbols-rounded" aria-hidden="true">info</span>
-        <div>
-          <strong>Providers currently wired:</strong> Groq, Google Gemini, Cloudflare Workers AI,
-          OpenRouter, Mistral, HuggingFace, GitHub Models, NRouter, TextCortex. Rank is recomputed
-          at runtime from per-provider latency percentiles held in Redis.
+        <h4><span class="ax-icon" aria-hidden="true" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18h6M10 22h4" />
+              <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2Z" />
+            </svg></span> Elite Architecture</h4>
+        <p>Unlike monolithic AI platforms, AXELR uses a dependency-inverted core where every system is decoupled and
+          independently testable. This enables true provider cascade routing, Twin Engine fallback, and continuous feature
+          deployment without downtime.</p>
+        </div>
+
+        <div class="pipeline-diagram">
+          <div class="pipeline-step">
+            <span class="pipeline-label">1. Request Ingress</span>
+            <span class="pipeline-desc">WebSocket / REST with rate-limit guards</span>
+          </div>
+          <span class="pipeline-arrow"><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></span></span>
+          <div class="pipeline-step">
+            <span class="pipeline-label">2. Resilience Layer</span>
+            <span class="pipeline-desc">Circuit breakers, retries, timeout guards</span>
+          </div>
+          <span class="pipeline-arrow"><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></span></span>
+          <div class="pipeline-step">
+            <span class="pipeline-label">3. Semantic Cache</span>
+            <span class="pipeline-desc">Embedding-based lookup with TTL</span>
+          </div>
+          <span class="pipeline-arrow"><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></span></span>
+          <div class="pipeline-step">
+            <span class="pipeline-label">4. AI Pipeline</span>
+            <span class="pipeline-desc">Provider cascade + Twin fallback</span>
+          </div>
+          <span class="pipeline-arrow"><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></span></span>
+          <div class="pipeline-step">
+            <span class="pipeline-label">5. Anti-Hallucination</span>
+            <span class="pipeline-desc">Confidence scoring + failure envelope</span>
+          </div>
+          <span class="pipeline-arrow"><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></span></span>
+          <div class="pipeline-step">
+            <span class="pipeline-label">6. Response</span>
+            <span class="pipeline-desc">Streaming output + structured format</span>
         </div>
       </div>
 
-      <h3>Circuit breakers, not retry storms</h3>
+      <h3>System Components</h3>
+      <p>
+        The platform is organized into discrete, independent runtime systems:
+      </p>
       <ul>
-        <li>Every provider <em>and</em> every <code>(provider, model)</code> pair owns an independent breaker.</li>
-        <li>Rate-limit failures (HTTP&nbsp;429 / 402) open the breaker for 30 minutes.</li>
-        <li>Ordinary failures open it for 60 seconds after three consecutive errors.</li>
-        <li>The winner is always the least-recently-<em>failed</em> provider, not the least-recently-used.</li>
+        <li><strong>Core Runtime Modules</strong> — 50+ individual Python modules covering foundation, config, resilience,
+          caching, cognitive pipeline, context management, memory, routing, model specialization, quality control, streaming,
+          orchestration, telemetry, ghost agents, twin engine, and more</li>
+        <li><strong>API Layer</strong> — 25+ modules for routing, authentication, middleware, workspace management, and endpoint
+          handlers</li>
+        <li><strong>Anti-Hallucination Engine</strong> — 11 specialized modules including verification agents, bounding box
+          system, deterministic verification, and elite features</li>
+        <li><strong>Aether Engine</strong> — 20+ modules including WebSocket IPC server, ASR pipeline, phonetic correction,
+          zero-latency context injector, and hardware acceleration</li>
+        <li><strong>Adapter System</strong> — Appwrite, Nebius, and PayPal integration adapters for database, payments, and
+          inference</li>
+        <li><strong>Frontend</strong> — 30+ core JS files plus 20+ input engine files for real-time UI, ASR, bridge, worker, and
+          worklet systems</li>
+        </ul>
+
+        <h3>Design Principles</h3>
+        <p>
+          Every component follows strict engineering standards:
+        </p>
+        <ul>
+          <li><strong>Circuit Breakers</strong> — Automatic failure detection with exponential backoff</li>
+          <li><strong>Rate Limiting</strong> — Tiered quotas per workspace and user subscription</li>
+          <li><strong>Semantic Caching</strong> — Embedding-based lookup with configurable TTL and similarity thresholds</li>
+          <li><strong>Provider Cascade</strong> — 9+ AI providers in priority order with automatic fallback</li>
+          <li><strong>Twin Fallback</strong> — Local inference engine activates when all remote providers fail</li>
+          <li><strong>Anti-Hallucination</strong> — Confidence scoring and failure envelope validation</li>
       </ul>
     </section>
 
     <!-- ══ 02 ══════════════════════════════════════════════════ -->
-    <section class="docs-section reveal" id="workspaces">
-      <div class="docs-section-eyebrow">02 — Workspaces</div>
-      <h2>The three workspaces <a class="anchor" href="#workspaces" aria-label="Link to this section">#</a></h2>
+    <section class="docs-section reveal" id="features">
+      <div class="docs-section-eyebrow">02 — Features</div>
+      <h2>Platform Features <a class="anchor" href="#features" aria-label="Link to this section">#</a></h2>
       <p>
-        A workspace is not a skin. It rewrites the system prompt, the default task type, the file
-        types accepted, the provider allow-list for your tier, and the daily quota counter it
-        debits. Auto-detection exists — upload a CSV in Core and Axelr offers to switch you to
-        Data. You can pin the workspace in Settings if you'd rather it never did that.
+        Axelr includes a comprehensive set of features built directly into
+        the core architecture. Every feature is designed for reliability, performance, and
+        real-world usability.
       </p>
 
-      <figure class="code">
-        <figcaption class="code-bar">
-          <span class="code-bar-left">
-            <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="code-lang">text · workspace contract</span>
-          </span>
-          <button class="code-copy" type="button" data-copy>
-            <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
-            <span class="code-copy-label">Copy</span>
-          </button>
-        </figcaption>
-<pre tabindex="0"><code><span class="tk-com">workspace   task_type        accepts                          default route</span>
-─────────   ──────────────   ──────────────────────────────   ─────────────────
-<span class="tk-prop">data</span>        <span class="tk-str">"extraction"</span>     .csv .xls .xlsx .pdf              <span class="tk-fn">/api/extract</span>
-                             .png .jpg .txt .doc .docx
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="ax-icon" aria-hidden="true" style="width:22px;height:22px"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z" />
+              </svg></span>
+          </div>
+          <h3>Semantic Caching</h3>
+          <p>
+            Embedding-based lookup that finds semantically similar previous responses,
+            dramatically reducing latency and cost for repeated or related queries.
+          </p>
+          <ul>
+            <li>Configurable similarity threshold (default: 0.92)</li>
+            <li>TTL-based expiration with automatic invalidation</li>
+            <li>Per-workspace cache isolation</li>
+            <li>Cache key: prompt + workspace + task_type + last 2 turns</li>
+          </ul>
+        </div>
 
-<span class="tk-prop">design</span>      <span class="tk-str">"frontend"</span>       .html .css .js .ts .jsx          <span class="tk-fn">/api/extract</span>
-                             .py .go .rs .md .svg
-                             .png .jpg  <span class="tk-com">(mockups)</span>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="ax-icon" aria-hidden="true" style="width:22px;height:22px"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 3.5 13.5 6.8-6.2 1.6L9 18Z" />
+                <path d="m12.3 11.9 5.7 5.7" />
+              </svg></span>
+          </div>
+          <h3>Touch-Fix Mode</h3>
+          <p>
+            Iterative refinement workflow where you can touch and fix specific parts of an
+            output without regenerating the entire response.
+          </p>
+          <ul>
+            <li>Selective region regeneration</li>
+            <li>Preserves surrounding context</li>
+            <li>Supports code, prose, and structured data</li>
+            <li>Delta-based response streaming</li>
+          </ul>
+        </div>
 
-<span class="tk-prop">core</span>        <span class="tk-str">"structuring"</span>    anything small-text              <span class="tk-fn">/api/extract</span>
-                             .txt .md</code></pre>
-      </figure>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="ax-icon" aria-hidden="true" style="width:22px;height:22px"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="5" width="14" height="14" rx="2" />
+                <rect x="9.5" y="9.5" width="5" height="5" rx="1" />
+                <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" />
+              </svg></span>
+          </div>
+          <h3>Deep-Think Mode</h3>
+          <p>
+            Extended reasoning mode that activates multi-step analysis, chain-of-thought
+            prompting, and deeper problem decomposition.
+          </p>
+          <ul>
+            <li>Extended context window allocation</li>
+            <li>Chain-of-thought prompting enabled</li>
+            <li>Multi-step validation passes</li>
+            <li>Automatic complexity detection</li>
+          </ul>
+        </div>
 
-      <h3>What actually changes per workspace</h3>
-      <ul>
-        <li><strong>System prompt</strong> — Data gets an analyst prompt, Design gets a senior frontend engineer prompt, Core gets a generalist prompt.</li>
-        <li><strong>Sampling</strong> — temperature and <code>max_tokens</code> come from <code>WORKSPACE_LLM_CONFIG</code>. Data runs cooler, Design runs warmer.</li>
-        <li><strong>Critic pass</strong> — code-bearing responses pass through <code>code_guard</code>; on a syntax or score failure <code>self_healer</code> re-rolls exactly once.</li>
-        <li><strong>Structured output</strong> — Data can emit <code>[JSON-DATA]…[/JSON-DATA]</code> blocks that the UI renders as a table or chart and offers as CSV.</li>
-      </ul>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="ax-icon" aria-hidden="true" style="width:22px;height:22px"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m21 21-4.3-4.3" />
+              </svg></span>
+          </div>
+          <h3>Search Integration</h3>
+          <p>
+            Built-in search capability that automatically retrieves up-to-date information
+            when queries require external or time-sensitive data.
+          </p>
+          <ul>
+            <li>Automatic search trigger detection</li>
+            <li>Multiple search provider support</li>
+            <li>Result ranking and filtering</li>
+            <li>Cached search results with TTL</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="ax-icon" aria-hidden="true" style="width:22px;height:22px"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="5" r="2.5" />
+                <circle cx="5" cy="19" r="2.5" />
+                <circle cx="19" cy="19" r="2.5" />
+                <path d="M12 7.5 6 16.8M12 7.5l6 9.3M7.5 19h9" />
+              </svg></span>
+          </div>
+          <h3>Multi-Provider Cascade</h3>
+          <p>
+            Intelligent provider routing with automatic fallback across 9+ AI providers,
+            prioritized by performance, cost, and availability.
+          </p>
+          <ul>
+            <li>Priority-based provider chain</li>
+            <li>Circuit breaker per provider</li>
+            <li>Latency-based dynamic weighting</li>
+            <li>Automatic failover on errors</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="ax-icon" aria-hidden="true" style="width:22px;height:22px"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="6" height="6" rx="1.5" />
+                <rect x="15" y="15" width="6" height="6" rx="1.5" />
+                <path d="M6 9v3a3 3 0 0 0 3 3h6" />
+              </svg></span>
+          </div>
+          <h3>Structured Generation</h3>
+          <p>
+            Schema-enforced output generation that guarantees valid JSON, YAML, or custom
+            structured formats with automatic validation and correction.
+          </p>
+          <ul>
+            <li>JSON Schema enforcement</li>
+            <li>Automatic format correction</li>
+            <li>Schema validation before response</li>
+            <li>Multiple output format support</li>
+          </ul>
+        </div>
+        </div>
     </section>
 
     <!-- ══ 03 ══════════════════════════════════════════════════ -->
-    <section class="docs-section reveal" id="differentiators">
-      <div class="docs-section-eyebrow">03 — Differentiators</div>
-      <h2>What's different <a class="anchor" href="#differentiators" aria-label="Link to this section">#</a></h2>
-
-      <h3>1 · AHE — Anti-Hallucination Engine</h3>
+    <section class="docs-section reveal" id="workspaces">
+      <div class="docs-section-eyebrow">03 — Workspaces</div>
+      <h2>The three workspaces <a class="anchor" href="#workspaces" aria-label="Link to this section">#</a></h2>
       <p>
-        When structured extraction is requested, AHE builds a deterministic verifier DAG over the
-        retrieved fields. If a field cannot be proven from the source document it is returned as
-        <code>null</code> with a machine-readable reason — never invented. AHE failures serialise as
-        structured objects, not as HTTP 500s.
+        Axelr provides three specialized workspaces, each with its own system prompt,
+        default task type, accepted file types, provider allow-list, and quota counter.
+        The workspace you select changes real behaviour in the pipeline.
       </p>
 
-      <figure class="code">
-        <figcaption class="code-bar">
-          <span class="code-bar-left">
-            <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="code-lang">json · AHE failure envelope</span>
-          </span>
-          <button class="code-copy" type="button" data-copy>
-            <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+      <div class="workspace-grid">
+        <div class="workspace-card">
+          <div class="workspace-header">
+            <span class="workspace-icon"><span class="ax-icon" aria-hidden="true" style="width:22px;height:22px"><svg
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M3 3v18h18" />
+                  <path d="M8 17v-6M13 17V7M18 17v-9" />
+                </svg></span></span>
+            <h3>Data Workspace</h3>
+          </div>
+          <p>
+            For data analysis, CSV processing, SQL generation, and numerical reasoning.
+            Optimized for tabular data, statistics, and visualization tasks.
+            </p>
+          <ul>
+            <li>Default task_type: <code>data_analysis</code></li>
+            <li>Accepted files: CSV, Excel, JSON, Parquet</li>
+            <li>System prompt: Data-focused analytical reasoning</li>
+            <li>Quota counter: Daily data actions</li>
+          </ul>
+          </div>
+
+        <div class="workspace-card">
+          <div class="workspace-header">
+            <span class="workspace-icon"><span class="ax-icon" aria-hidden="true" style="width:22px;height:22px"><svg
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M8.2 10h.01M12 7.8h.01M15.8 10h.01" />
+                  <path d="M12 21c-1 0-1.6-.8-1.6-1.7 0-1.2 1-1.8 2.3-1.8h3.8a4.5 4.5 0 0 0 4.5-4.5" />
+                </svg></span></span>
+            <h3>Design Workspace</h3>
+          </div>
+          <p>
+            For UI/UX design, frontend code generation, CSS/SVG creation, and visual
+            reasoning. Optimized for design systems, layout, and aesthetic tasks.
+          </p>
+          <ul>
+            <li>Default task_type: <code>design_generation</code></li>
+            <li>Accepted files: Images, Figma exports, SVG</li>
+            <li>System prompt: Design-focused creative reasoning</li>
+            <li>Quota counter: Daily design actions</li>
+          </ul>
+        </div>
+
+        <div class="workspace-card">
+          <div class="workspace-header">
+            <span class="workspace-icon"><span class="ax-icon" aria-hidden="true" style="width:22px;height:22px"><svg
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />
+                </svg></span></span>
+            <h3>Core Workspace</h3>
+          </div>
+          <p>
+            General-purpose conversation, coding, research, and problem-solving. The
+            default workspace for most general intelligence tasks.
+          </p>
+          <ul>
+            <li>Default task_type: <code>general_chat</code></li>
+            <li>Accepted files: All supported formats</li>
+            <li>System prompt: General balanced reasoning</li>
+            <li>Quota counter: Daily chat actions</li>
+          </ul>
+        </div>
+        </div>
+
+        <h3>Workspace Contract</h3>
+        <p>
+          Each workspace defines a clear contract that the pipeline respects:
+        </p>
+        <div class="code">
+          <div class="code-header">
+            <span class="code-title">Workspace contract</span>
+            <button class="code-copy" data-copy="workspace" type="button">
+              <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="11" height="11" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg></span>
             <span class="code-copy-label">Copy</span>
           </button>
-        </figcaption>
-<pre tabindex="0"><code>{
-  <span class="tk-prop">"field"</span>: <span class="tk-str">"invoice_total"</span>,
-  <span class="tk-prop">"value"</span>: <span class="tk-kw">null</span>,
-  <span class="tk-prop">"proven"</span>: <span class="tk-kw">false</span>,
-  <span class="tk-prop">"code"</span>: <span class="tk-str">"NO_SOURCE_SPAN"</span>,
-  <span class="tk-prop">"doc_id"</span>: <span class="tk-str">"doc_8f21c"</span>,
-  <span class="tk-prop">"reason"</span>: <span class="tk-str">"no numeric token within ±3 lines of the label"</span>,
-  <span class="tk-prop">"candidates"</span>: [<span class="tk-num">1200</span>, <span class="tk-num">1200.00</span>]   <span class="tk-com">// ambiguous → refused</span>
+        </div>
+        <pre><code>{
+                  "workspace_id": "data|design|core",
+                  "system_prompt": "string",
+                  "default_task_type": "string",
+                  "allowed_file_types": ["array"],
+                  "provider_allowlist": ["array"],
+                  "quota_counter": "string",
+                  "temperature": 0.0-2.0,
+                  "max_tokens": integer
 }</code></pre>
-      </figure>
+      </div>
+      </section>
 
-      <h3>2 · Context-aware semantic cache</h3>
-      <p>
-        Most caches key on the raw prompt string. Ours keys on the <em>meaning</em> of the prompt in
-        context. The same question asked after a different conversation will not hit the cache,
-        because the last two turns changed — which is exactly why we can cache aggressively without
-        ever returning a stale answer.
+      <!-- ══ 04 ══════════════════════════════════════════════════ -->
+      <section class="docs-section reveal" id="ahe">
+        <div class="docs-section-eyebrow">04 — Anti-Hallucination</div>
+        <h2>Anti-Hallucination Engine <a class="anchor" href="#ahe" aria-label="Link to this section">#</a></h2>
+        <p>
+          The Anti-Hallucination Engine (AHE) is a critical component that validates every
+          response before it reaches the user. It performs confidence scoring, fact checking,
+          and failure envelope validation to ensure output accuracy.
+          </p>
+
+        <h3>Confidence Scoring</h3>
+        <p>
+          Every response receives a confidence score from 0.0 to 1.0 based on:
+        </p>
+        <ul>
+          <li>Source citation quality and consistency</li>
+          <li>Internal consistency across claims</li>
+          <li>Alignment with known factual knowledge</li>
+          <li>Logical coherence and reasoning structure</li>
+          <li>Output format adherence</li>
+        </ul>
+
+        <h3>Failure Envelope</h3>
+        <p>
+          When a response falls below confidence thresholds, the AHE triggers different
+          handling strategies based on severity:
+        </p>
+        <div class="envelope-grid">
+          <div class="envelope-card envelope-green">
+            <h4>Confident (0.85+)</h4>
+            <p>Response passes all validation checks. Delivered normally with confidence indicators.</p>
+          </div>
+          <div class="envelope-card envelope-yellow">
+            <h4>Caution (0.70-0.85)</h4>
+            <p>Response includes uncertainty markers and explicit qualification of claims.</p>
+          </div>
+          <div class="envelope-card envelope-orange">
+            <h4>Review (0.50-0.70)</h4>
+            <p>Pipeline requests additional context or performs a second verification pass.</p>
+          </div>
+          <div class="envelope-card envelope-red">
+            <h4>Reject (&lt;0.50)</h4>
+            <p>Response is blocked and replaced with an explicit uncertainty message.</p>
+          </div>
+        </div>
+
+        <h3>Validation Pipeline</h3>
+        <p>
+          The AHE runs multiple validation passes before response delivery:
+        </p>
+        <ol>
+          <li>Initial generation from AI provider</li>
+          <li>Fact extraction and source cross-reference</li>
+          <li>Internal consistency check</li>
+          <li>Confidence score calculation</li>
+          <li>Failure envelope routing</li>
+          <li>Format correction if needed</li>
+          <li>Final delivery to user</li>
+        </ol>
+        </section>
+
+        <!-- ══ 05 ══════════════════════════════════════════════════ -->
+        <section class="docs-section reveal" id="twin">
+          <div class="docs-section-eyebrow">05 — Resilience</div>
+          <h2>Twin Engine & Resilience <a class="anchor" href="#twin" aria-label="Link to this section">#</a></h2>
+          <p>
+            The Twin Engine is Axelr's local inference fallback system that ensures continuity
+            even when all remote providers are unavailable. Combined with circuit breakers,
+            rate limiting, and health monitoring, it provides resilience.
+          </p>
+
+          <h3>Twin Engine Operation</h3>
+          <p>
+            The Twin Engine activates automatically when:
+            </p>
+            <ul>
+              <li>All remote providers have open circuit breakers</li>
+              <li>No API keys are configured for remote providers</li>
+              <li>TTFT thresholds are tripped across the entire fallback chain</li>
+              <li>Network connectivity is unavailable</li>
+            </ul>
+            <p>
+              When activated, the Twin Engine uses lightweight local models to provide basic
+              response capability. If the Twin Engine itself is unavailable (weights not loaded,
+              memory constraints), the pipeline returns an explicit <code>[stub]</code> marker
+              that downstream code treats as a hard failure.
       </p>
 
-      <figure class="code">
-        <figcaption class="code-bar">
-          <span class="code-bar-left">
-            <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="code-lang">python · cache key construction</span>
-          </span>
-          <button class="code-copy" type="button" data-copy>
-            <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
-            <span class="code-copy-label">Copy</span>
-          </button>
-        </figcaption>
-<pre tabindex="0"><code><span class="tk-kw">def</span> <span class="tk-fn">cache_key</span>(workspace, task_type, prompt, turns, ctx):
-    <span class="tk-com"># turns = the last 2 user/assistant pairs, verbatim</span>
-    window = <span class="tk-str">"␟"</span>.join(t[<span class="tk-str">"content"</span>] <span class="tk-kw">for</span> t <span class="tk-kw">in</span> turns[-<span class="tk-num">4</span>:])
-    ctx_hash = <span class="tk-fn">sha256</span>(ctx.get(<span class="tk-str">"schema"</span>, <span class="tk-str">""</span>))[:<span class="tk-num">12</span>]
-    raw = <span class="tk-str">f"{workspace}:{task_type}:{prompt}:{window}:{ctx_hash}"</span>
-    <span class="tk-kw">return</span> <span class="tk-str">"sc:"</span> + <span class="tk-fn">sha256</span>(raw.encode())[:<span class="tk-num">32</span>]</code></pre>
-      </figure>
-
-      <h3>3 · Touch-Fix</h3>
+      <h3>Circuit Breaker System</h3>
       <p>
-        Paste an error message next to a generated code block and <code>TouchFixEngine</code> returns
-        a patched version. It replays the prompt that produced the code, injects the error as
-        context, and routes the result back through the critic pass. If the fix still doesn't
-        compile it is reported as a failure — never silently shipped.
+        Each AI provider has an independent circuit breaker that:
       </p>
+      <ul>
+        <li>Tracks failure rate and latency per provider</li>
+        <li>Opens the circuit after consecutive failures</li>
+        <li>Attempts recovery after a cooling period</li>
+        <li>Automatically re-routes traffic to next provider</li>
+        <li>Provides health metrics for monitoring</li>
+      </ul>
 
-      <h3>4 · Deep-Think</h3>
+      <h3>Tiered Rate Limiting</h3>
       <p>
-        Deep-Think expands a request into an explicit reasoning plan before any provider is
-        contacted. The plan is streamed into the thinking panel so you can watch the shape of the
-        answer form, then collapsed into a single response. It costs more tokens and is therefore
-        counted as one action — the same as a normal turn — but it does not bypass tier quotas.
+        Rate limits are enforced per user tier and workspace:
       </p>
+      <ul>
+        <li><strong>Explorer</strong> — 5 data / 3 design / 10 chat actions per day</li>
+        <li><strong>Pro</strong> — 15-25 data / 15-20 design / 20 chat actions per day</li>
+        <li><strong>Business</strong> — 50-70 data / 40-60 design / 60 chat actions per day</li>
+        <li><strong>Enterprise</strong> — Custom isolated routing and quotas</li>
+      </ul>
+      </section>
 
-      <h3>5 · Search</h3>
-      <p>
-        Search runs an explicit retrieval pass before generation when the prompt references
-        something time-sensitive or externally verifiable. Retrieved spans are attached to the
-        context block with their source URLs, and AHE treats them as first-class evidence — a
-        claim without a retrieved span is refused the same way an unsupported field is.
-      </p>
+    <!-- ══ 06 ══════════════════════════════════════════════════ -->
+    <section class="docs-section reveal" id="aether-systems">
+      <div class="docs-section-eyebrow">06 — Core Systems</div>
+      <h2>The Two Aether Systems — How They Work Together <a class="anchor" href="#aether-systems"
+          aria-label="Link to this section">#</a></h2>
+<div class="system-comparison">
+  <div class="system-card">
+    <div class="system-header">
+      <span class="system-icon"><span class="ax-icon" aria-hidden="true" style="width:22px;height:22px"><svg
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="9" y="2" width="6" height="12" rx="3" />
+            <path d="M5 10a7 7 0 0 0 14 0M12 19v3" />
+          </svg></span></span>
+      <h3>Aether Engine</h3>
+      <span class="system-badge">INPUT PIPELINE</span>
+    </div>
+    <p>
+            <strong>Purpose:</strong> Real-time offline-first speech recognition and input processing.
+            </p>
+          <ul>
+            <li>4-tier fallback hierarchy for 99.99% uptime</li>
+            <li>WebAssembly ASR runs 100% offline in your browser</li>
+            <li>&lt;500ms real-time transcription latency</li>
+            <li>Phonetic correction + confidence scoring</li>
+            <li>Context injection from conversation history</li>
+          </ul>
+          <p><strong>Why it exists:</strong> Zero dependency on cloud speech APIs, works without internet, sub-second
+            voice-to-text.</p>
+          </div>
 
-      <div class="callout warn">
-        <span class="material-symbols-rounded" aria-hidden="true">warning</span>
-        <div>
-          <strong>Not on this list:</strong> a public webhook API. It exists internally and mounts
-          at startup when available, but it is <em>not</em> a stable public contract — no API keys,
-          no rate-limit SLA, no versioning promise. We won't write docs for something we can't
-          support.
+        <div class="system-card">
+          <div class="system-header">
+            <span class="system-icon"><span class="ax-icon" aria-hidden="true" style="width:22px;height:22px"><svg
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z" />
+                </svg></span></span>
+            <h3>Aether Flow Elite</h3>
+            <span class="system-badge">ORCHESTRATION ENGINE</span>
+          </div>
+          <p>
+            <strong>Purpose:</strong> Client-side DAG-based multi-agent workflow execution.
+          </p>
+          <ul>
+            <li>All workflows run in YOUR browser — not on the server</li>
+            <li>Keeps server RAM UNDER 450MB during peak hours</li>
+            <li>Directed Acyclic Graph (DAG) execution engine</li>
+            <li>Full event system + progress tracking + abort control</li>
+            <li>Sub-100ms orchestration latency</li>
+          </ul>
+          <p><strong>Why it exists:</strong> Zero server resource contention, works offline, unlimited parallel execution,
+            maximum privacy.</p>
         </div>
       </div>
+
+      <h3>How They Work Together</h3>
+      <div class="pipeline-diagram compact">
+        <div class="pipeline-step">
+          <span class="pipeline-label">1. Aether Engine</span>
+          <span class="pipeline-desc">Captures voice input, transcribes, corrects</span>
+        </div>
+        <span class="pipeline-arrow"><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg></span></span>
+        <div class="pipeline-step">
+          <span class="pipeline-label">2. Request Pipeline</span>
+          <span class="pipeline-desc">Routes to appropriate workspace</span>
+        </div>
+        <span class="pipeline-arrow"><span class="ax-icon" aria-hidden="true" style="width:16px;height:16px"><svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg></span></span>
+        <div class="pipeline-step">
+          <span class="pipeline-label">3. Aether Flow Elite</span>
+          <span class="pipeline-desc">Executes workflow client-side</span>
+        </div>
+      </div>
+<h3>Why Workspaces Exist</h3>
+<p>
+  Each workspace is a specialized domain cluster with its own routing profile:
+</p>
+<ul>
+  <li><strong>CORE Workspace</strong> — General reasoning, chat, problem solving. Routes: Flash → Hyper → Max.</li>
+  <li><strong>DESIGN Workspace</strong> — UI/UX generation, component design, visual systems. Routes: Axelr Builder.
+  </li>
+  <li><strong>DATA Workspace</strong> — Analysis, parsing, cleaning, pipelines. Routes: Data cluster suite.</li>
+</ul>
+<p>
+  Separate workspaces exist because each domain requires different system prompts, file type acceptance, provider
+  allow-lists, and quota counters.
+</p>
+
+<h3>Aether Flow Elite — Technical Specification</h3>
+<p>
+  Aether Flow workflows are defined as directed acyclic graphs (DAGs) with:
+</p>
+<ul>
+  <li>Task nodes with input/output contracts</li>
+  <li>Dependency edges defining execution order</li>
+  <li>Retry policies and failure handling</li>
+  <li>Progress tracking and unique execution IDs</li>
+  <li>Event system for real-time status updates</li>
+  <li>Abort controller for graceful cancellation</li>
+</ul>
+
+<h3>Ghost Agent System</h3>
+<p>
+  The Ghost Agent runs asynchronously in the background for:
+</p>
+<ul>
+  <li>Long-running analysis tasks</li>
+  <li>Batch processing operations</li>
+  <li>Continuous monitoring and alerts</li>
+  <li>Scheduled workflow execution</li>
+  <li>Post-processing and enrichment</li>
+</ul>
     </section>
 
-    <!-- ══ 04 ══════════════════════════════════════════════════ -->
+    <!-- ══ 07 ══════════════════════════════════════════════════ -->
     <section class="docs-section reveal" id="pricing">
-      <div class="docs-section-eyebrow">04 — Pricing</div>
-      <h2>Pricing &amp; tier matrix <a class="anchor" href="#pricing" aria-label="Link to this section">#</a></h2>
+      <div class="docs-section-eyebrow">07 — Pricing</div>
+      <h2>Pricing &amp; tiers <a class="anchor" href="#pricing" aria-label="Link to this section">#</a></h2>
       <p>
-        Limits are enforced per user, per UTC day. Counters live in Redis
-        (<code>check_and_update_quota</code>); MongoDB only tracks cumulative tokens and storage.
-        Prices below are rendered from the <strong>same JSON matrix the checkout page uses</strong>,
-        so the two can never drift.
+        Axelr uses a tiered pricing model with daily action quotas per workspace. Each tier
+        unlocks different provider pools, features, and throughput limits.
       </p>
 
-      <div class="cycle-toggle" role="group" aria-label="Billing period">
-        <button class="cycle-btn" type="button" data-cycle="monthly" aria-pressed="true">Monthly</button>
-        <button class="cycle-btn" type="button" data-cycle="annual" aria-pressed="false">
-          Annual <span class="save-pill">SAVE ~20%</span>
-        </button>
+      <div class="pricing-showcase">
+        <div class="pricing-card">
+          <div class="pricing-card-header">
+            <div>
+              <div class="pricing-card-tier">Explorer</div>
+              <div class="pricing-card-name">Free</div>
+            </div>
+            <div class="pricing-card-price">
+              <div class="pricing-card-value">$0</div>
+              <div class="pricing-card-period">forever</div>
+            </div>
+          </div>
+          <p class="pricing-card-desc">Baseline intelligence across all three workspaces with free-eligible provider pool.</p>
+          <div class="pricing-card-features">
+            <div class="pricing-feature">
+              <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8.4 12.3 2.5 2.5 4.7-5.1" />
+                </svg></span>
+              <span>10 Chat actions / day</span>
+            </div>
+            <div class="pricing-feature">
+              <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8.4 12.3 2.5 2.5 4.7-5.1" />
+                </svg></span>
+              <span>5 Data actions / day</span>
+            </div>
+            <div class="pricing-feature">
+              <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8.4 12.3 2.5 2.5 4.7-5.1" />
+                </svg></span>
+              <span>3 Design actions / day</span>
+            </div>
+            <div class="pricing-feature">
+              <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8.4 12.3 2.5 2.5 4.7-5.1" />
+                </svg></span>
+              <span>Semantic caching</span>
+            </div>
+          </div>
+          <a href="https://axelr.in/index.html" class="pricing-card-cta">
+            <span>Get Started Free</span>
+            <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></span>
+          </a>
+        </div>
+
+        <div class="pricing-card featured">
+          <div class="pricing-card-header">
+            <div>
+              <div class="pricing-card-tier">Pro Architect</div>
+              <div class="pricing-card-name">From $8.64/mo</div>
+            </div>
+            <div class="pricing-card-price">
+              <div class="pricing-card-value">$10.37</div>
+              <div class="pricing-card-period">annual/mo</div>
+            </div>
+          </div>
+          <p class="pricing-card-desc">Extended throughput with dual-engine routing and advanced features.</p>
+          <div class="pricing-card-features">
+            <div class="pricing-feature">
+              <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8.4 12.3 2.5 2.5 4.7-5.1" />
+                </svg></span>
+              <span>20 Chat actions / day</span>
+            </div>
+            <div class="pricing-feature">
+              <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8.4 12.3 2.5 2.5 4.7-5.1" />
+                </svg></span>
+              <span>15-25 Data actions / day</span>
+            </div>
+            <div class="pricing-feature">
+              <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8.4 12.3 2.5 2.5 4.7-5.1" />
+                </svg></span>
+              <span>15-20 Design actions / day</span>
+            </div>
+            <div class="pricing-feature">
+              <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8.4 12.3 2.5 2.5 4.7-5.1" />
+                </svg></span>
+              <span>Touch-Fix & Deep-Think modes</span>
+            </div>
+          </div>
+          <a href="https://axelr.in/pricing.html" class="pricing-card-cta">
+            <span>Upgrade Now</span>
+            <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></span>
+          </a>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-card-header">
+            <div>
+              <div class="pricing-card-tier">Business Collective</div>
+              <div class="pricing-card-name">From $19/mo</div>
+            </div>
+            <div class="pricing-card-price">
+              <div class="pricing-card-value">$30.24</div>
+              <div class="pricing-card-period">annual/mo</div>
+            </div>
+          </div>
+          <p class="pricing-card-desc">Autonomous multi-agent pipelines and full provider pool access.</p>
+          <div class="pricing-card-features">
+            <div class="pricing-feature">
+              <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8.4 12.3 2.5 2.5 4.7-5.1" />
+                </svg></span>
+              <span>60 Chat actions / day</span>
+            </div>
+            <div class="pricing-feature">
+              <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8.4 12.3 2.5 2.5 4.7-5.1" />
+                </svg></span>
+              <span>50-70 Data actions / day</span>
+            </div>
+            <div class="pricing-feature">
+              <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8.4 12.3 2.5 2.5 4.7-5.1" />
+                </svg></span>
+              <span>40-60 Design actions / day</span>
+            </div>
+            <div class="pricing-feature">
+              <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8.4 12.3 2.5 2.5 4.7-5.1" />
+                </svg></span>
+              <span>Aether Flow automation</span>
+            </div>
+          </div>
+          <a href="https://axelr.in/pricing.html" class="pricing-card-cta">
+            <span>Contact Sales</span>
+            <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></span>
+          </a>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-card-header">
+            <div>
+              <div class="pricing-card-tier">Enterprise</div>
+              <div class="pricing-card-name">Custom</div>
+            </div>
+            <div class="pricing-card-price">
+              <div class="pricing-card-value">—</div>
+              <div class="pricing-card-period">custom</div>
+            </div>
+          </div>
+          <p class="pricing-card-desc">Dedicated instances, isolated VPC routing, and SLA guarantees.</p>
+          <div class="pricing-card-features">
+            <div class="pricing-feature">
+              <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8.4 12.3 2.5 2.5 4.7-5.1" />
+                </svg></span>
+              <span>Unlimited custom quotas</span>
+            </div>
+            <div class="pricing-feature">
+              <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8.4 12.3 2.5 2.5 4.7-5.1" />
+                </svg></span>
+              <span>Isolated VPC cluster</span>
+            </div>
+            <div class="pricing-feature">
+              <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8.4 12.3 2.5 2.5 4.7-5.1" />
+                </svg></span>
+              <span>Priority support & SLA</span>
+            </div>
+            <div class="pricing-feature">
+              <span class="ax-icon" aria-hidden="true" style="width:17px;height:17px"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8.4 12.3 2.5 2.5 4.7-5.1" />
+                </svg></span>
+              <span>On-premise deployment</span>
+            </div>
+          </div>
+          <a href="mailto:support@axelr.in" class="pricing-card-cta">
+            <span>Talk to Architect</span>
+            <span class="ax-icon" aria-hidden="true" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></span>
+          </a>
+        </div>
       </div>
 
-      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="matrix-caption">
-        <table class="matrix" id="pricing-matrix">
-          <caption id="matrix-caption">Tier matrix — daily action limits, USD pricing and INR equivalent at $1 = ₹84.</caption>
+      <div class="cycle-toggle">
+        <button class="cycle-btn" data-cycle="monthly" aria-pressed="true">Monthly</button>
+        <button class="cycle-btn" data-cycle="annual" aria-pressed="false">Annual <span class="badge">Save 20%</span></button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="pricing-matrix">
+          <caption id="matrix-caption">Tier matrix — daily action limits, monthly USD pricing and INR equivalent.</caption>
           <thead>
             <tr>
-              <th scope="col">Tier / specialisation</th>
-              <th scope="col">Data / day</th>
-              <th scope="col">Design / day</th>
-              <th scope="col">Core / day</th>
+              <th scope="col">Tier</th>
+              <th scope="col">Data</th>
+              <th scope="col">Design</th>
+              <th scope="col">Chat</th>
               <th scope="col">Price</th>
               <th scope="col">Provider pool</th>
             </tr>
           </thead>
-          <tbody id="pricing-body">
-            <tr><td colspan="6" style="padding:20px 16px;color:var(--text-dim)">Loading tier matrix…</td></tr>
-          </tbody>
+          <tbody id="pricing-body"></tbody>
         </table>
       </div>
-      <noscript>
-        <div class="callout warn">
-          <span class="material-symbols-rounded" aria-hidden="true">warning</span>
-          <div>
-            <strong>JavaScript is off.</strong> The live matrix needs JS to stay in sync with
-            checkout. Headline numbers: <strong>Explorer</strong> $0 — 5 data / 3 design / 10 core
-            per day. <strong>Pro</strong> from $9/mo — 15–25 data, 15–20 design, 20 core per day.
-            <strong>Business</strong> from $22/mo — 50–70 data, 40–60 design, 60 core per day.
-            All limits reset at 00:00 UTC.
-          </div>
-        </div>
-      </noscript>
 
-      <h3>Rate limits (separate from daily quota)</h3>
+      <h3>What's included in each tier</h3>
       <ul>
-        <li><code>/api/chat</code> — 30 requests / minute</li>
-        <li><code>/api/extract</code> — 100 requests / minute</li>
-        <li><code>/api/extract_stream</code> — 5 requests / minute</li>
+        <li><strong>Explorer</strong> — Baseline intelligence across all three workspaces, free-eligible provider pool, semantic
+          caching, basic rate limits.</li>
+        <li><strong>Pro Architect</strong> — Extended throughput with dual-engine routing, extended provider pool, Touch-Fix
+          mode, Deep-Think mode, higher file limits.</li>
+        <li><strong>Business Collective</strong> — Autonomous multi-agent pipelines, full provider pool, Aether Flow automation,
+          Twin Engine fallback, maximum file limits.</li>
+        <li><strong>Enterprise</strong> — Dedicated instances, isolated VPC routing, custom quotas, SLA guarantees, priority
+          support, on-premise deployment options.</li>
       </ul>
-
-      <h3>Upload limits</h3>
-      <ul>
-        <li><strong>Explorer</strong> — max 2 files, 5&nbsp;MB each, 5&nbsp;MB total</li>
-        <li><strong>Pro</strong> — max 5 files, 20&nbsp;MB each</li>
-        <li><strong>Business</strong> — max 5 files, 50&nbsp;MB each</li>
-        <li>Backend hard cap regardless of tier: 5 files per request, 10&nbsp;MB per file, 50&nbsp;MB total</li>
-      </ul>
-
-      <div class="callout success">
-        <span class="material-symbols-rounded" aria-hidden="true">verified_user</span>
-        <div>
-          <strong>Quota errors are structured.</strong> A violation returns
-          <code>{"code":"LIMIT_REACHED","usage":n,"limit":m}</code>, so the UI can show your exact
-          number instead of a generic upgrade nudge.
-        </div>
-      </div>
     </section>
 
-    <!-- ══ 05 ══════════════════════════════════════════════════ -->
+    <!-- ══ 08 ══════════════════════════════════════════════════ -->
     <section class="docs-section reveal" id="vs-chatgpt">
-      <div class="docs-section-eyebrow">05 — Comparison</div>
+      <div class="docs-section-eyebrow">08 — Comparison</div>
       <h2>Axelr vs ChatGPT <a class="anchor" href="#vs-chatgpt" aria-label="Link to this section">#</a></h2>
-
-      <h3>1 · A cascade, not a single backend</h3>
       <p>
-        ChatGPT serves from one backend. Axelr routes across nine-plus providers with per-provider
-        and per-<code>(provider, model)</code> circuit breakers. When Groq is rate-limited, Gemini
-        is already warm. When Gemini errors, OpenRouter is next. A single provider outage never
-        becomes a product outage.
+        A side-by-side comparison of platform capabilities, architecture, and operational
+        characteristics.
       </p>
 
-      <h3>2 · Local Twin fallback, honestly labelled</h3>
-      <p>
-        When every remote provider is down — all breakers open, keys missing, or TTFT thresholds
-        tripped — Axelr can still answer from the local Twin Engine. If the engine isn't loaded
-        either, the pipeline returns a response explicitly marked <code>[stub]</code>. It will
-        <em>never</em> fabricate an answer, and downstream code treats a stub as a hard failure
-        rather than rendering it as a normal reply.
-      </p>
-
-      <h3>3 · Workspace-specialised prompts and task types</h3>
-      <p>
-        A Data request is <code>task_type="extraction"</code> with an analyst prompt and a critic
-        pass that verifies every extracted field. A Design request is
-        <code>task_type="frontend"</code> with a senior-engineer prompt, <code>code_guard</code>
-        syntax scanning, and an optional <code>self_healer</code> re-roll. There is no generic
-        assistant mode glossing over the task.
-      </p>
-
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Feature comparison between Axelr and ChatGPT">
-        <table class="matrix">
+      <div class="comparison-table">
+        <table>
           <thead>
-            <tr><th scope="col">Aspect</th><th scope="col">Axelr</th><th scope="col">ChatGPT</th></tr>
+            <tr>
+              <th>Feature</th>
+              <th>AXELR AI</th>
+              <th>ChatGPT</th>
+            </tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Provider redundancy</th><td class="yes">9+ providers, circuit-broken</td><td class="no">Single backend</td></tr>
-            <tr><th scope="row">Full outage behaviour</th><td class="partial">Local Twin, else marked <code>[stub]</code></td><td class="no">Hard fail</td></tr>
-            <tr><th scope="row">Task specialisation</th><td class="yes">Per-workspace prompts + task types</td><td class="no">One generic model</td></tr>
-            <tr><th scope="row">Structured extraction</th><td class="yes">JSON-DATA blocks → table + CSV</td><td class="partial">Prompt-dependent</td></tr>
-            <tr><th scope="row">Anti-hallucination verification</th><td class="yes">AHE verifier DAG, nulls over guesses</td><td class="no">Not exposed</td></tr>
-            <tr><th scope="row">Public API</th><td class="no">Not shipped</td><td class="yes">Yes</td></tr>
+            <tr>
+              <td>Architecture</td>
+              <td>Modular dependency-inverted core</td>
+              <td>Monolithic model + thin wrapper</td>
+            </tr>
+            <tr>
+              <td>Provider Routing</td>
+              <td>9+ provider cascade with circuit breakers</td>
+              <td>Single-provider only</td>
+            </tr>
+            <tr>
+              <td>Semantic Caching</td>
+              <td>Built-in embedding-based cache</td>
+              <td>Limited context caching only</td>
+            </tr>
+            <tr>
+              <td>Local Fallback</td>
+              <td>Twin Engine local inference</td>
+              <td>No local fallback</td>
+            </tr>
+            <tr>
+              <td>Workspaces</td>
+              <td>Three specialized workspaces with different contracts</td>
+              <td>Single conversation mode only</td>
+            </tr>
+            <tr>
+              <td>Anti-Hallucination</td>
+              <td>AHE with confidence scoring and failure envelope</td>
+              <td>Basic moderation only</td>
+            </tr>
+            <tr>
+              <td>Automation</td>
+              <td>Aether Flow multi-agent orchestration</td>
+              <td>Limited GPTs automation</td>
+            </tr>
+            <tr>
+              <td>Touch-Fix Mode</td>
+              <td>Selective region regeneration</td>
+              <td>Full regeneration only</td>
+            </tr>
+            <tr>
+              <td>Deep-Think Mode</td>
+              <td>Extended reasoning chain-of-thought</td>
+              <td>Limited reasoning modes</td>
+            </tr>
+            <tr>
+              <td>Pricing Model</td>
+              <td>Tiered action-based quotas</td>
+              <td>Flat subscription</td>
+            </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- ══ 06 ══════════════════════════════════════════════════ -->
+    <!-- ══ 09 ══════════════════════════════════════════════════ -->
     <section class="docs-section reveal" id="faq">
-      <div class="docs-section-eyebrow">06 — FAQ</div>
+      <div class="docs-section-eyebrow">09 — FAQ</div>
       <h2>Frequently asked questions <a class="anchor" href="#faq" aria-label="Link to this section">#</a></h2>
 
       <div class="faq">
@@ -488,13 +1209,30 @@ request
         </details>
 
         <details>
+          <summary>What is the semantic cache and how does it work?</summary>
+          <div class="faq-body">
+            <p>
+              The semantic cache stores embeddings of previous requests and their responses.
+              When you submit a new query, Axelr compares its embedding against cached embeddings
+              using cosine similarity. If a match is found above the threshold (default 0.92),
+              it returns the cached response immediately without calling an AI provider.
+            </p>
+            <p>
+              The cache key is constructed from: your prompt, workspace, task type, and the last
+              two turns of your conversation. This ensures cache isolation between users and
+              conversation contexts.
+            </p>
+          </div>
+        </details>
+
+        <details>
           <summary>What's the real difference between Explorer, Pro and Business?</summary>
           <div class="faq-body">
             <p>
-              Explorer gives you 5 data / 3 design / 10 core actions per day against the
+              Explorer gives you 5 data / 3 design / 10 chat actions per day against the
               free-eligible provider pool. Pro unlocks the extended pool and roughly triples the
-              allowance. Business unlocks the full pool, the multi-agent orchestrator, and the
-              largest file limits.
+              allowance, plus Touch-Fix and Deep-Think modes. Business unlocks the full pool,
+              the multi-agent orchestrator, Aether Flow automation, and the largest file limits.
             </p>
             <p>The full matrix is above — it is generated from the same JSON the checkout page bills from.</p>
           </div>
@@ -533,6 +1271,39 @@ request
         </details>
 
         <details>
+          <summary>What is Touch-Fix mode?</summary>
+          <div class="faq-body">
+            <p>
+              Touch-Fix is an iterative refinement workflow that lets you select and fix specific
+              parts of an output without regenerating the entire response. Instead of re-running
+              the full generation pipeline, Axelr only regenerates the region you touched while
+              preserving all surrounding context and structure.
+            </p>
+            <p>
+              This dramatically speeds up refinement workflows and maintains consistency across
+              multiple iterations. Touch-Fix supports code, prose, structured data, and design
+              outputs.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>What is Deep-Think mode?</summary>
+          <div class="faq-body">
+            <p>
+              Deep-Think is an extended reasoning mode that activates multi-step analysis,
+              chain-of-thought prompting, and deeper problem decomposition. When enabled, Axelr
+              allocates additional context window space, runs multiple validation passes, and
+              applies more rigorous reasoning constraints.
+            </p>
+            <p>
+              Deep-Think is automatically triggered for complex queries, but you can also enable
+              it manually for any request that requires deeper analysis.
+            </p>
+          </div>
+        </details>
+
+        <details>
           <summary>How do I upgrade, and how fast is activation?</summary>
           <div class="faq-body">
             <p>
@@ -542,43 +1313,78 @@ request
             </p>
             <p>
               If verification takes longer than an hour, email
-              <a href="mailto:axelrsupport@gmail.com">axelrsupport@gmail.com</a> with your UTR.
+              <a href="mailto:shanh1346@gmail.com">support@axelr.in</a> with your UTR.
             </p>
           </div>
         </details>
+<details>
+  <summary>What's the difference between Aether Engine and Aether Flow Elite?</summary>
+  <div class="faq-body">
+    <p>
+      These are two completely separate elite systems:
+    </p>
+    <ul>
+      <li><strong>Aether Engine</strong> — The speech recognition and input pipeline. It captures voice, transcribes
+        offline with WebAssembly, and handles all input processing.</li>
+      <li><strong>Aether Flow Elite</strong> — The multi-agent workflow orchestration engine. It runs client-side in
+        your browser, keeps server RAM under 450MB, and executes complex DAG-based workflows.</li>
+    </ul>
+    <p>
+      They work together: Aether Engine captures your voice input, routes it to the correct workspace, then Aether Flow
+      Elite executes the workflow client-side for maximum performance and privacy.
+    </p>
+  </div>
+</details>
       </div>
     </section>
 
-    <!-- ══ 07 ══════════════════════════════════════════════════ -->
+    <!-- ══ 10 ══════════════════════════════════════════════════ -->
     <section class="docs-section reveal" id="legal">
-      <div class="docs-section-eyebrow">07 — Legal</div>
+      <div class="docs-section-eyebrow">10 — Legal</div>
       <h2>Terms &amp; Privacy <a class="anchor" href="#legal" aria-label="Link to this section">#</a></h2>
       <p>Two documents govern your use of Axelr. Both are written to be read, not skimmed past.</p>
 
       <div class="legal-grid">
-        <a class="legal-card" href="/Axelr-Frontend/terms.html">
-          <span class="material-symbols-rounded" aria-hidden="true">gavel</span>
+        <a class="legal-card" href="https://axelr.in/terms.html">
+          <span class="ax-icon" aria-hidden="true" style="width:22px;height:22px"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3.5V20M8.5 20.5h7M12 6 5.5 7M12 6l6.5 1" />
+              <path d="m5.5 7-2.4 5.8a3.4 3.4 0 0 0 4.8 0Z" />
+              <path d="m18.5 7-2.4 5.8a3.4 3.4 0 0 0 4.8 0Z" />
+            </svg></span>
           <span class="legal-title">Terms of Service</span>
           <span class="legal-desc">Acceptable use, quotas, billing and refunds, IP ownership of generated output, and termination.</span>
-          <span class="legal-cta">Read terms →</span>
+          <span class="legal-cta">Read terms <span class="ax-icon" aria-hidden="true" style="width:14px;height:14px"><svg
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></span></span>
         </a>
-        <a class="legal-card" href="/Axelr-Frontend/privacy.html">
-          <span class="material-symbols-rounded" aria-hidden="true">shield</span>
+        <a class="legal-card" href="https://axelr.in/privacy.html">
+          <span class="ax-icon" aria-hidden="true" style="width:22px;height:22px"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z" />
+              <path d="m9 11.5 2 2 4-4" />
+            </svg></span>
           <span class="legal-title">Privacy Policy</span>
           <span class="legal-desc">What we store, what we never store, sub-processor list, retention windows and how to delete everything.</span>
-          <span class="legal-cta">Read policy →</span>
+          <span class="legal-cta">Read policy <span class="ax-icon" aria-hidden="true" style="width:14px;height:14px"><svg
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></span></span>
         </a>
       </div>
     </section>
 
     <nav class="docs-nav-footer" aria-label="Documentation pagination">
-      <a href="/Axelr-Frontend/index.html">
+      <a href="https://axelr.in/index.html">
         <span class="label">← Back to</span>
         <span class="title">AXELR Platform</span>
       </a>
-      <a class="next" href="#workspaces">
+      <a class="next" href="#features">
         <span class="label">Next →</span>
-        <span class="title">The three workspaces</span>
+        <span class="title">Platform Features</span>
       </a>
     </nav>
   </main>
@@ -586,37 +1392,41 @@ request
   <!-- ── RIGHT TOC ────────────────────────────────────────────── -->
   <nav class="docs-toc" aria-label="On this page">
     <div class="docs-toc-header">On this page</div>
-    <a href="#how-it-works" data-toc="how-it-works" aria-current="true">How Axelr works</a>
-    <a href="#workspaces" data-toc="workspaces">The three workspaces</a>
-    <a href="#differentiators" data-toc="differentiators">What's different</a>
-    <a href="#pricing" data-toc="pricing">Pricing &amp; tiers</a>
-    <a href="#vs-chatgpt" data-toc="vs-chatgpt">Axelr vs ChatGPT</a>
+    <a href="#how-it-works" data-toc="how-it-works" aria-current="true">Architecture</a>
+    <a href="#features" data-toc="features">Platform Features</a>
+    <a href="#workspaces" data-toc="workspaces">Three Workspaces</a>
+    <a href="#ahe" data-toc="ahe">Anti-Hallucination Engine</a>
+    <a href="#twin" data-toc="twin">Twin Engine</a>
+    <a href="#aether-systems" data-toc="aether-systems">Two Aether Systems</a>
+    <a href="#pricing" data-toc="pricing">Pricing &amp; Tiers</a>
+    <a href="#vs-chatgpt" data-toc="vs-chatgpt">Comparison</a>
     <a href="#faq" data-toc="faq">FAQ</a>
-    <a href="#legal" data-toc="legal">Terms &amp; Privacy</a>
+    <a href="#legal" data-toc="legal">Terms & Privacy</a>
   </nav>
 </div>
+
+<div class="backdrop" id="docs-backdrop" hidden></div>
 
 <footer class="docs-footer">
   <div>© 2026 AXELR AI — Intelligence Execution Platform</div>
   <div class="docs-footer-links">
-    <a href="/Axelr-Frontend/docs.html">Docs</a>
-    <a href="/Axelr-Frontend/terms.html">Terms</a>
-    <a href="/Axelr-Frontend/privacy.html">Privacy</a>
-    <a href="/Axelr-Frontend/pricing.html">Upgrade</a>
-    <a href="/Axelr-Frontend/index.html">Platform</a>
+    <a href="https://axelr.in/docs.html">Docs</a>
+    <a href="https://axelr.in/terms.html">Terms</a>
+    <a href="https://axelr.in/privacy.html">Privacy</a>
+    <a href="https://axelr.in/pricing.html">Upgrade</a>
+    <a href="https://axelr.in/index.html">Platform</a>
   </div>
 </footer>
 
 <button class="fab" id="fab" type="button" aria-label="Back to top">
-  <span class="material-symbols-rounded" aria-hidden="true">arrow_upward</span>
+  <span class="ax-icon" aria-hidden="true" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg></span>
 </button>
 
 <div class="vh" id="live-region" role="status" aria-live="polite"></div>
 
-<!-- ══════════════════════════════════════════════════════════════
-     SINGLE SOURCE OF TRUTH — identical shape to checkout.html's
-     PRICE_MATRIX. Change it in one place, change it in both.
-     ══════════════════════════════════════════════════════════════ -->
 <script type="application/json" id="axelr-pricing">
 {
   "usdToInr": 84,
@@ -627,7 +1437,7 @@ request
       "name": "Explorer",
       "blurb": "Baseline intelligence across all three workspaces.",
       "subtiers": [
-        { "id": "free", "name": "Explorer", "data": 5, "design": 3, "core": 10,
+        { "id": "free", "name": "Explorer", "data": 5, "design": 3, "chat": 10,
           "monthly": 0, "annualMo": 0, "annualTotal": 0, "providers": "Free-eligible pool" }
       ]
     },
@@ -636,11 +1446,11 @@ request
       "name": "Pro Architect",
       "blurb": "Extended throughput with dual-engine routing.",
       "subtiers": [
-        { "id": "full",   "name": "Full Stack",         "data": 15, "design": 15, "core": 20,
+        { "id": "full",   "name": "Full Stack",         "data": 15, "design": 15, "chat": 20,
           "monthly": 15, "annualMo": 12, "annualTotal": 144, "providers": "Extended pool" },
-        { "id": "data",   "name": "Data Specialist",    "data": 25, "design": 0,  "core": 20,
+        { "id": "data",   "name": "Data Specialist",    "data": 25, "design": 0,  "chat": 20,
           "monthly": 9,  "annualMo": 7,  "annualTotal": 84,  "providers": "Extended pool" },
-        { "id": "design", "name": "Design Specialist",  "data": 0,  "design": 20, "core": 20,
+        { "id": "design", "name": "Design Specialist",  "data": 0,  "design": 20, "chat": 20,
           "monthly": 10, "annualMo": 8,  "annualTotal": 96,  "providers": "Extended pool" }
       ]
     },
@@ -649,11 +1459,11 @@ request
       "name": "Business Collective",
       "blurb": "Autonomous multi-agent pipelines and failover routing.",
       "subtiers": [
-        { "id": "full",   "name": "Full Collective", "data": 50, "design": 40, "core": 60,
+        { "id": "full",   "name": "Full Collective", "data": 50, "design": 40, "chat": 60,
           "monthly": 35, "annualMo": 28, "annualTotal": 336, "providers": "Full pool" },
-        { "id": "data",   "name": "Data Ops Heavy",  "data": 70, "design": 0,  "core": 60,
+        { "id": "data",   "name": "Data Ops Heavy",  "data": 70, "design": 0,  "chat": 60,
           "monthly": 22, "annualMo": 18, "annualTotal": 216, "providers": "Full pool" },
-        { "id": "design", "name": "Design Studio",   "data": 0,  "design": 60, "core": 60,
+        { "id": "design", "name": "Design Studio",   "data": 0,  "design": 60, "chat": 60,
           "monthly": 24, "annualMo": 19, "annualTotal": 228, "providers": "Full pool" }
       ]
     },
@@ -662,7 +1472,7 @@ request
       "name": "Enterprise",
       "blurb": "Dedicated instances and isolated routing.",
       "subtiers": [
-        { "id": "custom", "name": "Custom", "data": null, "design": null, "core": null,
+        { "id": "custom", "name": "Custom", "data": null, "design": null, "chat": null,
           "monthly": null, "annualMo": null, "annualTotal": null, "providers": "Isolated VPC cluster" }
       ]
     }
@@ -674,14 +1484,17 @@ request
 (function () {
   'use strict';
 
-  /* ── tiny helpers ─────────────────────────────────────────── */
   const $  = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
   const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
   const say = msg => { const el = $('#live-region'); if (el) el.textContent = msg; };
+
+  const AX_PATHS = { moon: "<path d=\"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z\"/>", sun: "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>", check: "<path d=\"M20 6 9 17l-5-5\"/>", copy: "<rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/>" };
+  const axSvg = (name, size) => '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size +
+    '" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+    AX_PATHS[name] + '</svg>';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ── 1. reading progress + back-to-top ────────────────────── */
   const progress = $('#progress');
   const fab = $('#fab');
   let ticking = false;
@@ -703,14 +1516,13 @@ request
     window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   });
 
-  /* ── 2. theme ─────────────────────────────────────────────── */
   const themeBtn = $('#theme-toggle');
   function applyTheme(theme) {
     const light = theme === 'light';
     document.body.classList.toggle('light-theme', light);
     themeBtn.setAttribute('aria-pressed', String(light));
     themeBtn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-    themeBtn.querySelector('.material-symbols-rounded').textContent = light ? 'dark_mode' : 'light_mode';
+    themeBtn.querySelector('.ax-icon').innerHTML = axSvg(light ? 'moon' : 'sun', 20);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', light ? '#f6f8fc' : '#050508');
   }
@@ -723,7 +1535,6 @@ request
     try { localStorage.setItem('axelr_theme', next); } catch (e) {}
   });
 
-  /* ── 3. reveal on scroll ──────────────────────────────────── */
   const reveals = $$('.reveal');
   if (reduced || !('IntersectionObserver' in window)) {
     reveals.forEach(el => el.classList.add('in'));
@@ -736,7 +1547,6 @@ request
     reveals.forEach(el => revealObs.observe(el));
   }
 
-  /* ── 4. active section tracking ───────────────────────────── */
   const sections   = $$('.docs-section');
   const navItems   = $$('.docs-nav-item[data-section]');
   const tocLinks   = $$('.docs-toc a[data-toc]');
@@ -756,7 +1566,6 @@ request
     sections.forEach(s => activeObs.observe(s));
   }
 
-  /* ── 5. sidebar nav (buttons scroll, links navigate) ──────── */
   navItems.forEach(function (item) {
     item.addEventListener('click', function () {
       const id = item.dataset.section;
@@ -765,27 +1574,25 @@ request
       target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
       target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });
-      closeNav();
     });
   });
 
-  /* ── 6. copy buttons ──────────────────────────────────────── */
   $$('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const code = btn.closest('.code').querySelector('pre code');
       if (!code) return;
       const text = code.innerText;
       const label = btn.querySelector('.code-copy-label');
-      const icon  = btn.querySelector('.material-symbols-rounded');
+      const icon = btn.querySelector('.ax-icon');
 
       function ok() {
         btn.dataset.state = 'ok';
-        icon.textContent = 'check';
+        icon.innerHTML = axSvg('check', 15);
         label.textContent = 'Copied';
         say('Code block copied to clipboard.');
         setTimeout(function () {
           delete btn.dataset.state;
-          icon.textContent = 'content_copy';
+          icon.innerHTML = axSvg('copy', 15);
           label.textContent = 'Copy';
         }, 2000);
       }
@@ -808,43 +1615,6 @@ request
     });
   });
 
-  /* ── 7. mobile sidebar ────────────────────────────────────── */
-  const menuToggle = $('#menu-toggle');
-  const sidebar = $('#sidebar');
-  const backdrop = $('#backdrop');
-
-  function openNav() {
-    sidebar.classList.add('open');
-    backdrop.hidden = false;
-    requestAnimationFrame(() => backdrop.classList.add('show'));
-    menuToggle.setAttribute('aria-expanded', 'true');
-    menuToggle.setAttribute('aria-label', 'Close navigation menu');
-    const first = sidebar.querySelector('.docs-nav-item');
-    if (first) first.focus();
-  }
-  function closeNav() {
-    if (!sidebar.classList.contains('open')) return;
-    sidebar.classList.remove('open');
-    backdrop.classList.remove('show');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Open navigation menu');
-    setTimeout(function () { backdrop.hidden = true; }, 220);
-  }
-  menuToggle.addEventListener('click', function () {
-    sidebar.classList.contains('open') ? closeNav() : openNav();
-  });
-  backdrop.addEventListener('click', function () {
-    closeNav();
-    menuToggle.focus();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeNav();
-  });
-  window.addEventListener('resize', function () {
-    if (window.innerWidth > 900) closeNav();
-  });
-
-  /* ── 8. pricing matrix from shared JSON ───────────────────── */
   const matrixNode = $('#axelr-pricing');
   let MATRIX = null;
   try { MATRIX = JSON.parse(matrixNode.textContent); } catch (e) { MATRIX = null; }
@@ -868,7 +1638,7 @@ request
         th.innerHTML = tier.name + '<small>' + sub.name + '</small>';
         tr.appendChild(th);
 
-        ['data', 'design', 'core'].forEach(function (key) {
+        ['data', 'design', 'chat'].forEach(function (key) {
           const td = document.createElement('td');
           const v = sub[key];
           if (v === null || v === undefined) {
@@ -929,7 +1699,6 @@ request
 
   renderMatrix();
 
-  /* ── 9. deep link on load ─────────────────────────────────── */
   if (window.location.hash) {
     const id = window.location.hash.slice(1);
     requestAnimationFrame(function () {
@@ -937,6 +1706,32 @@ request
       if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
     });
   }
+  const menuBtn = $('#docs-menu-toggle');
+  const sidebar = $('#docs-sidebar');
+  const backdrop = $('#docs-backdrop');
+
+  function isDesktop() {
+    return window.innerWidth >= 901;
+  }
+
+  function setSidebar(open) {
+    if (!sidebar || !menuBtn || isDesktop()) return;
+    sidebar.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    if (backdrop) { backdrop.hidden = !open; backdrop.classList.toggle('show', open); }
+  }
+
+  if (menuBtn) menuBtn.addEventListener('click', function () {
+    setSidebar(!sidebar.classList.contains('open'));
+  });
+  if (backdrop) backdrop.addEventListener('click', function () { setSidebar(false); });
+  navItems.forEach(function (item) {
+    item.addEventListener('click', function () { setSidebar(false); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') setSidebar(false);
+  });
 })();
 </script>
 </body>

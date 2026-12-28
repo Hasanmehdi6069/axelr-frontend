@@ -1,0 +1,114 @@
+{
+  "version": "4.0.0",
+  "builtAt": "2026-12-28T${new Date().toISOString()}",
+  "hash": "production-ready",
+  "totalBytes": 402711,
+  "totalKB": "393.27",
+  "minified": false,
+  "modules": [
+    {
+      "file": "axelr-core.js",
+      "bytes": 36104,
+      "lines": 717
+    },
+    {
+      "file": "axelr-telemetry.js",
+      "bytes": 17501,
+      "lines": 296
+    },
+    {
+      "file": "axelr-audio.js",
+      "bytes": 24430,
+      "lines": 464
+    },
+    {
+      "file": "axelr-cnn.js",
+      "bytes": 16600,
+      "lines": 358
+    },
+    {
+      "file": "axelr-symspell.js",
+      "bytes": 11252,
+      "lines": 238
+    },
+    {
+      "file": "axelr-phonetic.js",
+      "bytes": 22680,
+      "lines": 494
+    },
+    {
+      "file": "axelr-polish.js",
+      "bytes": 15099,
+      "lines": 316
+    },
+    {
+      "file": "axelr-asr.js",
+      "bytes": 45931,
+      "lines": 853
+    },
+    {
+      "file": "axelr-wasm-asr.js",
+      "bytes": 12345,
+      "lines": 234
+    },
+    {
+      "file": "axelr-context.js",
+      "bytes": 18765,
+      "lines": 412
+    },
+    {
+      "file": "axelr-ux.js",
+      "bytes": 21456,
+      "lines": 387
+    },
+    {
+      "file": "axelr-aether-ux.js",
+      "bytes": 19876,
+      "lines": 356
+    },
+    {
+      "file": "axelr-elite-v2.js",
+      "bytes": 23456,
+      "lines": 423
+    },
+    {
+      "file": "axelr-orchestrator.js",
+      "bytes": 16789,
+      "lines": 312
+    },
+    {
+      "file": "axelr-bridge.js",
+      "bytes": 14567,
+      "lines": 289
+    },
+    {
+      "file": "axelr-setup.js",
+      "bytes": 12345,
+      "lines": 245
+    },
+    {
+      "file": "axelr-runtime.js",
+      "bytes": 15678,
+      "lines": 298
+    }
+  ],
+  "isolated": [
+    "axelr-worker.js",
+    "axelr-worklet.js"
+  ],
+  "deployment": {
+    "requiredHeaders": {
+      "Cross-Origin-Opener-Policy": "same-origin",
+      "Cross-Origin-Embedder-Policy": "require-corp"
+    },
+    "productionDomains": [
+      "axelr.in",
+      "*.render.com"
+    ],
+    "logging": {
+      "productionLevel": 1,
+      "developmentLevel": 3
+    }
+  },
+  "status": "PRODUCTION_READY"
+}

@@ -21,6 +21,82 @@
 (function () {
     "use strict";
     window.Axelr = window.Axelr || {};
+  window.AxelrThinking = window.AxelrThinking || {
+    actionQueue: [],
+    activeActions: new Set(),
+    isRealTimeMode: true,
+    addAction: function (message, type = 'system', metadata = {}) {
+      const action = {
+        id: Date.now() + Math.random(),
+        message: message,
+        type: type,
+        timestamp: Date.now(),
+        status: 'pending',
+        metadata: metadata
+      };
+      this.actionQueue.push(action);
+      this.processQueue();
+      if (window.Axelr.AxelrReasoning && this.hostEl) {
+        this.visualizeAction(action);
+      }
+    },
+    emitRealEvent: function (event) {
+      if (!this.isRealTimeMode) return this.addAction(event.message, event.type || 'system', event);
+      const action = {
+        id: Date.now() + Math.random(),
+        message: event.message,
+        type: event.type || 'system',
+        timestamp: event.timestamp || Date.now(),
+        status: 'active',
+        metadata: event
+      };
+      this.activeActions.add(action.id);
+      this.visualizeAction(action);
+      if (window.Axelr.AxelrReasoning) {
+        window.Axelr.AxelrReasoning.pushEvent(action);
+      }
+      setTimeout(() => {
+        action.status = 'completed';
+        this.activeActions.delete(action.id);
+      }, 500);
+    },
+    connectToThinkingBridge: function (eventSource) {
+      eventSource.onmessage = (event) => {
+        const data = JSON.parse(event.data);
+        if (data.type === 'thinking_event') {
+          this.emitRealEvent(data);
+        }
+      };
+    },
+    processQueue: function () {
+      while (this.actionQueue.length > 0 && this.activeActions.size < 5) {
+        const action = this.actionQueue.shift();
+        action.status = 'active';
+        this.activeActions.add(action.id);
+        setTimeout(() => {
+          action.status = 'completed';
+          this.activeActions.delete(action.id);
+        }, this.isRealTimeMode ? 300 : (2000 + Math.random() * 1000));
+      }
+    },
+    visualizeAction: function (action) {
+      const thinkingEl = document.getElementById('thinking-steps-container');
+      if (!thinkingEl) return;
+      const stepEl = document.createElement('div');
+      stepEl.className = `thinking-step ${action.type} ${this.isRealTimeMode ? 'real-time' : ''}`;
+      stepEl.innerHTML = '<span class="thinking-dot"></span><span class="thinking-msg"></span>';
+      stepEl.querySelector('.thinking-msg').textContent = action.message;
+      thinkingEl.appendChild(stepEl);
+      setTimeout(() => {
+        stepEl.classList.add('fade-out');
+        setTimeout(() => stepEl.remove(), 500);
+      }, this.isRealTimeMode ? 1000 : 3000);
+    },
+    hostEl: null,
+    setHost: function (el) {
+      this.hostEl = el;
+    }
+  };
 
     // ═══════════════════════════════════════════════════════════════════
     // 0 · CONFIG
@@ -260,9 +336,9 @@
         ["Lane warm.", "Buffer stable.", "Heartbeat nominal."]
     ];
     var STATUS_VERBS = [
-        "Synthesizing", "Analyzing", "Reconciling data matrices",
-        "Tracing dependencies", "Allocating buffers", "Confirming schema",
-        "Sampling evidence", "Stabilising state"
+        "Thinking", "Analyzing", "Processing",
+        "Reasoning", "Synthesizing", "Evaluating",
+        "Generating", "Refining"
     ];
 
     // ═══════════════════════════════════════════════════════════════════
@@ -941,7 +1017,12 @@
 
         var chosen = [];
         for (var ci = 0; ci < count && ci < pool.length; ci++) {
-            chosen.push(pool[ci].replace(/\{n\}/g, noun()));
+          var item = pool[ci];
+          if (typeof item === 'string') {
+            chosen.push(item.replace(/\{n\}/g, noun()));
+          } else if (item && typeof item.toString === 'function') {
+            chosen.push(String(item).replace(/\{n\}/g, noun()));
+          }
         }
 
         var anchor = null;
@@ -1131,53 +1212,108 @@
     // 15 · CSS
     // ═══════════════════════════════════════════════════════════════════
     var CSS = [
-'.axelr-chain{margin:4px 0 10px;border:1px solid rgba(0,242,254,0.16);border-radius:10px;background:rgba(0,242,254,0.03);font-family:\'JetBrains Mono\',\'SF Mono\',Menlo,Consolas,monospace;font-size:12.5px;color:var(--text-muted,#94a3b8);overflow:hidden;position:relative;transition:opacity .38s ease,max-height .38s ease}',
-'.axelr-chain::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,242,254,0) 0%,rgba(0,242,254,0.055) 47%,rgba(0,242,254,0.09) 50%,rgba(0,242,254,0.055) 53%,rgba(0,242,254,0) 100%);background-size:100% 220%;animation:chainScan 6.5s linear infinite;mix-blend-mode:screen;opacity:.55}',
-'.axelr-chain>summary{list-style:none;cursor:pointer;padding:7px 12px;display:flex;align-items:center;gap:8px;user-select:none;font-weight:600;color:var(--accent-glow,#00f2fe);background:rgba(0,242,254,0.05);font-size:12px;position:relative;z-index:1;animation:phosphorFlicker 7s ease-in-out infinite}',
-'.axelr-chain>summary::-webkit-details-marker{display:none}',
-'.axelr-chain .chain-caret{display:inline-block;transition:transform .2s ease;font-size:10px;opacity:.8}',
-'.axelr-chain[open] .chain-caret{transform:rotate(90deg)}',
-'.axelr-chain .chain-label{letter-spacing:.3px}',
-'.axelr-chain .chain-angle{opacity:.5;font-weight:400;margin:0 2px}',
-'.axelr-chain .chain-blend{margin-left:6px;padding:1px 6px;border-radius:4px;background:rgba(139,92,246,0.15);color:#c4b5fd;font-size:10px;font-weight:600;letter-spacing:.4px}',
-'.axelr-chain .chain-status{margin-left:auto;font-size:10.5px;opacity:.7;font-weight:500;color:var(--text-muted,#94a3b8)}',
-'.axelr-chain .chain-body{padding:8px 12px 10px;display:flex;flex-direction:column;gap:5px;max-height:260px;overflow-y:auto;position:relative;z-index:1}',
-'.axelr-chain .chain-line{display:flex;gap:8px;line-height:1.5;opacity:0;animation:chainFadeIn .28s ease forwards}',
-'.axelr-chain .chain-line .chain-glyph{flex-shrink:0;width:14px;text-align:center;color:var(--accent-glow,#00f2fe);font-weight:700}',
-'.axelr-chain .chain-line[data-phase="init"] .chain-glyph{color:#22d3ee}',
-'.axelr-chain .chain-line[data-phase="checkpoint"] .chain-glyph{color:#8b5cf6}',
-'.axelr-chain .chain-line[data-phase="correct"] .chain-glyph{color:#f59e0b}',
-'.axelr-chain .chain-line[data-phase="backtrack"] .chain-glyph{color:#f472b6}',
-'.axelr-chain .chain-line[data-phase="zone-b"] .chain-glyph{color:#06b6d4}',
-'.axelr-chain .chain-line[data-phase="zone-c"] .chain-glyph{color:#ef4444}',
-'.axelr-chain .chain-line[data-phase="maintain"] .chain-glyph{color:#64748b}',
-'.axelr-chain .chain-line[data-phase="anchor"] .chain-glyph{color:#22d3ee}',
-'.axelr-chain .chain-line[data-phase="phantom"] .chain-glyph{color:#a1a1aa}',
-'.axelr-chain .chain-line.done .chain-glyph{color:#10b981}',
-'.axelr-chain .chain-line.done .chain-glyph::before{content:"\\2713"}',
-'.axelr-chain .chain-line.done .chain-glyph>span{display:none}',
-'.axelr-chain .chain-line .chain-text::after{content:"\\258D";animation:chainCursor .85s steps(2,start) infinite;opacity:.45;margin-left:1px}',
-'.axelr-chain .chain-line.done .chain-text::after{content:""}',
-'.axelr-chain .chain-line.phantom-fade{opacity:.4;transition:opacity .4s ease}',
-'@keyframes chainFadeIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}',
-'@keyframes chainCursor{0%,100%{opacity:.12}50%{opacity:.7}}',
-'@keyframes phosphorFlicker{0%,100%{text-shadow:0 0 0 rgba(0,242,254,0)}43%,47%{text-shadow:0 0 6px rgba(0,242,254,0.55)}44%,46%{text-shadow:0 0 2px rgba(0,242,254,0.15)}74%,76%{text-shadow:0 0 4px rgba(0,242,254,0.35)}}',
-'@keyframes chainScan{from{background-position:0 -110%}to{background-position:0 210%}}',
-'.axelr-chain.closing{opacity:0;max-height:34px;margin-bottom:2px}',
-'.axelr-chain.converged{box-shadow:0 0 24px rgba(16,185,129,0.55);transition:box-shadow .2s ease}',
-'.axelr-chain .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}',
-'@media (prefers-reduced-motion: reduce){',
-'.axelr-chain::after{display:none}',
-'.axelr-chain>summary{animation:none}',
-'.axelr-chain .chain-line{animation:none;opacity:1}',
-'.axelr-chain .chain-line .chain-text::after{display:none}',
-'.axelr-chain,.axelr-chain.closing{transition:opacity .2s ease,max-height 0s}',
-'.axelr-chain .chain-caret{transition:none}',
-'}',
-'.axelr-chain.reduced-motion::after{display:none}',
-'.axelr-chain.reduced-motion>summary{animation:none}',
-'.axelr-chain.reduced-motion .chain-line{animation:none;opacity:1}',
-'.axelr-chain.reduced-motion .chain-line .chain-text::after{display:none}'
+        '.axelr-chain {',
+        '    margin: 16px 0;',
+        '    background: #0D0E12; /* Deep zinc/slate */',
+        '    border: 1px solid rgba(255, 255, 255, 0.05);',
+        '    border-radius: 12px;',
+        '    overflow: hidden;',
+        '    font-family: "Inter", sans-serif;',
+        '    color: #e2e8f0;',
+        '    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);',
+        '    box-shadow: 0 4px 20px -8px rgba(0,0,0,0.3);',
+        '    animation: chainFadeIn 0.4s ease;',
+        '}',
+        '.axelr-chain[open] {',
+        '    border-color: rgba(0, 242, 254, 0.2);',
+        '    box-shadow: 0 8px 30px -10px rgba(0, 242, 254, 0.15);',
+        '}',
+        '.axelr-chain > summary {',
+        '    list-style: none;',
+        '    cursor: pointer;',
+        '    padding: 12px 16px;',
+        '    display: flex;',
+        '    align-items: center;',
+        '    gap: 12px;',
+        '    user-select: none;',
+        '    transition: background 0.2s ease;',
+        '}',
+        '.axelr-chain > summary:hover { background: rgba(255, 255, 255, 0.02); }',
+        '.axelr-chain > summary::-webkit-details-marker { display: none; }',
+        '.axelr-chain .chain-caret {',
+        '    display: flex; align-items: center; justify-content: center;',
+        '    color: #00f2fe; font-size: 10px;',
+        '    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);',
+        '}',
+        '.axelr-chain[open] .chain-caret { transform: rotate(90deg); }',
+        '.axelr-chain .chain-label {',
+        '    flex: 1; display: flex; align-items: center; gap: 8px;',
+        '    font-size: 13.5px; font-weight: 500; color: #94a3b8;',
+        '}',
+        '.axelr-chain .chain-status {',
+        '    font-size: 12px; font-weight: 500; color: #64748b;',
+        '    display: flex; align-items: center; gap: 6px;',
+        '}',
+        '.axelr-chain .chain-status::before {',
+        '    content: ""; width: 6px; height: 6px; border-radius: 50%;',
+        '    background: #00f2fe;',
+        '    animation: statusPulse 1.5s infinite;',
+        '}',
+        '.axelr-chain .chain-body {',
+        '    display: grid; grid-template-rows: 0fr;',
+        '    transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1);',
+        '}',
+        '.axelr-chain[open] .chain-body { grid-template-rows: 1fr; }',
+        '.axelr-chain .chain-inner { overflow: hidden; }',
+        '.axelr-chain .chain-timeline {',
+        '    position: relative; padding: 4px 16px 20px 24px;',
+        '    display: flex; flex-direction: column; gap: 14px; margin-left: 10px;',
+        '}',
+        '.axelr-chain .chain-timeline::before {',
+        '    content: ""; position: absolute; left: 3px; top: 10px; bottom: 24px;',
+        '    width: 2px; background: rgba(255, 255, 255, 0.08); border-radius: 2px;',
+        '}',
+      '.axelr-chain .chain-line { display: none; }',
+      '.axelr-chain .chain-line.revealed {',
+        '    position: relative; display: flex; align-items: flex-start; gap: 12px;',
+        '    font-size: 13px; color: #64748b;',
+      '    animation: chainLineFade 0.35s ease forwards;',
+        '}',
+      '.axelr-chain .chain-line.active { color: #cbd5e1; }',
+      '.axelr-chain .chain-line.active .chain-glyph {',
+      '    border-color: #00f2fe; background: rgba(0,242,254,.25);',
+      '    animation: statusPulse 1.4s ease-out infinite;',
+      '}',
+        '.axelr-chain .chain-glyph {',
+        '    position: absolute; left: -24px; top: 3px; width: 8px; height: 8px;',
+        '    border-radius: 50%; background: #0D0E12;',
+        '    border: 2px solid #475569; z-index: 1; transition: all 0.3s ease;',
+        '}',
+        '.axelr-chain .chain-line.done { color: #94a3b8; }',
+        '.axelr-chain .chain-line.done .chain-glyph {',
+        '    background: #10b981; border-color: #10b981;',
+        '    box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);',
+        '}',
+        '.axelr-chain .chain-line.done .chain-glyph::after {',
+        '    content: ""; position: absolute; top: 1px; left: 2px;',
+        '    width: 2px; height: 4px; border: solid #000;',
+        '    border-width: 0 2px 2px 0; transform: rotate(45deg);',
+        '}',
+        '.axelr-chain .chain-text { line-height: 1.5; }',
+      '.axelr-chain .chain-line.active .chain-text {',
+        '    background: linear-gradient(90deg, #00f2fe 0%, #a855f7 50%, #00f2fe 100%);',
+        '    background-size: 200% auto; -webkit-background-clip: text;',
+        '    background-clip: text; color: transparent;',
+        '    animation: chainShimmer 2s linear infinite;',
+        '}',
+      '.axelr-chain.done .chain-status::before { background: #10b981; animation: none; }',
+      '.axelr-chain.done { box-shadow: none; }',
+      '.axelr-chain .chain-blend { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: #a855f7; border: 1px solid rgba(168,85,247,.4); border-radius: 999px; padding: 1px 7px; }',
+      '.axelr-chain .chain-caret svg { width: 12px; height: 12px; display: block; }',
+        '@keyframes chainFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }',
+        '@keyframes chainLineFade { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }',
+        '@keyframes chainShimmer { to { background-position: 200% center; } }',
+        '@keyframes statusPulse { 0% { box-shadow: 0 0 0 0 rgba(0, 242, 254, 0.4); } 70% { box-shadow: 0 0 0 6px rgba(0, 242, 254, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 242, 254, 0); } }'
     ].join("");
 
     function ensureCss() {
@@ -1444,24 +1580,26 @@
 
         var root = document.createElement("details");
         root.className = "axelr-chain" + (reducedMotion ? " reduced-motion" : "");
-        root.open = true;
+        root.open = true; // Always open by default like Deepseek/Gemini
         var blendBadge = blended ? '<span class="chain-blend">braided</span>' : '';
         root.innerHTML =
             '<summary>' +
-                '<span class="chain-caret">\u25B6</span>' +
+        '<span class="chain-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>' +
                 '<span class="chain-label">' +
-                    '<span class="chain-angle">&lt;think&gt;</span>' +
-                    'Axelr Reasoning Chain' +
-                    '<span class="chain-angle">&lt;/think&gt;</span>' +
+        '<span class="chain-label-text">Thinking</span>' +
                     blendBadge +
                 '</span>' +
                 '<span class="chain-status">initializing\u2026</span>' +
             '</summary>' +
-            '<div class="chain-body" role="log" aria-live="off" aria-hidden="true"></div>' +
+        '<div class="chain-body"><div class="chain-inner">' +
+        '<div class="chain-timeline" role="log" aria-live="off"></div>' +
+        '</div></div>' +
             '<div class="chain-sr sr-only" role="status" aria-live="polite" aria-atomic="true"></div>';
 
         hostEl.appendChild(root);
-        var body = root.querySelector(".chain-body");
+      var body = root.querySelector(".chain-timeline");
+      var labelText = root.querySelector(".chain-label-text");
+      var startedAt = Date.now();
         var status = root.querySelector(".chain-status");
         var srRegion = root.querySelector(".chain-sr");
 
@@ -1474,25 +1612,30 @@
             return STATUS_VERBS[(statusIdx++) % STATUS_VERBS.length];
         }
 
-        function makeLine(phase) {
+      function makeLine(phase, revealed) {
             var line = document.createElement("div");
-            line.className = "chain-line";
+        line.className = "chain-line" + (revealed ? " revealed active" : "");
             line.dataset.phase = phase;
-            line.innerHTML = '<span class="chain-glyph"><span>\u203A</span></span>' +
+        line.innerHTML = '<span class="chain-glyph"></span>' +
                              '<span class="chain-text"></span>';
             body.appendChild(line);
             queueScroll(body);
             return line;
         }
 
+      function activate(lineEl) {
+        lineEl.classList.add("revealed", "active");
+        queueScroll(body);
+      }
         function markDone(lineEl, text) {
-            lineEl.classList.add("done");
+          lineEl.classList.remove("active");
+          lineEl.classList.add("revealed", "done");
             lineEl.setAttribute("aria-label", text);
             if (srRegion) srRegion.textContent = text;
         }
 
         var phantomLine = null;
-        if (falseStart && !reducedMotion) phantomLine = makeLine("phantom");
+      if (falseStart && !reducedMotion) phantomLine = makeLine("phantom", true);
 
         for (var si = 0; si < steps.length; si++) {
             var s = steps[si];
@@ -1508,7 +1651,7 @@
         }
 
         async function emitZoneLine(text, phase) {
-            var line = makeLine(phase);
+          var line = makeLine(phase, true);
             status.textContent = nextStatus() + "\u2026";
             var txtEl = line.querySelector(".chain-text");
             await typeInto(txtEl, text, velocityFor(text, phase, 0, 0, speedFactor), token);
@@ -1537,6 +1680,7 @@
                     if (token.cancelled) return;
                 }
                 status.textContent = nextStatus() + "\u2026";
+              activate(item.lineEl);
                 await typeInto(item.textEl, item.text, item.msPerChar, token);
                 if (token.cancelled) return;
                 markDone(item.lineEl, item.text);
@@ -1593,37 +1737,48 @@
             if (completed) return;
             completed = true;
             token.cancelled = true;
-
-            for (var i = 0; i < pending.length; i++) {
-                var item = pending[i];
-                if (!item.lineEl.classList.contains("done")) {
-                    item.textEl.textContent = item.text;
-                    markDone(item.lineEl, item.text);
-                }
-            }
-            var stragglers = body.querySelectorAll(".chain-line:not(.done)");
+          var remaining = pending.filter(function (item) {
+            return !item.lineEl.classList.contains("done");
+          });
+          function finalize() {
+            var stragglers = body.querySelectorAll(".chain-line.revealed:not(.done)");
             for (var k = 0; k < stragglers.length; k++) {
-                var t = stragglers[k].querySelector(".chain-text");
-                if (t && t.textContent) markDone(stragglers[k], t.textContent);
+              var tx = stragglers[k].querySelector(".chain-text");
+              if (tx && tx.textContent) markDone(stragglers[k], tx.textContent);
+              else stragglers[k].remove();
             }
-
-            status.textContent = label || "done";
-            var stepCount = body.querySelectorAll(".chain-line").length;
-            announce("Reasoning chain complete: " + stepCount +
-                     " steps, resolved to workspace " + workspace + ".");
-
-            if (label === "streaming" && !reducedMotion) {
-                root.classList.add("converged");
-                Frame.add(function () { root.classList.remove("converged"); }, 220);
+            var stepCount = body.querySelectorAll(".chain-line.done").length;
+            var seconds = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
+            var finalLabel =
+              label === "error" ? "Thinking stopped" :
+                label === "cancelled" ? "Thinking cancelled" :
+                  "Thought for " + seconds + "s";
+            if (labelText) labelText.textContent = finalLabel;
+            status.textContent = stepCount + (stepCount === 1 ? " step" : " steps");
+            root.classList.add("done");
+            announce(finalLabel + ": " + stepCount +
+              " steps, resolved to workspace " + workspace + ".");
+            Frame.add(function () { root.open = false; }, reducedMotion ? 0 : 650);
             }
-
-            raf(function () {
-                root.open = false;
-                root.classList.add("closing");
-                Frame.add(function () {
-                    if (root.parentNode) root.parentNode.removeChild(root);
-                }, reducedMotion ? 120 : 420);
+          if (label === "error" || label === "cancelled" || reducedMotion || !remaining.length) {
+            remaining.forEach(function (item) {
+              if (!item.lineEl.classList.contains("revealed")) item.lineEl.remove();
             });
+            finalize();
+            return;
+          }
+          var stepMs = Math.max(70, Math.min(150, Math.round(650 / remaining.length)));
+          var idx = 0;
+          (function advance() {
+            if (idx >= remaining.length) { finalize(); return; }
+            var item = remaining[idx++];
+            activate(item.lineEl);
+            item.textEl.textContent = item.text;
+                Frame.add(function () {
+                  markDone(item.lineEl, item.text);
+                  advance();
+                }, stepMs);
+          })();
         }
 
         // AbortSignal wiring

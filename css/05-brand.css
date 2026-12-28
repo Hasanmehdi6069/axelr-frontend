@@ -1,0 +1,235 @@
+/* ════════════════════════════════════════════════════════════════════
+   AXELR — MASTER BRAND (logo + wordmark)
+   Single source of truth. Replaces ALL per-page logo CSS.
+   Load order: 00-tokens.css → 05-brand.css → 10-base.css → page.css
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Tokens ─────────────────────────────────────────────────────
+   Only token definitions related to logo sizing are here. All other
+   tokens live in 00-tokens.css.                                      */
+:root {
+  --axelr-mark-size: 28px;
+  --axelr-word-size: 22px;
+  --axelr-brand-gap: 8px;
+  --axelr-logo-cyan: #00f2fe;
+  --axelr-logo-cyan-light: #0891b2;
+  --axelr-logo-ink: #f4f8ff;
+  --axelr-logo-ink-light: #0b1220;
+  --logo-accent: var(--axelr-logo-cyan);
+  --logo-stroke-primary: var(--axelr-logo-ink);
+  --logo-fill-primary: rgba(244, 248, 255, 0.05);
+  --logo-stroke-secondary: #a1b5cc;
+}
+
+body.light-theme {
+  --logo-accent: var(--axelr-logo-cyan-light);
+  --logo-stroke-primary: var(--axelr-logo-ink-light);
+  --logo-fill-primary: rgba(11, 18, 32, 0.08);
+  --logo-stroke-secondary: #475569;
+}
+body.light-theme .axelr-lockup__mark {
+  --logo-accent: var(--axelr-logo-cyan-light) !important;
+  --logo-stroke-primary: var(--axelr-logo-ink-light) !important;
+  --logo-fill-primary: rgba(11, 18, 32, 0.08) !important;
+  --logo-stroke-secondary: #475569 !important;
+  color: var(--axelr-logo-cyan-light) !important;
+  filter: drop-shadow(0 2px 8px rgba(8, 145, 178, 0.18)) !important;
+}
+body.light-theme .axelr-lockup:hover .axelr-lockup__mark {
+  filter: drop-shadow(0 2px 12px rgba(8, 145, 178, 0.28)) !important;
+}
+
+/* ── 2. Lockup container (every .axelr-lockup in every page) ───────
+   Covers: index auth, index sidebar, pricing, docs, terms, checkout.
+   Deliberately targets element + class combos so per-page classes
+   (.docs-brand, .legal-brand, .brand, .brand-logo, .auth-logo) can
+   NEVER diverge in spacing or size again.                          */
+.axelr-lockup,
+a.axelr-lockup,
+.docs-brand.axelr-lockup,
+.legal-brand.axelr-lockup,
+.brand.axelr-lockup,
+.brand-logo.axelr-lockup,
+.auth-logo.axelr-lockup,
+.sidebar-header .axelr-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--axelr-brand-gap);
+  line-height: 1;
+  flex-shrink: 0;
+  text-decoration: none;
+  color: inherit;
+  vertical-align: middle;
+}
+
+/* ── 3. Mark (the 3-path SVG) ─────────────────────────────────────── */
+.axelr-lockup__mark {
+  display: block;
+  width: auto;
+  height: var(--axelr-mark-size);
+  flex-shrink: 0;
+  --logo-accent: var(--axelr-logo-cyan) !important;
+  --logo-stroke-primary: var(--axelr-logo-ink) !important;
+  --logo-fill-primary: rgba(244, 248, 255, 0.05) !important;
+  --logo-stroke-secondary: #a1b5cc !important;
+  color: var(--axelr-logo-cyan) !important;
+  filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.28));
+}
+
+/* ── 4. Word (single-color currentColor) ──────────────────────────── */
+.axelr-lockup__word {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: auto;
+  height: var(--axelr-word-size);
+  flex-shrink: 0;
+  fill: var(--axelr-logo-ink) !important;
+  color: var(--axelr-logo-ink) !important;
+}
+body.light-theme .axelr-lockup__word {
+  fill: var(--axelr-logo-ink-light) !important;
+  color: var(--axelr-logo-ink-light) !important;
+  filter: none !important;
+}
+
+/* ── 5. Hover — subtle, premium, theme-safe ──────────────────────── */
+.axelr-lockup:hover .axelr-lockup__mark,
+.axelr-lockup:focus-visible .axelr-lockup__mark {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 12px rgba(0, 242, 254, 0.38));
+}
+.axelr-lockup:focus-visible {
+  outline: 2px solid var(--logo-accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* ── 6. Responsive size ladder ─────────────────────────────────────
+   Smaller screens get a proportionally smaller lockup so the brand
+   never crowds navigation. Same aspect ratio, same gap feel.       */
+@media (max-width: 1024px) {
+  :root {
+    --axelr-mark-size: 26px;
+    --axelr-word-size: 20px;
+  }
+}
+@media (max-width: 768px) {
+  :root {
+    --axelr-mark-size: 24px;
+    --axelr-word-size: 18px;
+    --axelr-brand-gap: 7px;
+  }
+}
+@media (max-width: 480px) {
+  :root {
+    --axelr-mark-size: 22px;
+    --axelr-word-size: 16px;
+    --axelr-brand-gap: 6px;
+  }
+}
+@media (max-width: 380px) {
+  :root {
+    --axelr-mark-size: 20px;
+    --axelr-word-size: 14px;
+    --axelr-brand-gap: 5px;
+  }
+}
+@media (max-width: 300px) {
+  :root {
+    --axelr-mark-size: 18px;
+    --axelr-word-size: 13px;
+    --axelr-brand-gap: 4px;
+  }
+}
+@media (max-width: 240px) {
+  :root {
+    --axelr-mark-size: 16px;
+    --axelr-word-size: 11px;
+    --axelr-brand-gap: 3px;
+  }
+}
+@media (min-width: 1600px) {
+  :root {
+    --axelr-mark-size: 32px;
+    --axelr-word-size: 26px;
+    --axelr-brand-gap: 10px;
+  }
+}
+
+/* ── 7. High-contrast OS safety net ────────────────────────────────
+   Windows High Contrast mode strips colors — the wordmark would go
+   invisible against Canvas without this.                          */
+@media (forced-colors: active) {
+  .axelr-lockup__mark {
+    forced-color-adjust: none;
+  }
+  .axelr-lockup__word {
+    fill: CanvasText;
+    color: CanvasText;
+  }
+}
+@media (prefers-contrast: more) {
+  .axelr-lockup__word {
+    color: var(--text-main);
+  }
+  body.light-theme .axelr-lockup__word {
+    color: #000;
+  }
+}
+
+/* ── 8. Logo breathe animation (moved from 99-wordmark-fix.css) ──── */
+@keyframes logoBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--logo-accent) 35%, transparent));
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 14px color-mix(in srgb, var(--logo-accent) 45%, transparent));
+  }
+}
+.axelr-lockup.breathing .axelr-lockup__mark {
+  animation: logoBreathe 4s ease-in-out infinite;
+}
+
+/* ── 9. Reduced motion safety net ─────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .axelr-lockup.breathing .axelr-lockup__mark {
+    animation: none;
+  }
+}
+.axelr-lockup:focus-visible {
+  outline: 2px solid var(--logo-accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* Lockup icon slot: converted SVG keeps the mark size at every breakpoint. */
+.axelr-lockup .ax-icon { width: var(--axelr-mark-size, 28px); height: var(--axelr-mark-size, 28px); flex: none; }
+.axelr-lockup .ax-icon svg { width: 100%; height: 100%; display: block; }
+
+
+/* ── 10. Sidebar logo: clean, no plate, no halo wash ─────────────
+   Dark premium means restraint. Original cyan mark, white wordmark,
+   one quiet shadow. Workspace colour does not decorate the logo. */
+.sidebar-header .brand-logo.axelr-lockup {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.sidebar-header .brand-logo .axelr-lockup__mark {
+  color: var(--axelr-logo-cyan) !important;
+  filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.24)) !important;
+}
+body.light-theme .sidebar-header .brand-logo.axelr-lockup {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body.light-theme .sidebar-header .brand-logo .axelr-lockup__mark {
+  color: var(--axelr-logo-cyan-light) !important;
+  filter: drop-shadow(0 2px 6px rgba(8, 145, 178, 0.16)) !important;
+}

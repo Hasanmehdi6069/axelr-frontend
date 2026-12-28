@@ -1,0 +1,26 @@
+# Environment & secrets
+.env
+.env.*
+env.backup
+*.backup
+
+# Recovery/backup files
+Recovery.html
+recovery.html
+*.backup.html
+
+# Node modules
+node_modules/
+dist/
+js/input/dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build artifacts
+*.log
+.DS_Store
